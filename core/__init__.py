@@ -1,0 +1,1 @@
+# CodeMigrate AI — Core Package

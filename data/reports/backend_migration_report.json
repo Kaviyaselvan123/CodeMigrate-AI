@@ -1,0 +1,174 @@
+{
+  "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+  "timestamp": 1788771587.0460467,
+  "summary": "Migrated `backend.py`: 1 transforms via rule engine (high confidence); tests \u2717 failed; 0 security finding(s) \u2014 confidence: high",
+  "plan": {
+    "order": 2,
+    "module": "backend",
+    "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+    "lines_of_code": 1,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "backend.py",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 1,
+    "rule_transforms": [
+      {
+        "rule": "print_statement_to_function",
+        "description": "Convert Python 2 print statement to Python 3 print() function",
+        "lines": "1-1",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      }
+    ],
+    "ai_count": 0,
+    "method": "rule_engine",
+    "model_used": null,
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+    "all_passed": false,
+    "failures": [
+      "DIFFERENTIAL: Old and new code produce different outputs",
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": false,
+      "old_output_preview": "",
+      "new_output_preview": "Server running\n",
+      "differences": [
+        "Line 1: OLD='<missing>' NEW='Server running'"
+      ],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 1513.48,
+      "new_time_ms": 1523.45,
+      "change_pct": 0.66,
+      "regression": false,
+      "details": "Performance within acceptable range (+0.7%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.825,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [
+    {
+      "record_id": "kr_9_1788541125",
+      "error_type": "migration_failure",
+      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs', 'TEST_SUITE: Generated tests failed']",
+      "context": "print 'Server running'\n",
+      "fix_applied": "print('Server running')\n",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 7,
+      "timestamp": 1788541125.8574073
+    },
+    {
+      "record_id": "kr_8_1788540525",
+      "error_type": "migration_failure",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "# Calculator module\ndef add(a, b):\n    print \"Adding numbers\"\n    return a + b\n",
+      "fix_applied": "# Calculator module\ndef add(a, b):\n    print(\"Adding numbers\")\n    return a + b\n",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 7,
+      "timestamp": 1788540525.5068958
+    },
+    {
+      "record_id": "kr_0_1788257549",
+      "error_type": "migration_failure",
+      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, basestring):\n        raise TypeError, \"Expected a string\"\n",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, str):\n        raise TypeError(\"Expected a string\")\n    pri",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1788257549.529678
+    },
+    {
+      "record_id": "kr_1_1788257593",
+      "error_type": "migration_failure",
+      "error_pattern": "['SECURITY: 0 critical, 3 high severity findings']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1788257593.1919627
+    },
+    {
+      "record_id": "kr_2_1788315107",
+      "error_type": "migration_failure",
+      "error_pattern": "['PERFORMANCE: 1210.6% regression detected', 'TEST_SUITE: Generated tests failed']",
+      "context": "/**\n * main.js\n * A standard template demonstrating essential JavaScript fundamentals.\n */\n\n// 1. Variables and Data Types\nconst applicationName = \"JS Starter Kit\";\nlet userCount = 0;\nlet isActive = true;\n\n// 2. Objects and Arrays\nconst defaultUser = {\n    username: \"GuestPlayer\",\n    score: 100,\n  ",
+      "fix_applied": "import React, { useState, useEffect, useCallback } from 'react';\n\nfunction AppStarterKit() {\n    // 1. Variables and Data Types\n    // applicationName, defaultUser, and colors are constants and do not change,\n    // so they are defined directly or as constants within the component.\n    const applica",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1788315107.297841
+    }
+  ],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "print 'Server running'",
+      "new": "print('Server running')"
+    }
+  ],
+  "confidence_level": "high",
+  "flags": [],
+  "lines_changed": {
+    "total": 1,
+    "added": 0,
+    "removed": 0,
+    "modified": 1,
+    "unchanged": 0
+  }
+}

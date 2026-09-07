@@ -1,0 +1,852 @@
+{
+  "success": true,
+  "analysis": {
+    "dependency_graph": {
+      "nodes": [
+        {
+          "name": "app_config",
+          "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\app_config.py",
+          "lines_of_code": 2,
+          "in_degree": 0,
+          "out_degree": 0,
+          "criticality": 0.5,
+          "has_orm": false,
+          "has_sql": false
+        },
+        {
+          "name": "backend",
+          "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+          "lines_of_code": 1,
+          "in_degree": 0,
+          "out_degree": 0,
+          "criticality": 0.5,
+          "has_orm": false,
+          "has_sql": false
+        },
+        {
+          "name": "frontend",
+          "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js",
+          "lines_of_code": 1,
+          "in_degree": 0,
+          "out_degree": 0,
+          "criticality": 0.5,
+          "has_orm": false,
+          "has_sql": false
+        }
+      ],
+      "edges": [],
+      "statistics": {
+        "total_modules": 3,
+        "total_edges": 0,
+        "total_lines_of_code": 4,
+        "num_orm_modules": 0,
+        "num_sql_modules": 0,
+        "num_critical_modules": 0,
+        "num_cycles": 0,
+        "avg_complexity": 1.0
+      }
+    },
+    "semantic_blueprint": {
+      "project_root": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src",
+      "project_paradigm": "modular_monolith",
+      "architecture_type": "modular_monolith",
+      "entrypoints": [],
+      "execution_flow": [
+        {
+          "step": 1,
+          "tier": "Business Services",
+          "description": "Domain logic execution and business rules",
+          "files": [
+            "backend.py",
+            "frontend.js"
+          ]
+        }
+      ],
+      "layers": {
+        "entrypoints": [],
+        "presentation_ui": [],
+        "api_gateway": [],
+        "event_handlers": [],
+        "business_services": [
+          "backend.py",
+          "frontend.js"
+        ],
+        "data_access_orm": [],
+        "shared_utilities": [
+          "app_config.py"
+        ]
+      },
+      "api_endpoints": [],
+      "event_channels": [],
+      "database_tables": [],
+      "interface_hierarchies": [],
+      "shared_configs": [],
+      "exported_symbols": [],
+      "cross_file_links": [],
+      "file_constraints": {
+        "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\app_config.py": {
+          "file": "app_config.py",
+          "required_exports": [],
+          "required_endpoints": [],
+          "consumed_endpoints": [],
+          "published_events": [],
+          "consumed_events": [],
+          "database_tables": [],
+          "configs_used": []
+        },
+        "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py": {
+          "file": "backend.py",
+          "required_exports": [],
+          "required_endpoints": [],
+          "consumed_endpoints": [],
+          "published_events": [],
+          "consumed_events": [],
+          "database_tables": [],
+          "configs_used": []
+        },
+        "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js": {
+          "file": "frontend.js",
+          "required_exports": [],
+          "required_endpoints": [],
+          "consumed_endpoints": [],
+          "published_events": [],
+          "consumed_events": [],
+          "database_tables": [],
+          "configs_used": []
+        }
+      }
+    },
+    "migration_plan": [
+      {
+        "order": 1,
+        "module": "app_config",
+        "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\app_config.py",
+        "lines_of_code": 2,
+        "depends_on": [],
+        "depended_by": [],
+        "criticality": 0.5,
+        "complexity": 1.0,
+        "flags": [],
+        "context": {
+          "module_docstring": "",
+          "comments": [],
+          "function_docs": {},
+          "class_docs": {}
+        },
+        "semantic_constraints": {
+          "file": "app_config.py",
+          "required_exports": [],
+          "required_endpoints": [],
+          "consumed_endpoints": [],
+          "published_events": [],
+          "consumed_events": [],
+          "database_tables": [],
+          "configs_used": []
+        }
+      },
+      {
+        "order": 2,
+        "module": "backend",
+        "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+        "lines_of_code": 1,
+        "depends_on": [],
+        "depended_by": [],
+        "criticality": 0.5,
+        "complexity": 1.0,
+        "flags": [],
+        "context": {
+          "module_docstring": "",
+          "comments": [],
+          "function_docs": {},
+          "class_docs": {}
+        },
+        "semantic_constraints": {
+          "file": "backend.py",
+          "required_exports": [],
+          "required_endpoints": [],
+          "consumed_endpoints": [],
+          "published_events": [],
+          "consumed_events": [],
+          "database_tables": [],
+          "configs_used": []
+        }
+      },
+      {
+        "order": 3,
+        "module": "frontend",
+        "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js",
+        "lines_of_code": 1,
+        "depends_on": [],
+        "depended_by": [],
+        "criticality": 0.5,
+        "complexity": 1.0,
+        "flags": [],
+        "context": {
+          "module_docstring": "",
+          "comments": [],
+          "function_docs": {},
+          "class_docs": {}
+        },
+        "semantic_constraints": {
+          "file": "frontend.js",
+          "required_exports": [],
+          "required_endpoints": [],
+          "consumed_endpoints": [],
+          "published_events": [],
+          "consumed_events": [],
+          "database_tables": [],
+          "configs_used": []
+        }
+      }
+    ],
+    "orm_modules": [],
+    "sql_modules": [],
+    "mined_context": {
+      "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\app_config.py": {
+        "module_docstring": "",
+        "comments": [],
+        "function_docs": {},
+        "class_docs": {}
+      },
+      "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py": {
+        "module_docstring": "",
+        "comments": [],
+        "function_docs": {},
+        "class_docs": {}
+      },
+      "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js": {
+        "module_docstring": "",
+        "comments": [],
+        "function_docs": {},
+        "class_docs": {}
+      }
+    },
+    "statistics": {
+      "total_modules": 3,
+      "total_edges": 0,
+      "total_lines_of_code": 4,
+      "num_orm_modules": 0,
+      "num_sql_modules": 0,
+      "num_critical_modules": 0,
+      "num_cycles": 0,
+      "avg_complexity": 1.0
+    },
+    "cycles": [],
+    "total_files": 3,
+    "total_lines": 4
+  },
+  "semantic_blueprint": {
+    "project_root": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src",
+    "project_paradigm": "modular_monolith",
+    "architecture_type": "modular_monolith",
+    "entrypoints": [],
+    "execution_flow": [
+      {
+        "step": 1,
+        "tier": "Business Services",
+        "description": "Domain logic execution and business rules",
+        "files": [
+          "backend.py",
+          "frontend.js"
+        ]
+      }
+    ],
+    "layers": {
+      "entrypoints": [],
+      "presentation_ui": [],
+      "api_gateway": [],
+      "event_handlers": [],
+      "business_services": [
+        "backend.py",
+        "frontend.js"
+      ],
+      "data_access_orm": [],
+      "shared_utilities": [
+        "app_config.py"
+      ]
+    },
+    "api_endpoints": [],
+    "event_channels": [],
+    "database_tables": [],
+    "interface_hierarchies": [],
+    "shared_configs": [],
+    "exported_symbols": [],
+    "cross_file_links": [],
+    "file_constraints": {
+      "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\app_config.py": {
+        "file": "app_config.py",
+        "required_exports": [],
+        "required_endpoints": [],
+        "consumed_endpoints": [],
+        "published_events": [],
+        "consumed_events": [],
+        "database_tables": [],
+        "configs_used": []
+      },
+      "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py": {
+        "file": "backend.py",
+        "required_exports": [],
+        "required_endpoints": [],
+        "consumed_endpoints": [],
+        "published_events": [],
+        "consumed_events": [],
+        "database_tables": [],
+        "configs_used": []
+      },
+      "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js": {
+        "file": "frontend.js",
+        "required_exports": [],
+        "required_endpoints": [],
+        "consumed_endpoints": [],
+        "published_events": [],
+        "consumed_events": [],
+        "database_tables": [],
+        "configs_used": []
+      }
+    }
+  },
+  "harmonization": {
+    "fixed_imports": 0,
+    "verified_routes": 0,
+    "verified_events": 0,
+    "broken_references": [],
+    "harmonized_files": []
+  },
+  "migration_results": [
+    {
+      "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\app_config.py",
+      "module": "app_config",
+      "success": true,
+      "attempts": 0,
+      "report": null,
+      "skipped": true
+    },
+    {
+      "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+      "module": "backend",
+      "success": true,
+      "attempts": 3,
+      "report": {
+        "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+        "timestamp": 1788771587.0460467,
+        "summary": "Migrated `backend.py`: 1 transforms via rule engine (high confidence); tests \u2717 failed; 0 security finding(s) \u2014 confidence: high",
+        "plan": {
+          "order": 2,
+          "module": "backend",
+          "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+          "lines_of_code": 1,
+          "depends_on": [],
+          "depended_by": [],
+          "criticality": 0.5,
+          "complexity": 1.0,
+          "flags": [],
+          "context": {
+            "module_docstring": "",
+            "comments": [],
+            "function_docs": {},
+            "class_docs": {}
+          },
+          "semantic_constraints": {
+            "file": "backend.py",
+            "required_exports": [],
+            "required_endpoints": [],
+            "consumed_endpoints": [],
+            "published_events": [],
+            "consumed_events": [],
+            "database_tables": [],
+            "configs_used": []
+          }
+        },
+        "transformations": {
+          "rule_based_count": 1,
+          "rule_transforms": [
+            {
+              "rule": "print_statement_to_function",
+              "description": "Convert Python 2 print statement to Python 3 print() function",
+              "lines": "1-1",
+              "confidence": "high",
+              "applied_by": "rule_engine"
+            }
+          ],
+          "ai_count": 0,
+          "method": "rule_engine",
+          "model_used": null,
+          "doc_updated": false
+        },
+        "test_results": {
+          "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+          "all_passed": false,
+          "failures": [
+            "DIFFERENTIAL: Old and new code produce different outputs",
+            "TEST_SUITE: Generated tests failed"
+          ],
+          "differential": {
+            "passed": false,
+            "old_output_preview": "",
+            "new_output_preview": "Server running\n",
+            "differences": [
+              "Line 1: OLD='<missing>' NEW='Server running'"
+            ],
+            "execution_error": ""
+          },
+          "security": {
+            "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+            "passed": true,
+            "summary": {
+              "critical": 0,
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "total": 0
+            },
+            "findings": []
+          },
+          "benchmark": {
+            "old_time_ms": 1513.48,
+            "new_time_ms": 1523.45,
+            "change_pct": 0.66,
+            "regression": false,
+            "details": "Performance within acceptable range (+0.7%)"
+          },
+          "test_suite": {
+            "passed": false,
+            "output": "",
+            "errors": "name 'Path' is not defined",
+            "returncode": -1
+          }
+        },
+        "critic_evaluation": {
+          "confidence": 0.825,
+          "reasoning": "Single candidate provided \u2014 accepted.",
+          "needs_human_review": false
+        },
+        "knowledge_applied": [
+          {
+            "record_id": "kr_9_1788541125",
+            "error_type": "migration_failure",
+            "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs', 'TEST_SUITE: Generated tests failed']",
+            "context": "print 'Server running'\n",
+            "fix_applied": "print('Server running')\n",
+            "rule_or_agent": "llm",
+            "migration_type": "python2to3",
+            "confidence": 1.0,
+            "times_applied": 7,
+            "timestamp": 1788541125.8574073
+          },
+          {
+            "record_id": "kr_8_1788540525",
+            "error_type": "migration_failure",
+            "error_pattern": "['TEST_SUITE: Generated tests failed']",
+            "context": "# Calculator module\ndef add(a, b):\n    print \"Adding numbers\"\n    return a + b\n",
+            "fix_applied": "# Calculator module\ndef add(a, b):\n    print(\"Adding numbers\")\n    return a + b\n",
+            "rule_or_agent": "llm",
+            "migration_type": "python2to3",
+            "confidence": 1.0,
+            "times_applied": 7,
+            "timestamp": 1788540525.5068958
+          },
+          {
+            "record_id": "kr_0_1788257549",
+            "error_type": "migration_failure",
+            "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs']",
+            "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, basestring):\n        raise TypeError, \"Expected a string\"\n",
+            "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, str):\n        raise TypeError(\"Expected a string\")\n    pri",
+            "rule_or_agent": "llm",
+            "migration_type": "python2to3",
+            "confidence": 1.0,
+            "times_applied": 1,
+            "timestamp": 1788257549.529678
+          },
+          {
+            "record_id": "kr_1_1788257593",
+            "error_type": "migration_failure",
+            "error_pattern": "['SECURITY: 0 critical, 3 high severity findings']",
+            "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
+            "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
+            "rule_or_agent": "llm",
+            "migration_type": "python2to3",
+            "confidence": 1.0,
+            "times_applied": 1,
+            "timestamp": 1788257593.1919627
+          },
+          {
+            "record_id": "kr_2_1788315107",
+            "error_type": "migration_failure",
+            "error_pattern": "['PERFORMANCE: 1210.6% regression detected', 'TEST_SUITE: Generated tests failed']",
+            "context": "/**\n * main.js\n * A standard template demonstrating essential JavaScript fundamentals.\n */\n\n// 1. Variables and Data Types\nconst applicationName = \"JS Starter Kit\";\nlet userCount = 0;\nlet isActive = true;\n\n// 2. Objects and Arrays\nconst defaultUser = {\n    username: \"GuestPlayer\",\n    score: 100,\n  ",
+            "fix_applied": "import React, { useState, useEffect, useCallback } from 'react';\n\nfunction AppStarterKit() {\n    // 1. Variables and Data Types\n    // applicationName, defaultUser, and colors are constants and do not change,\n    // so they are defined directly or as constants within the component.\n    const applica",
+            "rule_or_agent": "llm",
+            "migration_type": "python2to3",
+            "confidence": 1.0,
+            "times_applied": 1,
+            "timestamp": 1788315107.297841
+          }
+        ],
+        "diff": [
+          {
+            "type": "modified",
+            "line": 1,
+            "old": "print 'Server running'",
+            "new": "print('Server running')"
+          }
+        ],
+        "confidence_level": "high",
+        "flags": [],
+        "lines_changed": {
+          "total": 1,
+          "added": 0,
+          "removed": 0,
+          "modified": 1,
+          "unchanged": 0
+        }
+      },
+      "risk_score": 0.29375,
+      "risk_decision": "AUTO_COMMIT"
+    },
+    {
+      "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js",
+      "module": "frontend",
+      "success": true,
+      "attempts": 1,
+      "report": {
+        "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js",
+        "timestamp": 1788771616.332644,
+        "summary": "Migrated `frontend.js`: 1 transforms via rule engine (high confidence); 1 section(s) rewritten by hybrid [gemma4:31b-cloud]; tests \u2713 passed; 0 security finding(s) \u2014 confidence: high",
+        "plan": {
+          "order": 3,
+          "module": "frontend",
+          "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js",
+          "lines_of_code": 1,
+          "depends_on": [],
+          "depended_by": [],
+          "criticality": 0.5,
+          "complexity": 1.0,
+          "flags": [],
+          "context": {
+            "module_docstring": "",
+            "comments": [],
+            "function_docs": {},
+            "class_docs": {}
+          },
+          "semantic_constraints": {
+            "file": "frontend.js",
+            "required_exports": [],
+            "required_endpoints": [],
+            "consumed_endpoints": [],
+            "published_events": [],
+            "consumed_events": [],
+            "database_tables": [],
+            "configs_used": []
+          }
+        },
+        "transformations": {
+          "rule_based_count": 1,
+          "rule_transforms": [
+            {
+              "rule": "jquery_selector_comment",
+              "description": "Flag jQuery selectors for manual React conversion",
+              "lines": "1-1",
+              "confidence": "low",
+              "applied_by": "rule_engine"
+            }
+          ],
+          "ai_count": 1,
+          "method": "hybrid",
+          "model_used": "gemma4:31b-cloud",
+          "doc_updated": true
+        },
+        "test_results": {
+          "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js",
+          "all_passed": true,
+          "failures": [],
+          "differential": {
+            "passed": true,
+            "old_output_preview": "",
+            "new_output_preview": "",
+            "differences": [],
+            "execution_error": ""
+          },
+          "security": {
+            "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js",
+            "passed": true,
+            "summary": {
+              "critical": 0,
+              "high": 0,
+              "medium": 0,
+              "low": 0,
+              "total": 0
+            },
+            "findings": []
+          },
+          "benchmark": {
+            "old_time_ms": 1309.57,
+            "new_time_ms": 1756.33,
+            "change_pct": 34.12,
+            "regression": false,
+            "details": "Performance within acceptable range (+34.1%)"
+          },
+          "test_suite": {
+            "passed": true,
+            "output": "React/JS test suite passed via static analysis",
+            "errors": "",
+            "returncode": 0
+          }
+        },
+        "critic_evaluation": {
+          "confidence": 0.848,
+          "reasoning": "Single candidate provided \u2014 accepted.",
+          "needs_human_review": false
+        },
+        "knowledge_applied": [],
+        "diff": [
+          {
+            "type": "modified",
+            "line": 1,
+            "old": "$('#btn').click(function() { $('#msg').show(); });",
+            "new": "import React, { useState } from 'react';"
+          },
+          {
+            "type": "added",
+            "line": 2,
+            "content": ""
+          },
+          {
+            "type": "added",
+            "line": 3,
+            "content": "const MessageComponent = () => {"
+          },
+          {
+            "type": "added",
+            "line": 4,
+            "content": "  // State to track the visibility of the message"
+          },
+          {
+            "type": "added",
+            "line": 5,
+            "content": "  const [isVisible, setIsVisible] = useState(false);"
+          },
+          {
+            "type": "added",
+            "line": 6,
+            "content": ""
+          },
+          {
+            "type": "added",
+            "line": 7,
+            "content": "  // Handler to toggle the message visibility"
+          },
+          {
+            "type": "added",
+            "line": 8,
+            "content": "  const handleButtonClick = () => {"
+          },
+          {
+            "type": "added",
+            "line": 9,
+            "content": "    setIsVisible(true);"
+          },
+          {
+            "type": "added",
+            "line": 10,
+            "content": "  };"
+          },
+          {
+            "type": "added",
+            "line": 11,
+            "content": ""
+          },
+          {
+            "type": "added",
+            "line": 12,
+            "content": "  return ("
+          },
+          {
+            "type": "added",
+            "line": 13,
+            "content": "    <div style={{ padding: '20px', fontFamily: 'Arial, sans-serif' }}>"
+          },
+          {
+            "type": "added",
+            "line": 14,
+            "content": "      {/* Handle click event via the onClick prop */}"
+          },
+          {
+            "type": "added",
+            "line": 15,
+            "content": "      <button "
+          },
+          {
+            "type": "added",
+            "line": 16,
+            "content": "        id=\"btn\" "
+          },
+          {
+            "type": "added",
+            "line": 17,
+            "content": "        onClick={handleButtonClick}"
+          },
+          {
+            "type": "added",
+            "line": 18,
+            "content": "      >"
+          },
+          {
+            "type": "added",
+            "line": 19,
+            "content": "        Show Message"
+          },
+          {
+            "type": "added",
+            "line": 20,
+            "content": "      </button>"
+          },
+          {
+            "type": "added",
+            "line": 21,
+            "content": ""
+          },
+          {
+            "type": "added",
+            "line": 22,
+            "content": "      {/* Conditional rendering based on the isVisible state */}"
+          },
+          {
+            "type": "added",
+            "line": 23,
+            "content": "      {isVisible && ("
+          },
+          {
+            "type": "added",
+            "line": 24,
+            "content": "        <div "
+          },
+          {
+            "type": "added",
+            "line": 25,
+            "content": "          id=\"msg\" "
+          },
+          {
+            "type": "added",
+            "line": 26,
+            "content": "          style={{ marginTop: '10px', padding: '10px', backgroundColor: '#f0f0f0', border: '1px solid #ccc' }}"
+          },
+          {
+            "type": "added",
+            "line": 27,
+            "content": "        >"
+          },
+          {
+            "type": "added",
+            "line": 28,
+            "content": "          This is the message that was hidden!"
+          },
+          {
+            "type": "added",
+            "line": 29,
+            "content": "        </div>"
+          },
+          {
+            "type": "added",
+            "line": 30,
+            "content": "      )}"
+          },
+          {
+            "type": "added",
+            "line": 31,
+            "content": "    </div>"
+          },
+          {
+            "type": "added",
+            "line": 32,
+            "content": "  );"
+          },
+          {
+            "type": "added",
+            "line": 33,
+            "content": "};"
+          },
+          {
+            "type": "added",
+            "line": 34,
+            "content": ""
+          },
+          {
+            "type": "added",
+            "line": 35,
+            "content": "export default MessageComponent;"
+          }
+        ],
+        "confidence_level": "high",
+        "flags": [],
+        "lines_changed": {
+          "total": 35,
+          "added": 34,
+          "removed": 0,
+          "modified": 1,
+          "unchanged": 0
+        }
+      },
+      "risk_score": 0.038000000000000006,
+      "risk_decision": "AUTO_COMMIT"
+    }
+  ],
+  "project_summary": {
+    "total_files_migrated": 2,
+    "total_lines_changed": 36,
+    "confidence_distribution": {
+      "high": 2,
+      "medium": 0,
+      "low": 0
+    },
+    "transformations": {
+      "rule_based": 2,
+      "ai_based": 1,
+      "total": 3
+    },
+    "flags": [],
+    "files_needing_review": []
+  },
+  "roi": {
+    "lines_migrated": 4,
+    "files_migrated": 3,
+    "transformations": {
+      "total": 3,
+      "rule_based": 2,
+      "ai_based": 1
+    },
+    "pipeline_duration_minutes": 1.22,
+    "estimated_manual": {
+      "hours": 0.03,
+      "cost_usd": 2.4
+    },
+    "actual_automated": {
+      "hours": 0.0204,
+      "cost_usd": 0.15
+    },
+    "savings": {
+      "hours_saved": 0.01,
+      "cost_saved_usd": 2.25,
+      "speedup_factor": 1.6
+    }
+  },
+  "metrics": {
+    "start_time": 1788771543.0340788,
+    "files_processed": 3,
+    "files_succeeded": 3,
+    "files_failed": 0,
+    "total_transforms": 3,
+    "rule_transforms": 2,
+    "ai_transforms": 1,
+    "self_correction_loops": 3,
+    "budget_used_usd": 0.14514
+  },
+  "knowledge_base_stats": {
+    "total_records": 16,
+    "error_types": {
+      "migration_failure": 16
+    },
+    "total_fixes_applied": 29,
+    "avg_confidence": 1.0
+  },
+  "elapsed_seconds": 73.32
+}

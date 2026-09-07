@@ -1,0 +1,278 @@
+{
+  "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js",
+  "timestamp": 1788771616.332644,
+  "summary": "Migrated `frontend.js`: 1 transforms via rule engine (high confidence); 1 section(s) rewritten by hybrid [gemma4:31b-cloud]; tests \u2713 passed; 0 security finding(s) \u2014 confidence: high",
+  "plan": {
+    "order": 3,
+    "module": "frontend",
+    "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js",
+    "lines_of_code": 1,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "frontend.js",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 1,
+    "rule_transforms": [
+      {
+        "rule": "jquery_selector_comment",
+        "description": "Flag jQuery selectors for manual React conversion",
+        "lines": "1-1",
+        "confidence": "low",
+        "applied_by": "rule_engine"
+      }
+    ],
+    "ai_count": 1,
+    "method": "hybrid",
+    "model_used": "gemma4:31b-cloud",
+    "doc_updated": true
+  },
+  "test_results": {
+    "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js",
+    "all_passed": true,
+    "failures": [],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\frontend.js",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 1309.57,
+      "new_time_ms": 1756.33,
+      "change_pct": 34.12,
+      "regression": false,
+      "details": "Performance within acceptable range (+34.1%)"
+    },
+    "test_suite": {
+      "passed": true,
+      "output": "React/JS test suite passed via static analysis",
+      "errors": "",
+      "returncode": 0
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.848,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "$('#btn').click(function() { $('#msg').show(); });",
+      "new": "import React, { useState } from 'react';"
+    },
+    {
+      "type": "added",
+      "line": 2,
+      "content": ""
+    },
+    {
+      "type": "added",
+      "line": 3,
+      "content": "const MessageComponent = () => {"
+    },
+    {
+      "type": "added",
+      "line": 4,
+      "content": "  // State to track the visibility of the message"
+    },
+    {
+      "type": "added",
+      "line": 5,
+      "content": "  const [isVisible, setIsVisible] = useState(false);"
+    },
+    {
+      "type": "added",
+      "line": 6,
+      "content": ""
+    },
+    {
+      "type": "added",
+      "line": 7,
+      "content": "  // Handler to toggle the message visibility"
+    },
+    {
+      "type": "added",
+      "line": 8,
+      "content": "  const handleButtonClick = () => {"
+    },
+    {
+      "type": "added",
+      "line": 9,
+      "content": "    setIsVisible(true);"
+    },
+    {
+      "type": "added",
+      "line": 10,
+      "content": "  };"
+    },
+    {
+      "type": "added",
+      "line": 11,
+      "content": ""
+    },
+    {
+      "type": "added",
+      "line": 12,
+      "content": "  return ("
+    },
+    {
+      "type": "added",
+      "line": 13,
+      "content": "    <div style={{ padding: '20px', fontFamily: 'Arial, sans-serif' }}>"
+    },
+    {
+      "type": "added",
+      "line": 14,
+      "content": "      {/* Handle click event via the onClick prop */}"
+    },
+    {
+      "type": "added",
+      "line": 15,
+      "content": "      <button "
+    },
+    {
+      "type": "added",
+      "line": 16,
+      "content": "        id=\"btn\" "
+    },
+    {
+      "type": "added",
+      "line": 17,
+      "content": "        onClick={handleButtonClick}"
+    },
+    {
+      "type": "added",
+      "line": 18,
+      "content": "      >"
+    },
+    {
+      "type": "added",
+      "line": 19,
+      "content": "        Show Message"
+    },
+    {
+      "type": "added",
+      "line": 20,
+      "content": "      </button>"
+    },
+    {
+      "type": "added",
+      "line": 21,
+      "content": ""
+    },
+    {
+      "type": "added",
+      "line": 22,
+      "content": "      {/* Conditional rendering based on the isVisible state */}"
+    },
+    {
+      "type": "added",
+      "line": 23,
+      "content": "      {isVisible && ("
+    },
+    {
+      "type": "added",
+      "line": 24,
+      "content": "        <div "
+    },
+    {
+      "type": "added",
+      "line": 25,
+      "content": "          id=\"msg\" "
+    },
+    {
+      "type": "added",
+      "line": 26,
+      "content": "          style={{ marginTop: '10px', padding: '10px', backgroundColor: '#f0f0f0', border: '1px solid #ccc' }}"
+    },
+    {
+      "type": "added",
+      "line": 27,
+      "content": "        >"
+    },
+    {
+      "type": "added",
+      "line": 28,
+      "content": "          This is the message that was hidden!"
+    },
+    {
+      "type": "added",
+      "line": 29,
+      "content": "        </div>"
+    },
+    {
+      "type": "added",
+      "line": 30,
+      "content": "      )}"
+    },
+    {
+      "type": "added",
+      "line": 31,
+      "content": "    </div>"
+    },
+    {
+      "type": "added",
+      "line": 32,
+      "content": "  );"
+    },
+    {
+      "type": "added",
+      "line": 33,
+      "content": "};"
+    },
+    {
+      "type": "added",
+      "line": 34,
+      "content": ""
+    },
+    {
+      "type": "added",
+      "line": 35,
+      "content": "export default MessageComponent;"
+    }
+  ],
+  "confidence_level": "high",
+  "flags": [],
+  "lines_changed": {
+    "total": 35,
+    "added": 34,
+    "removed": 0,
+    "modified": 1,
+    "unchanged": 0
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "filepath": "d:\\final\\tests\\sample_codebases\\js\\user_processor.js",
+  "timestamp": 1788762386.8699954,
+  "summary": "Migrated `user_processor.js`: 4 transforms via rule engine (high confidence); 1 section(s) rewritten by hybrid [gemma4:31b-cloud]; tests \u2713 passed; 0 security finding(s) \u2014 confidence: high",
+  "plan": {
+    "order": 1,
+    "module": "user_processor",
+    "filepath": "d:\\final\\tests\\sample_codebases\\js\\user_processor.js",
+    "lines_of_code": 15,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [
+        "// Sample JavaScript legacy file"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "user_processor.js",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 4,
+    "rule_transforms": [
+      {
+        "rule": "var_to_let",
+        "description": "Replace var declarations with let/const",
+        "lines": "5-5",
+        "confidence": "medium",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "var_to_let",
+        "description": "Replace var declarations with let/const",
+        "lines": "6-6",
+        "confidence": "medium",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "require_to_import",
+        "description": "Convert CommonJS require to ES6 import",
+        "lines": "2-2",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "module_exports_to_export",
+        "description": "Convert module.exports to export default",
+        "lines": "15-15",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      }
+    ],
+    "ai_count": 1,
+    "method": "hybrid",
+    "model_used": "gemma4:31b-cloud",
+    "doc_updated": true
+  },
+  "test_results": {
+    "filepath": "d:\\final\\tests\\sample_codebases\\js\\user_processor.js",
+    "all_passed": true,
+    "failures": [],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "d:\\final\\tests\\sample_codebases\\js\\user_processor.js",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 529.11,
+      "new_time_ms": 1434.34,
+      "change_pct": 171.09,
+      "regression": false,
+      "details": "Performance within acceptable range (+171.1%)"
+    },
+    "test_suite": {
+      "passed": true,
+      "output": "React/JS test suite passed via static analysis",
+      "errors": "",
+      "returncode": 0
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.848,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "// Sample JavaScript legacy file",
+      "new": "import fs from \"fs\";"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "const fs = require('fs');",
+      "new": ""
+    },
+    {
+      "type": "modified",
+      "line": 3,
+      "old": "",
+      "new": "interface User {"
+    },
+    {
+      "type": "modified",
+      "line": 4,
+      "old": "function processUserData(user, scoreMultiplier) {",
+      "new": "    id: string | number;"
+    },
+    {
+      "type": "modified",
+      "line": 5,
+      "old": "    var totalScore = user.score * scoreMultiplier;",
+      "new": "    name: string;"
+    },
+    {
+      "type": "modified",
+      "line": 6,
+      "old": "    var status = totalScore > 100 ? \"Qualified\" : \"Pending\";",
+      "new": "    score: number;"
+    },
+    {
+      "type": "modified",
+      "line": 7,
+      "old": "    return {",
+      "new": "}"
+    },
+    {
+      "type": "modified",
+      "line": 8,
+      "old": "        id: user.id,",
+      "new": ""
+    },
+    {
+      "type": "modified",
+      "line": 9,
+      "old": "        name: user.name,",
+      "new": "interface ProcessedUser {"
+    },
+    {
+      "type": "modified",
+      "line": 10,
+      "old": "        totalScore: totalScore,",
+      "new": "    id: string | number;"
+    },
+    {
+      "type": "modified",
+      "line": 11,
+      "old": "        status: status",
+      "new": "    name: string;"
+    },
+    {
+      "type": "modified",
+      "line": 12,
+      "old": "    };",
+      "new": "    totalScore: number;"
+    },
+    {
+      "type": "modified",
+      "line": 13,
+      "old": "}",
+      "new": "    status: \"Qualified\" | \"Pending\";"
+    },
+    {
+      "type": "modified",
+      "line": 14,
+      "old": "",
+      "new": "}"
+    },
+    {
+      "type": "modified",
+      "line": 15,
+      "old": "module.exports = processUserData;",
+      "new": ""
+    },
+    {
+      "type": "added",
+      "line": 16,
+      "content": "/**"
+    },
+    {
+      "type": "added",
+      "line": 17,
+      "content": " * Calculates the total score and determines the qualification status for a user."
+    },
+    {
+      "type": "added",
+      "line": 18,
+      "content": " * "
+    },
+    {
+      "type": "added",
+      "line": 19,
+      "content": " * @param user - The user profile containing base score and identity."
+    },
+    {
+      "type": "added",
+      "line": 20,
+      "content": " * @param scoreMultiplier - The factor used to scale the base score."
+    },
+    {
+      "type": "added",
+      "line": 21,
+      "content": " * @returns A ProcessedUser object containing the final score and qualification status."
+    },
+    {
+      "type": "added",
+      "line": 22,
+      "content": " */"
+    },
+    {
+      "type": "added",
+      "line": 23,
+      "content": "function processUserData(user: User, scoreMultiplier: number): ProcessedUser {"
+    },
+    {
+      "type": "added",
+      "line": 24,
+      "content": "    const totalScore: number = user.score * scoreMultiplier;"
+    },
+    {
+      "type": "added",
+      "line": 25,
+      "content": "    const status: \"Qualified\" | \"Pending\" = totalScore > 100 ? \"Qualified\" : \"Pending\";"
+    },
+    {
+      "type": "added",
+      "line": 26,
+      "content": "    "
+    },
+    {
+      "type": "added",
+      "line": 27,
+      "content": "    return {"
+    },
+    {
+      "type": "added",
+      "line": 28,
+      "content": "        id: user.id,"
+    },
+    {
+      "type": "added",
+      "line": 29,
+      "content": "        name: user.name,"
+    },
+    {
+      "type": "added",
+      "line": 30,
+      "content": "        totalScore: totalScore,"
+    },
+    {
+      "type": "added",
+      "line": 31,
+      "content": "        status: status"
+    },
+    {
+      "type": "added",
+      "line": 32,
+      "content": "    };"
+    },
+    {
+      "type": "added",
+      "line": 33,
+      "content": "}"
+    },
+    {
+      "type": "added",
+      "line": 34,
+      "content": ""
+    },
+    {
+      "type": "added",
+      "line": 35,
+      "content": "export default processUserData;"
+    }
+  ],
+  "confidence_level": "high",
+  "flags": [],
+  "lines_changed": {
+    "total": 35,
+    "added": 20,
+    "removed": 0,
+    "modified": 15,
+    "unchanged": 0
+  }
+}

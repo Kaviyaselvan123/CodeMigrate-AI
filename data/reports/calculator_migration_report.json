@@ -1,0 +1,188 @@
+{
+  "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-27\\test_single_file_folder_migrat0\\single_src\\calculator.py",
+  "timestamp": 1788761202.1902997,
+  "summary": "Migrated `calculator.py`: 1 transforms via rule engine (high confidence); tests \u2717 failed; 0 security finding(s) \u2014 confidence: high",
+  "plan": {
+    "order": 1,
+    "module": "calculator",
+    "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-27\\test_single_file_folder_migrat0\\single_src\\calculator.py",
+    "lines_of_code": 4,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [
+        "# Calculator module"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "calculator.py",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 1,
+    "rule_transforms": [
+      {
+        "rule": "print_statement_to_function",
+        "description": "Convert Python 2 print statement to Python 3 print() function",
+        "lines": "3-3",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      }
+    ],
+    "ai_count": 0,
+    "method": "rule_engine",
+    "model_used": null,
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-27\\test_single_file_folder_migrat0\\single_src\\calculator.py",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-27\\test_single_file_folder_migrat0\\single_src\\calculator.py",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 1591.21,
+      "new_time_ms": 1598.45,
+      "change_pct": 0.46,
+      "regression": false,
+      "details": "Performance within acceptable range (+0.5%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.87,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [
+    {
+      "record_id": "kr_8_1788540525",
+      "error_type": "migration_failure",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "# Calculator module\ndef add(a, b):\n    print \"Adding numbers\"\n    return a + b\n",
+      "fix_applied": "# Calculator module\ndef add(a, b):\n    print(\"Adding numbers\")\n    return a + b\n",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 6,
+      "timestamp": 1788540525.5068958
+    },
+    {
+      "record_id": "kr_4_1788332753",
+      "error_type": "migration_failure",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Calculator Module (Python 2 style)\nDemonstrates various Python 2 patterns that need migration.\n\"\"\"\n\nimport string\nimport sys\n\n\nclass Calculator:\n    \"\"\"A simple calculator with Python 2 patterns.\"\"\"\n    \n    def __init__(self, name=\"Calculator\"):\n        self.name ",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Calculator Module (Python 2 style)\nDemonstrates various Python 2 patterns that need migration.\n\"\"\"\n\nimport string\nimport sys\n\n\nclass Calculator:\n    \"\"\"A simple calculator with Python 2 patterns.\"\"\"\n    \n    def __init__(self, name=\"Calculator\"):\n        self.name ",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1788332753.2524288
+    },
+    {
+      "record_id": "kr_0_1788257549",
+      "error_type": "migration_failure",
+      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, basestring):\n        raise TypeError, \"Expected a string\"\n",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, str):\n        raise TypeError(\"Expected a string\")\n    pri",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1788257549.529678
+    },
+    {
+      "record_id": "kr_6_1788332881",
+      "error_type": "migration_failure",
+      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs', 'TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, basestring):\n        raise TypeError, \"Expected a string\"\n",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, str):\n        raise TypeError(\"Expected a string\")\n    pri",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1788332881.9178216
+    },
+    {
+      "record_id": "kr_9_1788541125",
+      "error_type": "migration_failure",
+      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs', 'TEST_SUITE: Generated tests failed']",
+      "context": "print 'Server running'\n",
+      "fix_applied": "print('Server running')\n",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 5,
+      "timestamp": 1788541125.8574073
+    }
+  ],
+  "diff": [
+    {
+      "type": "unchanged",
+      "line": 1,
+      "content": "# Calculator module"
+    },
+    {
+      "type": "unchanged",
+      "line": 2,
+      "content": "def add(a, b):"
+    },
+    {
+      "type": "modified",
+      "line": 3,
+      "old": "    print \"Adding numbers\"",
+      "new": "    print(\"Adding numbers\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 4,
+      "content": "    return a + b"
+    }
+  ],
+  "confidence_level": "high",
+  "flags": [],
+  "lines_changed": {
+    "total": 1,
+    "added": 0,
+    "removed": 0,
+    "modified": 1,
+    "unchanged": 3
+  }
+}

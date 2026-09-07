@@ -1,0 +1,1121 @@
+{
+  "filepath": "D:\\final\\tests\\sample_legacy_code\\web_handler.py",
+  "timestamp": 1788332948.1508367,
+  "summary": "Migrated `web_handler.py`: 20 transforms via rule engine (high confidence); tests \u2717 failed; 3 security finding(s) \u2014 confidence: high",
+  "plan": {
+    "order": 4,
+    "module": "web_handler",
+    "filepath": "D:\\final\\tests\\sample_legacy_code\\web_handler.py",
+    "lines_of_code": 154,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [
+        "# -*- coding: utf-8 -*-",
+        "# Simulated ORM base (Feature 14 detection)",
+        "# Raw SQL query (Feature 14 \u2014 should be flagged)",
+        "# Create some users",
+        "# List users",
+        "# Try a 404"
+      ],
+      "function_docs": {},
+      "class_docs": {},
+      "previous_failures": [
+        "SECURITY: 0 critical, 3 high severity findings",
+        "TEST_SUITE: Generated tests failed"
+      ]
+    }
+  },
+  "transformations": {
+    "rule_based_count": 20,
+    "rule_transforms": [
+      {
+        "rule": "print_statement_to_function",
+        "description": "Convert Python 2 print statement to Python 3 print() function",
+        "lines": "49-49",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "print_statement_to_function",
+        "description": "Convert Python 2 print statement to Python 3 print() function",
+        "lines": "54-54",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "print_statement_to_function",
+        "description": "Convert Python 2 print statement to Python 3 print() function",
+        "lines": "60-60",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "print_statement_to_function",
+        "description": "Convert Python 2 print statement to Python 3 print() function",
+        "lines": "69-69",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "print_statement_to_function",
+        "description": "Convert Python 2 print statement to Python 3 print() function",
+        "lines": "80-80",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "print_statement_to_function",
+        "description": "Convert Python 2 print statement to Python 3 print() function",
+        "lines": "85-85",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "print_statement_to_function",
+        "description": "Convert Python 2 print statement to Python 3 print() function",
+        "lines": "100-100",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "print_statement_to_function",
+        "description": "Convert Python 2 print statement to Python 3 print() function",
+        "lines": "108-108",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "print_statement_to_function",
+        "description": "Convert Python 2 print statement to Python 3 print() function",
+        "lines": "141-141",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "print_statement_to_function",
+        "description": "Convert Python 2 print statement to Python 3 print() function",
+        "lines": "150-150",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "print_statement_to_function",
+        "description": "Convert Python 2 print statement to Python 3 print() function",
+        "lines": "154-154",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "dict_has_key",
+        "description": "Replace dict.has_key(x) with x in dict",
+        "lines": "62-62",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "dict_has_key",
+        "description": "Replace dict.has_key(x) with x in dict",
+        "lines": "102-102",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "unicode_to_str",
+        "description": "Replace unicode() with str()",
+        "lines": "109-109",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "except_comma_to_as",
+        "description": "Convert 'except Type, var' to 'except Type as var'",
+        "lines": "107-107",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "raise_comma_to_call",
+        "description": "Convert 'raise Type, msg' to 'raise Type(msg)'",
+        "lines": "121-121",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "raise_comma_to_call",
+        "description": "Convert 'raise Type, msg' to 'raise Type(msg)'",
+        "lines": "127-127",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "dict_iteritems",
+        "description": "Replace .iteritems() with .items()",
+        "lines": "72-72",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "apply_to_star_args",
+        "description": "Replace apply(func, args) with func(*args)",
+        "lines": "105-105",
+        "confidence": "medium",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "basestring_to_str",
+        "description": "Replace basestring with str",
+        "lines": "126-126",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      }
+    ],
+    "ai_count": 0,
+    "method": "rule_engine",
+    "model_used": null,
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "D:\\final\\tests\\sample_legacy_code\\web_handler.py",
+    "all_passed": false,
+    "failures": [
+      "SECURITY: 0 critical, 3 high severity findings",
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "D:\\final\\tests\\sample_legacy_code\\web_handler.py",
+      "passed": false,
+      "summary": {
+        "critical": 0,
+        "high": 3,
+        "medium": 0,
+        "low": 0,
+        "total": 3
+      },
+      "findings": [
+        {
+          "rule_id": "SEC001",
+          "title": "Potential SQL Injection",
+          "description": "String formatting used in SQL query construction. Use parameterized queries instead.",
+          "severity": "HIGH",
+          "line": 48,
+          "content": "query = \"INSERT INTO users (username, email) VALUES ('%s', '%s')\" % (username, email)",
+          "recommendation": "Use parameterized queries or ORM methods instead of string formatting in SQL.",
+          "cwe_id": "CWE-89"
+        },
+        {
+          "rule_id": "SEC001",
+          "title": "Potential SQL Injection",
+          "description": "String formatting used in SQL query construction. Use parameterized queries instead.",
+          "severity": "HIGH",
+          "line": 59,
+          "content": "query = \"SELECT * FROM users WHERE id = %d\" % user_id",
+          "recommendation": "Use parameterized queries or ORM methods instead of string formatting in SQL.",
+          "cwe_id": "CWE-89"
+        },
+        {
+          "rule_id": "SEC001",
+          "title": "Potential SQL Injection",
+          "description": "String formatting used in SQL query construction. Use parameterized queries instead.",
+          "severity": "HIGH",
+          "line": 79,
+          "content": "query = \"UPDATE users SET is_active = 0 WHERE id = %d\" % user_id",
+          "recommendation": "Use parameterized queries or ORM methods instead of string formatting in SQL.",
+          "cwe_id": "CWE-89"
+        }
+      ]
+    },
+    "benchmark": {
+      "old_time_ms": 1415.58,
+      "new_time_ms": 1411.88,
+      "change_pct": -0.26,
+      "regression": false,
+      "details": "Performance within acceptable range (-0.3%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "============================= test session starts =============================\nplatform win32 -- Python 3.12.2, pytest-9.1.1, pluggy-1.6.0 -- D:\\final\\venv\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\kaviy\\AppData\\Local\\Temp\\tmpo07ar93v\nplugins: anyio-4.14.2, asyncio-1.4.0\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 0 items / 1 error\n\n=================================== ERRORS ====================================\n_______________________ ERROR collecting test_module.py _______________________\nD:\\final\\venv\\Lib\\site-packages\\_pytest\\python.py:508: in importtestmodule\n    mod = import_path(\nD:\\final\\venv\\Lib\\site-packages\\_pytest\\pathlib.py:596: in import_path\n    importlib.import_module(module_name)\n..\\..\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\final\\venv\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:179: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\final\\venv\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:348: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\Programs\\Python\\Python312\\Lib\\ast.py:52: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\kaviy\\AppData\\Local\\Temp\\tmpo07ar93v\\test_module.py\", line 1\nE       ```python\nE       ^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_module.py\n!!!",
+      "errors": "",
+      "returncode": 2
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.87,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [
+    {
+      "record_id": "kr_1_1788257593",
+      "error_type": "migration_failure",
+      "error_pattern": "['SECURITY: 0 critical, 3 high severity findings']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1788257593.1919627
+    },
+    {
+      "record_id": "kr_4_1788332753",
+      "error_type": "migration_failure",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Calculator Module (Python 2 style)\nDemonstrates various Python 2 patterns that need migration.\n\"\"\"\n\nimport string\nimport sys\n\n\nclass Calculator:\n    \"\"\"A simple calculator with Python 2 patterns.\"\"\"\n    \n    def __init__(self, name=\"Calculator\"):\n        self.name ",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Calculator Module (Python 2 style)\nDemonstrates various Python 2 patterns that need migration.\n\"\"\"\n\nimport string\nimport sys\n\n\nclass Calculator:\n    \"\"\"A simple calculator with Python 2 patterns.\"\"\"\n    \n    def __init__(self, name=\"Calculator\"):\n        self.name ",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1788332753.2524288
+    },
+    {
+      "record_id": "kr_0_1788257549",
+      "error_type": "migration_failure",
+      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, basestring):\n        raise TypeError, \"Expected a string\"\n",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, str):\n        raise TypeError(\"Expected a string\")\n    pri",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1788257549.529678
+    },
+    {
+      "record_id": "kr_6_1788332881",
+      "error_type": "migration_failure",
+      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs', 'TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, basestring):\n        raise TypeError, \"Expected a string\"\n",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, str):\n        raise TypeError(\"Expected a string\")\n    pri",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1788332881.9178216
+    },
+    {
+      "record_id": "kr_5_1788332816",
+      "error_type": "migration_failure",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Data Processor (Python 2 style)\nProcesses CSV-like data using Python 2 patterns.\nImports from calculator and string_utils to demonstrate dependencies.\n\"\"\"\n\nimport csv\nimport sys\nfrom calculator import Calculator\nfrom string_utils import truncate_string, capitalize_",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Data Processor (Python 2 style)\nProcesses CSV-like data using Python 2 patterns.\nImports from calculator and string_utils to demonstrate dependencies.\n\"\"\"\n\nimport csv\nimport sys\nfrom calculator import Calculator\nfrom string_utils import truncate_string, capitalize_",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1788332816.1376936
+    }
+  ],
+  "diff": [
+    {
+      "type": "unchanged",
+      "line": 1,
+      "content": "# -*- coding: utf-8 -*-"
+    },
+    {
+      "type": "unchanged",
+      "line": 2,
+      "content": "\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 3,
+      "content": "Legacy Web Handler (Python 2 style)"
+    },
+    {
+      "type": "unchanged",
+      "line": 4,
+      "content": "Simulates a basic web request handler with ORM-like models."
+    },
+    {
+      "type": "unchanged",
+      "line": 5,
+      "content": "Demonstrates database/schema awareness (Feature 14)."
+    },
+    {
+      "type": "unchanged",
+      "line": 6,
+      "content": "\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 7,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 8,
+      "content": "import sys"
+    },
+    {
+      "type": "unchanged",
+      "line": 9,
+      "content": "import json"
+    },
+    {
+      "type": "unchanged",
+      "line": 10,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 11,
+      "content": "# Simulated ORM base (Feature 14 detection)"
+    },
+    {
+      "type": "unchanged",
+      "line": 12,
+      "content": "class Model:"
+    },
+    {
+      "type": "unchanged",
+      "line": 13,
+      "content": "    \"\"\"Base ORM model class (simulated).\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 14,
+      "content": "    pass"
+    },
+    {
+      "type": "unchanged",
+      "line": 15,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 16,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 17,
+      "content": "class User(Model):"
+    },
+    {
+      "type": "unchanged",
+      "line": 18,
+      "content": "    \"\"\"User model \u2014 should be flagged as ORM model (Feature 14).\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 19,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 20,
+      "content": "    def __init__(self, user_id, username, email):"
+    },
+    {
+      "type": "unchanged",
+      "line": 21,
+      "content": "        self.user_id = user_id"
+    },
+    {
+      "type": "unchanged",
+      "line": 22,
+      "content": "        self.username = username"
+    },
+    {
+      "type": "unchanged",
+      "line": 23,
+      "content": "        self.email = email"
+    },
+    {
+      "type": "unchanged",
+      "line": 24,
+      "content": "        self.is_active = True"
+    },
+    {
+      "type": "unchanged",
+      "line": 25,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 26,
+      "content": "    def __repr__(self):"
+    },
+    {
+      "type": "unchanged",
+      "line": 27,
+      "content": "        return \"User(%s, %s)\" % (self.user_id, self.username)"
+    },
+    {
+      "type": "unchanged",
+      "line": 28,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 29,
+      "content": "    def to_dict(self):"
+    },
+    {
+      "type": "unchanged",
+      "line": 30,
+      "content": "        return {"
+    },
+    {
+      "type": "unchanged",
+      "line": 31,
+      "content": "            \"id\": self.user_id,"
+    },
+    {
+      "type": "unchanged",
+      "line": 32,
+      "content": "            \"username\": self.username,"
+    },
+    {
+      "type": "unchanged",
+      "line": 33,
+      "content": "            \"email\": self.email,"
+    },
+    {
+      "type": "unchanged",
+      "line": 34,
+      "content": "            \"active\": self.is_active,"
+    },
+    {
+      "type": "unchanged",
+      "line": 35,
+      "content": "        }"
+    },
+    {
+      "type": "unchanged",
+      "line": 36,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 37,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 38,
+      "content": "class UserRepository:"
+    },
+    {
+      "type": "unchanged",
+      "line": 39,
+      "content": "    \"\"\"Handles user data operations with raw SQL (Feature 14).\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 40,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 41,
+      "content": "    def __init__(self):"
+    },
+    {
+      "type": "unchanged",
+      "line": 42,
+      "content": "        self._users = {}"
+    },
+    {
+      "type": "unchanged",
+      "line": 43,
+      "content": "        self._next_id = 1"
+    },
+    {
+      "type": "unchanged",
+      "line": 44,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 45,
+      "content": "    def create_user(self, username, email):"
+    },
+    {
+      "type": "unchanged",
+      "line": 46,
+      "content": "        \"\"\"Create a new user.\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 47,
+      "content": "        # Raw SQL query (Feature 14 \u2014 should be flagged)"
+    },
+    {
+      "type": "unchanged",
+      "line": 48,
+      "content": "        query = \"INSERT INTO users (username, email) VALUES ('%s', '%s')\" % (username, email)"
+    },
+    {
+      "type": "modified",
+      "line": 49,
+      "old": "        print \"Executing SQL:\", query",
+      "new": "        print(\"Executing SQL:\", query)"
+    },
+    {
+      "type": "unchanged",
+      "line": 50,
+      "content": "        "
+    },
+    {
+      "type": "unchanged",
+      "line": 51,
+      "content": "        user = User(self._next_id, username, email)"
+    },
+    {
+      "type": "unchanged",
+      "line": 52,
+      "content": "        self._users[self._next_id] = user"
+    },
+    {
+      "type": "unchanged",
+      "line": 53,
+      "content": "        self._next_id = self._next_id + 1"
+    },
+    {
+      "type": "modified",
+      "line": 54,
+      "old": "        print \"Created user:\", user",
+      "new": "        print(\"Created user:\", user)"
+    },
+    {
+      "type": "unchanged",
+      "line": 55,
+      "content": "        return user"
+    },
+    {
+      "type": "unchanged",
+      "line": 56,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 57,
+      "content": "    def find_user(self, user_id):"
+    },
+    {
+      "type": "unchanged",
+      "line": 58,
+      "content": "        \"\"\"Find user by ID.\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 59,
+      "content": "        query = \"SELECT * FROM users WHERE id = %d\" % user_id"
+    },
+    {
+      "type": "modified",
+      "line": 60,
+      "old": "        print \"Executing SQL:\", query",
+      "new": "        print(\"Executing SQL:\", query)"
+    },
+    {
+      "type": "unchanged",
+      "line": 61,
+      "content": "        "
+    },
+    {
+      "type": "modified",
+      "line": 62,
+      "old": "        if self._users.has_key(user_id):",
+      "new": "        if self.user_id in _users:"
+    },
+    {
+      "type": "unchanged",
+      "line": 63,
+      "content": "            return self._users[user_id]"
+    },
+    {
+      "type": "unchanged",
+      "line": 64,
+      "content": "        return None"
+    },
+    {
+      "type": "unchanged",
+      "line": 65,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 66,
+      "content": "    def list_users(self):"
+    },
+    {
+      "type": "unchanged",
+      "line": 67,
+      "content": "        \"\"\"List all active users.\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 68,
+      "content": "        query = \"SELECT * FROM users WHERE is_active = 1\""
+    },
+    {
+      "type": "modified",
+      "line": 69,
+      "old": "        print \"Executing SQL:\", query",
+      "new": "        print(\"Executing SQL:\", query)"
+    },
+    {
+      "type": "unchanged",
+      "line": 70,
+      "content": "        "
+    },
+    {
+      "type": "unchanged",
+      "line": 71,
+      "content": "        active = []"
+    },
+    {
+      "type": "modified",
+      "line": 72,
+      "old": "        for uid, user in self._users.iteritems():",
+      "new": "        for uid, user in self._users.items():"
+    },
+    {
+      "type": "unchanged",
+      "line": 73,
+      "content": "            if user.is_active:"
+    },
+    {
+      "type": "unchanged",
+      "line": 74,
+      "content": "                active.append(user)"
+    },
+    {
+      "type": "unchanged",
+      "line": 75,
+      "content": "        return active"
+    },
+    {
+      "type": "unchanged",
+      "line": 76,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 77,
+      "content": "    def delete_user(self, user_id):"
+    },
+    {
+      "type": "unchanged",
+      "line": 78,
+      "content": "        \"\"\"Soft-delete a user.\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 79,
+      "content": "        query = \"UPDATE users SET is_active = 0 WHERE id = %d\" % user_id"
+    },
+    {
+      "type": "modified",
+      "line": 80,
+      "old": "        print \"Executing SQL:\", query",
+      "new": "        print(\"Executing SQL:\", query)"
+    },
+    {
+      "type": "unchanged",
+      "line": 81,
+      "content": "        "
+    },
+    {
+      "type": "unchanged",
+      "line": 82,
+      "content": "        user = self.find_user(user_id)"
+    },
+    {
+      "type": "unchanged",
+      "line": 83,
+      "content": "        if user:"
+    },
+    {
+      "type": "unchanged",
+      "line": 84,
+      "content": "            user.is_active = False"
+    },
+    {
+      "type": "modified",
+      "line": 85,
+      "old": "            print \"Deleted user:\", user",
+      "new": "            print(\"Deleted user:\", user)"
+    },
+    {
+      "type": "unchanged",
+      "line": 86,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 87,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 88,
+      "content": "class WebHandler:"
+    },
+    {
+      "type": "unchanged",
+      "line": 89,
+      "content": "    \"\"\"Simple request handler with Python 2 patterns.\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 90,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 91,
+      "content": "    def __init__(self):"
+    },
+    {
+      "type": "unchanged",
+      "line": 92,
+      "content": "        self.repo = UserRepository()"
+    },
+    {
+      "type": "unchanged",
+      "line": 93,
+      "content": "        self.routes = {"
+    },
+    {
+      "type": "unchanged",
+      "line": 94,
+      "content": "            \"/users\": self.handle_list_users,"
+    },
+    {
+      "type": "unchanged",
+      "line": 95,
+      "content": "            \"/users/create\": self.handle_create_user,"
+    },
+    {
+      "type": "unchanged",
+      "line": 96,
+      "content": "        }"
+    },
+    {
+      "type": "unchanged",
+      "line": 97,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 98,
+      "content": "    def handle_request(self, path, method=\"GET\", data=None):"
+    },
+    {
+      "type": "unchanged",
+      "line": 99,
+      "content": "        \"\"\"Route and handle a web request.\"\"\""
+    },
+    {
+      "type": "modified",
+      "line": 100,
+      "old": "        print \"Handling %s %s\" % (method, path)",
+      "new": "        print(\"Handling %s %s\" % (method, path))"
+    },
+    {
+      "type": "unchanged",
+      "line": 101,
+      "content": "        "
+    },
+    {
+      "type": "modified",
+      "line": 102,
+      "old": "        if self.routes.has_key(path):",
+      "new": "        if self.path in routes:"
+    },
+    {
+      "type": "unchanged",
+      "line": 103,
+      "content": "            try:"
+    },
+    {
+      "type": "unchanged",
+      "line": 104,
+      "content": "                handler = self.routes[path]"
+    },
+    {
+      "type": "modified",
+      "line": 105,
+      "old": "                response = apply(handler, [data] if data else [])",
+      "new": "                response = handler(*[data] if data else [])"
+    },
+    {
+      "type": "unchanged",
+      "line": 106,
+      "content": "                return self._format_response(200, response)"
+    },
+    {
+      "type": "modified",
+      "line": 107,
+      "old": "            except Exception, e:",
+      "new": "            except Exception as e:"
+    },
+    {
+      "type": "modified",
+      "line": 108,
+      "old": "                print >> sys.stderr, \"Handler error:\", e",
+      "new": "                print(>> sys.stderr, \"Handler error:\", e)"
+    },
+    {
+      "type": "modified",
+      "line": 109,
+      "old": "                return self._format_response(500, {\"error\": unicode(e)})",
+      "new": "                return self._format_response(500, {\"error\": str(e)})"
+    },
+    {
+      "type": "unchanged",
+      "line": 110,
+      "content": "        else:"
+    },
+    {
+      "type": "unchanged",
+      "line": 111,
+      "content": "            return self._format_response(404, {\"error\": \"Not found\"})"
+    },
+    {
+      "type": "unchanged",
+      "line": 112,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 113,
+      "content": "    def handle_list_users(self, data=None):"
+    },
+    {
+      "type": "unchanged",
+      "line": 114,
+      "content": "        \"\"\"Handle list users request.\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 115,
+      "content": "        users = self.repo.list_users()"
+    },
+    {
+      "type": "unchanged",
+      "line": 116,
+      "content": "        return {\"users\": [u.to_dict() for u in users]}"
+    },
+    {
+      "type": "unchanged",
+      "line": 117,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 118,
+      "content": "    def handle_create_user(self, data=None):"
+    },
+    {
+      "type": "unchanged",
+      "line": 119,
+      "content": "        \"\"\"Handle create user request.\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 120,
+      "content": "        if data is None:"
+    },
+    {
+      "type": "modified",
+      "line": 121,
+      "old": "            raise ValueError, \"No data provided\"",
+      "new": "            raise ValueError(\"No data provided\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 122,
+      "content": "        "
+    },
+    {
+      "type": "unchanged",
+      "line": 123,
+      "content": "        username = data.get(\"username\", \"\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 124,
+      "content": "        email = data.get(\"email\", \"\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 125,
+      "content": "        "
+    },
+    {
+      "type": "modified",
+      "line": 126,
+      "old": "        if not isinstance(username, basestring) or len(username) == 0:",
+      "new": "        if not isinstance(username, str) or len(username) == 0:"
+    },
+    {
+      "type": "modified",
+      "line": 127,
+      "old": "            raise ValueError, \"Invalid username\"",
+      "new": "            raise ValueError(\"Invalid username\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 128,
+      "content": "        "
+    },
+    {
+      "type": "unchanged",
+      "line": 129,
+      "content": "        user = self.repo.create_user(username, email)"
+    },
+    {
+      "type": "unchanged",
+      "line": 130,
+      "content": "        return user.to_dict()"
+    },
+    {
+      "type": "unchanged",
+      "line": 131,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 132,
+      "content": "    def _format_response(self, status, body):"
+    },
+    {
+      "type": "unchanged",
+      "line": 133,
+      "content": "        \"\"\"Format an HTTP-like response.\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 134,
+      "content": "        return {"
+    },
+    {
+      "type": "unchanged",
+      "line": 135,
+      "content": "            \"status\": status,"
+    },
+    {
+      "type": "unchanged",
+      "line": 136,
+      "content": "            \"body\": body,"
+    },
+    {
+      "type": "unchanged",
+      "line": 137,
+      "content": "        }"
+    },
+    {
+      "type": "unchanged",
+      "line": 138,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 139,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 140,
+      "content": "if __name__ == \"__main__\":"
+    },
+    {
+      "type": "modified",
+      "line": 141,
+      "old": "    print \"=== Web Handler Demo ===\"",
+      "new": "    print(\"=== Web Handler Demo ===\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 142,
+      "content": "    handler = WebHandler()"
+    },
+    {
+      "type": "unchanged",
+      "line": 143,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 144,
+      "content": "    # Create some users"
+    },
+    {
+      "type": "unchanged",
+      "line": 145,
+      "content": "    handler.handle_request(\"/users/create\", \"POST\", {\"username\": \"alice\", \"email\": \"alice@example.com\"})"
+    },
+    {
+      "type": "unchanged",
+      "line": 146,
+      "content": "    handler.handle_request(\"/users/create\", \"POST\", {\"username\": \"bob\", \"email\": \"bob@example.com\"})"
+    },
+    {
+      "type": "unchanged",
+      "line": 147,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 148,
+      "content": "    # List users"
+    },
+    {
+      "type": "unchanged",
+      "line": 149,
+      "content": "    response = handler.handle_request(\"/users\")"
+    },
+    {
+      "type": "modified",
+      "line": 150,
+      "old": "    print \"Users:\", response",
+      "new": "    print(\"Users:\", response)"
+    },
+    {
+      "type": "unchanged",
+      "line": 151,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 152,
+      "content": "    # Try a 404"
+    },
+    {
+      "type": "unchanged",
+      "line": 153,
+      "content": "    response = handler.handle_request(\"/unknown\")"
+    },
+    {
+      "type": "modified",
+      "line": 154,
+      "old": "    print \"404:\", response",
+      "new": "    print(\"404:\", response)"
+    }
+  ],
+  "confidence_level": "high",
+  "flags": [],
+  "lines_changed": {
+    "total": 20,
+    "added": 0,
+    "removed": 0,
+    "modified": 20,
+    "unchanged": 134
+  }
+}

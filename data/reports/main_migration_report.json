@@ -1,0 +1,252 @@
+{
+  "filepath": "D:\\final\\uploads\\sess_1788762466411_90sh6z8\\j\\Main.java",
+  "timestamp": 1788762519.7806947,
+  "summary": "Migrated `Main.java`: 3 transforms via rule engine (high confidence); 1 section(s) rewritten by hybrid [gemma4:31b-cloud]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: high",
+  "plan": {
+    "order": 1,
+    "module": "Main",
+    "filepath": "D:\\final\\uploads\\sess_1788762466411_90sh6z8\\j\\Main.java",
+    "lines_of_code": 19,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "Main.java",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 3,
+    "rule_transforms": [
+      {
+        "rule": "sysout_to_println",
+        "description": "Convert System.out.println to Kotlin println",
+        "lines": "15-15",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "remove_new_keyword",
+        "description": "Remove new keyword for instantiation",
+        "lines": "5-5",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      },
+      {
+        "rule": "public_class_to_class",
+        "description": "Convert public class to class",
+        "lines": "3-3",
+        "confidence": "high",
+        "applied_by": "rule_engine"
+      }
+    ],
+    "ai_count": 1,
+    "method": "hybrid",
+    "model_used": "gemma4:31b-cloud",
+    "doc_updated": true
+  },
+  "test_results": {
+    "filepath": "D:\\final\\uploads\\sess_1788762466411_90sh6z8\\j\\Main.java",
+    "all_passed": false,
+    "failures": [
+      "PERFORMANCE: 38.5% regression detected",
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "D:\\final\\uploads\\sess_1788762466411_90sh6z8\\j\\Main.java",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 643.58,
+      "new_time_ms": 891.57,
+      "change_pct": 38.53,
+      "regression": true,
+      "details": "New code is 38.5% slower (threshold: 20%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.848,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import java.util.Scanner; ",
+      "new": "import java.util.Scanner"
+    },
+    {
+      "type": "unchanged",
+      "line": 2,
+      "content": ""
+    },
+    {
+      "type": "modified",
+      "line": 3,
+      "old": "public class Calculator {",
+      "new": "/**"
+    },
+    {
+      "type": "modified",
+      "line": 4,
+      "old": "    public static void main(String[] args) {",
+      "new": " * Main entry point of the application."
+    },
+    {
+      "type": "modified",
+      "line": 5,
+      "old": "        Scanner input = new Scanner(System.class);",
+      "new": " * Reads two integers from standard input and prints their sum."
+    },
+    {
+      "type": "modified",
+      "line": 6,
+      "old": "        ",
+      "new": " */"
+    },
+    {
+      "type": "modified",
+      "line": 7,
+      "old": "        System.out.print(\"\u0bae\u0bc1\u0ba4\u0bb2\u0bcd \u0b8e\u0b95\u0bcd\u0b9a\u0bc8 \u0b89\u0bb3\u0bcd\u0bb3\u0bbf\u0b9f\u0bb5\u0bc1\u0bae\u0bcd: \");",
+      "new": "fun main() {"
+    },
+    {
+      "type": "modified",
+      "line": 8,
+      "old": "        int num1 = input.nextInt(); ",
+      "new": "    val input = Scanner(System.`in`)"
+    },
+    {
+      "type": "modified",
+      "line": 9,
+      "old": "        ",
+      "new": ""
+    },
+    {
+      "type": "modified",
+      "line": 10,
+      "old": "        System.out.print(\"\u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bbe\u0bb5\u0ba4\u0bc1 \u0b8e\u0b95\u0bcd\u0b9a\u0bc8 \u0b89\u0bb3\u0bcd\u0bb3\u0bbf\u0b9f\u0bb5\u0bc1\u0bae\u0bcd: \");",
+      "new": "    print(\"\u0bae\u0bc1\u0ba4\u0bb2\u0bcd \u0b8e\u0b95\u0bcd\u0b9a\u0bc8 \u0b89\u0bb3\u0bcd\u0bb3\u0bbf\u0b9f\u0bb5\u0bc1\u0bae\u0bcd: \")"
+    },
+    {
+      "type": "modified",
+      "line": 11,
+      "old": "        int num2 = input.nextInt(); ",
+      "new": "    // Validate input to ensure it is an integer; default to 0 if invalid"
+    },
+    {
+      "type": "modified",
+      "line": 12,
+      "old": "        ",
+      "new": "    val num1 = if (input.hasNextInt()) input.nextInt() else 0"
+    },
+    {
+      "type": "modified",
+      "line": 13,
+      "old": "        int sum = num1 + num2;",
+      "new": ""
+    },
+    {
+      "type": "modified",
+      "line": 14,
+      "old": "        ",
+      "new": "    print(\"\u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bbe\u0bb5\u0ba4\u0bc1 \u0b8e\u0b95\u0bcd\u0b9a\u0bc8 \u0b89\u0bb3\u0bcd\u0bb3\u0bbf\u0b9f\u0bb5\u0bc1\u0bae\u0bcd: \")"
+    },
+    {
+      "type": "modified",
+      "line": 15,
+      "old": "        System.out.println(\"\u0bae\u0bca\u0ba4\u0bcd\u0ba4 \u0b95\u0bc2\u0b9f\u0bc1\u0ba4\u0bb2\u0bcd: \" + sum);",
+      "new": "    // Validate input to ensure it is an integer; default to 0 if invalid"
+    },
+    {
+      "type": "modified",
+      "line": 16,
+      "old": "        ",
+      "new": "    val num2 = if (input.hasNextInt()) input.nextInt() else 0"
+    },
+    {
+      "type": "modified",
+      "line": 17,
+      "old": "        input.close(); ",
+      "new": ""
+    },
+    {
+      "type": "modified",
+      "line": 18,
+      "old": "    }",
+      "new": "    val sum = num1 + num2"
+    },
+    {
+      "type": "modified",
+      "line": 19,
+      "old": "}",
+      "new": ""
+    },
+    {
+      "type": "added",
+      "line": 20,
+      "content": "    println(\"\u0bae\u0bca\u0ba4\u0bcd\u0ba4 \u0b95\u0bc2\u0b9f\u0bc1\u0ba4\u0bb2\u0bcd: $sum\")"
+    },
+    {
+      "type": "added",
+      "line": 21,
+      "content": ""
+    },
+    {
+      "type": "added",
+      "line": 22,
+      "content": "    input.close()"
+    },
+    {
+      "type": "added",
+      "line": 23,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "high",
+  "flags": [],
+  "lines_changed": {
+    "total": 22,
+    "added": 4,
+    "removed": 0,
+    "modified": 18,
+    "unchanged": 1
+  }
+}

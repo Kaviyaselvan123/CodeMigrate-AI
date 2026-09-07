@@ -1,0 +1,30 @@
+{
+  "filepath": "sample.py",
+  "timestamp": 1788761158.2339392,
+  "summary": "Migrated `sample.py`:  \u2014 confidence: medium",
+  "plan": {
+    "module": "sample",
+    "order": 1
+  },
+  "transformations": {},
+  "test_results": {},
+  "critic_evaluation": {},
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "print \"old\"",
+      "new": "print(\"old\")"
+    }
+  ],
+  "confidence_level": "medium",
+  "flags": [],
+  "lines_changed": {
+    "total": 1,
+    "added": 0,
+    "removed": 0,
+    "modified": 1,
+    "unchanged": 0
+  }
+}
