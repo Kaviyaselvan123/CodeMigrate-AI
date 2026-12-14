@@ -1,0 +1,1761 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\MatchNode.jsx",
+  "timestamp": 1795008728.025932,
+  "summary": "Migrated `MatchNode.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 18,
+    "module": "fifa_2026_wc_prediction.frontend.src.components.MatchNode",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\MatchNode.jsx",
+    "lines_of_code": 327,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "MatchNode \u2014 Individual match card for the tournament bracket\n==============================================================\n\n@typedef {Object} MatchNodeProps\n@property {string|null} teamA\n@property {string|null} teamB\n@property {string|null} teamACode - ISO country code for flag\n@property {string|null} teamBCode\n@property {number|null} scoreA\n@property {number|null} scoreB\n@property {'scheduled'|'live'|'finished'} status\n@property {string|null} winner\n@property {number} predictionConfidence - 0-100\n@property {string|null} predictedWinner\n@property {boolean} [isThirdPlace]\n@property {boolean} [isFinal]\n@property {string} [minute] - Current match minute for live games\n@property {string} [venue]",
+      "comments": [
+        "/**",
+        "* MatchNode \u2014 Individual match card for the tournament bracket",
+        "* ==============================================================",
+        "*",
+        "* @typedef {Object} MatchNodeProps",
+        "* @property {string|null} teamA",
+        "* @property {string|null} teamB",
+        "* @property {string|null} teamACode - ISO country code for flag",
+        "* @property {string|null} teamBCode",
+        "* @property {number|null} scoreA",
+        "* @property {number|null} scoreB",
+        "* @property {'scheduled'|'live'|'finished'} status",
+        "* @property {string|null} winner",
+        "* @property {number} predictionConfidence - 0-100",
+        "* @property {string|null} predictedWinner",
+        "* @property {boolean} [isThirdPlace]",
+        "* @property {boolean} [isFinal]",
+        "* @property {string} [minute] - Current match minute for live games",
+        "* @property {string} [venue]",
+        "*/"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\components\\MatchNode.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "flagcdn",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\MatchNode.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\MatchNode.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 134.99,
+      "new_time_ms": 55.92,
+      "change_pct": -58.58,
+      "regression": false,
+      "details": "Performance within acceptable range (-58.6%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "/**",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": " * MatchNode \u2014 Individual match card for the tournament bracket",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": " * =============================================================="
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": " * "
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": " * @typedef {Object} MatchNodeProps"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": " * @property {string|null} teamA"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": " * @property {string|null} teamB"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": " * @property {string|null} teamACode - ISO country code for flag"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": " * @property {string|null} teamBCode"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": " * @property {number|null} scoreA"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": " * @property {number|null} scoreB"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": " * @property {'scheduled'|'live'|'finished'} status"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": " * @property {string|null} winner"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": " * @property {number} predictionConfidence - 0-100"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": " * @property {string|null} predictedWinner"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": " * @property {boolean} [isThirdPlace]"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": " * @property {boolean} [isFinal]"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": " * @property {string} [minute] - Current match minute for live games"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": " * @property {string} [venue]"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "import CountryFlag from './CountryFlag';"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "import React from 'react';"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "import { Radio, Trophy, Medal, Clock } from 'lucide-react';"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": " * Renders a country flag from flagcdn.com"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": " * @param {{ code: string|null, size?: number }} props"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": " * Wrapper for CountryFlag component"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": " * @param {{ code: string|null, size?: number }} props"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "function Flag({ code, size = 20 }) {"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "  if (!code) return <div style={{ width: size, height: size * 0.75, background: 'var(--border)', borderRadius: 2 }} />;"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "  // Map size to className"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "  const sizeClass = size <= 14 ? 'sm' : size <= 18 ? 'md' : size <= 24 ? 'lg' : 'xl';"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "  return <CountryFlag countryCode={code} size={sizeClass} />;"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": " * Status badge for a match"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "function StatusBadge({ status, minute, isActual }) {"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "  if (status === 'live') {"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "    return ("
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "      <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "        display: 'inline-flex', alignItems: 'center', gap: '4px',"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "        fontSize: '10px', fontWeight: 800, color: '#FF4444',"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "        letterSpacing: '0.05em',"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "      }}>"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "        <span className=\"animate-live\" style={{"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "          width: 6, height: 6, borderRadius: '50%',"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "          background: '#FF4444', boxShadow: '0 0 4px rgba(255,68,68,0.6)',"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "        }} />"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "        {minute || 'LIVE'}"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "      </span>"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "  if (status === 'finished') {"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "    return ("
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "      <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-subtle)', letterSpacing: '0.05em' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "        FT"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "      </span>"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "  if (isActual) {"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "    return null;"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "    <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "      display: 'inline-flex', alignItems: 'center', gap: '3px',"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "      fontSize: '10px', fontWeight: 600, color: 'var(--accent-400)',"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "    }}>"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "      <Clock size={10} />"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "      <span>TBD</span>"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "    </span>"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": " * Team row within a match node"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "function TeamRow({ name, code, score, isWinner, isPredicted, status, isActual }) {"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "    <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "      display: 'flex', alignItems: 'center', gap: '8px',"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "      padding: '6px 8px',"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "      borderRadius: '6px',"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "      background: isWinner && status === 'finished' ? 'rgba(0, 204, 102, 0.06)' : 'transparent',"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "      transition: 'background 0.2s',"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "    }}>"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "      <Flag code={code} size={18} />"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "      <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "        flex: 1,"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "        fontSize: '12px',"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "        fontWeight: isWinner ? 700 : 500,"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "        color: name ? (isWinner ? 'var(--text-primary)' : 'var(--text-secondary)') : 'var(--text-subtle)',"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "        letterSpacing: '-0.01em',"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "        overflow: 'hidden',"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "        textOverflow: 'ellipsis',"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "        whiteSpace: 'nowrap',"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "        fontStyle: name ? 'normal' : 'italic',"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "      }}>"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "        {name || (isActual ? '' : 'TBD')}"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "      </span>"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "      <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "        fontFamily: 'monospace',"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "        fontSize: '13px',"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "        fontWeight: 700,"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "        color: isWinner ? 'var(--text-primary)' : 'var(--text-muted)',"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "        minWidth: '18px',"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "        textAlign: 'right',"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "      }}>"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "        {score !== null && score !== undefined ? score : '\u2013'}"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "      </span>"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "export default function MatchNode({"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "  teamA, teamB, teamACode, teamBCode,"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "  scoreA, scoreB, status, winner,"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "  predictionConfidence, predictedWinner,"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "  isThirdPlace, isFinal, minute, venue, id,"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "  isActual = false,"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "  awaitingResults = false,"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "  penaltiesA = null,"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "  penaltiesB = null,"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "  note = null,"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "}) {"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "  const isLive = !awaitingResults && status === 'live';"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "  const isFinished = !awaitingResults && status === 'finished';"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "  const hasPrediction = !isActual && !awaitingResults && !!predictedWinner;"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "  // Gold glow for predicted winner matches"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "  const showGoldGlow = hasPrediction && isFinished && winner === predictedWinner;"
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "  const displayScoreA = awaitingResults ? null : scoreA;"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "  const displayScoreB = awaitingResults ? null : scoreB;"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "  const displayWinner = awaitingResults ? null : winner;"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "  const displayStatus = awaitingResults ? 'scheduled' : status;"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "    <div"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "      className=\"match-node\""
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "      data-match-id={id}"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "      style={{"
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "        width: '200px',"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "        background: 'var(--bg-card)',"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "        borderRadius: '10px',"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "        border: isLive"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "          ? '1.5px solid rgba(255, 68, 68, 0.4)'"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "          : showGoldGlow"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "            ? '1.5px solid rgba(255, 215, 0, 0.5)'"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "            : '1px solid var(--border)',"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "        boxShadow: isLive"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "          ? '0 0 12px rgba(255, 68, 68, 0.12), var(--shadow-sm)'"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "          : showGoldGlow"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "            ? '0 0 12px rgba(255, 215, 0, 0.25), var(--shadow-sm)'"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "            : 'var(--shadow-sm)',"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "        overflow: 'hidden',"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "        transition: 'all 0.3s ease',"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "        position: 'relative',"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "        flexShrink: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "      }}"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "    >"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "      {/* Live top accent line */}"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "      {isLive && ("
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "        <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "          position: 'absolute', top: 0, left: 0, right: 0, height: '2px',"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "          background: 'linear-gradient(90deg, transparent, #FF4444, transparent)',"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "        }} />"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "      {/* Gold accent for correct predictions */}"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": "      {showGoldGlow && ("
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "        <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "          position: 'absolute', top: 0, left: 0, right: 0, height: '2px',"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "          background: 'linear-gradient(90deg, transparent, #FFD700, transparent)',"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "        }} />"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": "      {/* Header: round badge + status */}"
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "      <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "        display: 'flex', alignItems: 'center', justifyContent: 'space-between',"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "        padding: '6px 10px',"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": "        borderBottom: '1px solid var(--border)',"
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "        background: isFinal"
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": "          ? 'linear-gradient(135deg, rgba(255,215,0,0.08), rgba(255,215,0,0.02))'"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": "          : isThirdPlace"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": "            ? 'linear-gradient(135deg, rgba(205,127,50,0.08), rgba(205,127,50,0.02))'"
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": "            : 'transparent',"
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": "      }}>"
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": "        {isFinal && ("
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": "          <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": "            display: 'inline-flex', alignItems: 'center', gap: '4px',"
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": "            fontSize: '9px', fontWeight: 800, color: '#FFD700',"
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": "            letterSpacing: '0.08em', textTransform: 'uppercase',"
+    },
+    {
+      "type": "removed",
+      "line": 203,
+      "content": "          }}>"
+    },
+    {
+      "type": "removed",
+      "line": 204,
+      "content": "            <Trophy size={10} color=\"#FFD700\" />"
+    },
+    {
+      "type": "removed",
+      "line": 205,
+      "content": "            FINAL"
+    },
+    {
+      "type": "removed",
+      "line": 206,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 207,
+      "content": "        )}"
+    },
+    {
+      "type": "removed",
+      "line": 208,
+      "content": "        {isThirdPlace && ("
+    },
+    {
+      "type": "removed",
+      "line": 209,
+      "content": "          <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 210,
+      "content": "            display: 'inline-flex', alignItems: 'center', gap: '4px',"
+    },
+    {
+      "type": "removed",
+      "line": 211,
+      "content": "            fontSize: '9px', fontWeight: 800, color: '#CD7F32',"
+    },
+    {
+      "type": "removed",
+      "line": 212,
+      "content": "            letterSpacing: '0.08em', textTransform: 'uppercase',"
+    },
+    {
+      "type": "removed",
+      "line": 213,
+      "content": "          }}>"
+    },
+    {
+      "type": "removed",
+      "line": 214,
+      "content": "            <Medal size={10} color=\"#CD7F32\" />"
+    },
+    {
+      "type": "removed",
+      "line": 215,
+      "content": "            3RD PLACE"
+    },
+    {
+      "type": "removed",
+      "line": 216,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 217,
+      "content": "        )}"
+    },
+    {
+      "type": "removed",
+      "line": 218,
+      "content": "        {!isFinal && !isThirdPlace && <span />}"
+    },
+    {
+      "type": "removed",
+      "line": 219,
+      "content": "        <StatusBadge status={displayStatus} minute={minute} isActual={isActual || awaitingResults} />"
+    },
+    {
+      "type": "removed",
+      "line": 220,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 221,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 222,
+      "content": "      {/* Teams */}"
+    },
+    {
+      "type": "removed",
+      "line": 223,
+      "content": "      <div style={{ padding: '4px 4px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 224,
+      "content": "        <TeamRow"
+    },
+    {
+      "type": "removed",
+      "line": 225,
+      "content": "          name={teamA}"
+    },
+    {
+      "type": "removed",
+      "line": 226,
+      "content": "          code={teamACode}"
+    },
+    {
+      "type": "removed",
+      "line": 227,
+      "content": "          score={displayScoreA}"
+    },
+    {
+      "type": "removed",
+      "line": 228,
+      "content": "          isWinner={isFinished && displayWinner === teamA}"
+    },
+    {
+      "type": "removed",
+      "line": 229,
+      "content": "          isPredicted={hasPrediction && predictedWinner === teamA}"
+    },
+    {
+      "type": "removed",
+      "line": 230,
+      "content": "          status={displayStatus}"
+    },
+    {
+      "type": "removed",
+      "line": 231,
+      "content": "          isActual={isActual}"
+    },
+    {
+      "type": "removed",
+      "line": 232,
+      "content": "        />"
+    },
+    {
+      "type": "removed",
+      "line": 233,
+      "content": "        <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 234,
+      "content": "          height: '1px', margin: '0 8px',"
+    },
+    {
+      "type": "removed",
+      "line": 235,
+      "content": "          background: 'var(--border)',"
+    },
+    {
+      "type": "removed",
+      "line": 236,
+      "content": "          opacity: 0.5,"
+    },
+    {
+      "type": "removed",
+      "line": 237,
+      "content": "        }} />"
+    },
+    {
+      "type": "removed",
+      "line": 238,
+      "content": "        <TeamRow"
+    },
+    {
+      "type": "removed",
+      "line": 239,
+      "content": "          name={teamB}"
+    },
+    {
+      "type": "removed",
+      "line": 240,
+      "content": "          code={teamBCode}"
+    },
+    {
+      "type": "removed",
+      "line": 241,
+      "content": "          score={displayScoreB}"
+    },
+    {
+      "type": "removed",
+      "line": 242,
+      "content": "          isWinner={isFinished && displayWinner === teamB}"
+    },
+    {
+      "type": "removed",
+      "line": 243,
+      "content": "          isPredicted={hasPrediction && predictedWinner === teamB}"
+    },
+    {
+      "type": "removed",
+      "line": 244,
+      "content": "          status={displayStatus}"
+    },
+    {
+      "type": "removed",
+      "line": 245,
+      "content": "          isActual={isActual}"
+    },
+    {
+      "type": "removed",
+      "line": 246,
+      "content": "        />"
+    },
+    {
+      "type": "removed",
+      "line": 247,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 248,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 249,
+      "content": "      {/* Penalty shootout indicator */}"
+    },
+    {
+      "type": "removed",
+      "line": 250,
+      "content": "      {isActual && isFinished && penaltiesA !== null && penaltiesB !== null && ("
+    },
+    {
+      "type": "removed",
+      "line": 251,
+      "content": "        <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 252,
+      "content": "          padding: '3px 10px 4px',"
+    },
+    {
+      "type": "removed",
+      "line": 253,
+      "content": "          borderTop: '1px solid var(--border)',"
+    },
+    {
+      "type": "removed",
+      "line": 254,
+      "content": "          background: 'rgba(255,215,0,0.04)',"
+    },
+    {
+      "type": "removed",
+      "line": 255,
+      "content": "          display: 'flex',"
+    },
+    {
+      "type": "removed",
+      "line": 256,
+      "content": "          alignItems: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 257,
+      "content": "          justifyContent: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 258,
+      "content": "          gap: '6px',"
+    },
+    {
+      "type": "removed",
+      "line": 259,
+      "content": "        }}>"
+    },
+    {
+      "type": "removed",
+      "line": 260,
+      "content": "          <span style={{ fontSize: '9px', fontWeight: 600, color: 'var(--text-subtle)', letterSpacing: '0.04em' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 261,
+      "content": "            PENS"
+    },
+    {
+      "type": "removed",
+      "line": 262,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 263,
+      "content": "          <span style={{ fontSize: '11px', fontWeight: 800, color: '#FFD700', fontFamily: 'monospace' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 264,
+      "content": "            {penaltiesA}\u2013{penaltiesB}"
+    },
+    {
+      "type": "removed",
+      "line": 265,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 266,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 267,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 268,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 269,
+      "content": "      {/* Prediction confidence bar */}"
+    },
+    {
+      "type": "removed",
+      "line": 270,
+      "content": "      {hasPrediction && ("
+    },
+    {
+      "type": "removed",
+      "line": 271,
+      "content": "        <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 272,
+      "content": "          padding: '4px 10px 6px',"
+    },
+    {
+      "type": "removed",
+      "line": 273,
+      "content": "          borderTop: '1px solid var(--border)',"
+    },
+    {
+      "type": "removed",
+      "line": 274,
+      "content": "        }}>"
+    },
+    {
+      "type": "removed",
+      "line": 275,
+      "content": "          <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 276,
+      "content": "            display: 'flex', alignItems: 'center', justifyContent: 'space-between',"
+    },
+    {
+      "type": "removed",
+      "line": 277,
+      "content": "            marginBottom: '3px',"
+    },
+    {
+      "type": "removed",
+      "line": 278,
+      "content": "          }}>"
+    },
+    {
+      "type": "removed",
+      "line": 279,
+      "content": "            <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 280,
+      "content": "              fontSize: '9px', fontWeight: 600,"
+    },
+    {
+      "type": "removed",
+      "line": 281,
+      "content": "              color: 'var(--text-subtle)', letterSpacing: '0.03em',"
+    },
+    {
+      "type": "removed",
+      "line": 282,
+      "content": "            }}>"
+    },
+    {
+      "type": "removed",
+      "line": 283,
+      "content": "              {predictedWinner}"
+    },
+    {
+      "type": "removed",
+      "line": 284,
+      "content": "            </span>"
+    },
+    {
+      "type": "removed",
+      "line": 285,
+      "content": "            <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 286,
+      "content": "              fontSize: '9px', fontWeight: 700,"
+    },
+    {
+      "type": "removed",
+      "line": 287,
+      "content": "              color: predictionConfidence >= 75 ? 'var(--success)' :"
+    },
+    {
+      "type": "removed",
+      "line": 288,
+      "content": "                predictionConfidence >= 50 ? 'var(--warning)' : 'var(--error)',"
+    },
+    {
+      "type": "removed",
+      "line": 289,
+      "content": "            }}>"
+    },
+    {
+      "type": "removed",
+      "line": 290,
+      "content": "              {predictionConfidence}%"
+    },
+    {
+      "type": "removed",
+      "line": 291,
+      "content": "            </span>"
+    },
+    {
+      "type": "removed",
+      "line": 292,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 293,
+      "content": "          <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 294,
+      "content": "            height: '3px', borderRadius: '2px',"
+    },
+    {
+      "type": "removed",
+      "line": 295,
+      "content": "            background: 'var(--bg-tertiary)',"
+    },
+    {
+      "type": "removed",
+      "line": 296,
+      "content": "            overflow: 'hidden',"
+    },
+    {
+      "type": "removed",
+      "line": 297,
+      "content": "          }}>"
+    },
+    {
+      "type": "removed",
+      "line": 298,
+      "content": "            <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 299,
+      "content": "              height: '100%', borderRadius: '2px',"
+    },
+    {
+      "type": "removed",
+      "line": 300,
+      "content": "              width: `${predictionConfidence}%`,"
+    },
+    {
+      "type": "removed",
+      "line": 301,
+      "content": "              background: predictionConfidence >= 75 ? 'var(--success)' :"
+    },
+    {
+      "type": "removed",
+      "line": 302,
+      "content": "                predictionConfidence >= 50 ? 'var(--warning)' : 'var(--error)',"
+    },
+    {
+      "type": "removed",
+      "line": 303,
+      "content": "              transition: 'width 0.6s ease',"
+    },
+    {
+      "type": "removed",
+      "line": 304,
+      "content": "            }} />"
+    },
+    {
+      "type": "removed",
+      "line": 305,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 306,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 307,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 308,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 309,
+      "content": "      {/* Awaiting Official Results footer */}"
+    },
+    {
+      "type": "removed",
+      "line": 310,
+      "content": "      {awaitingResults && ("
+    },
+    {
+      "type": "removed",
+      "line": 311,
+      "content": "        <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 312,
+      "content": "          padding: '6px 10px',"
+    },
+    {
+      "type": "removed",
+      "line": 313,
+      "content": "          borderTop: '1px solid var(--border)',"
+    },
+    {
+      "type": "removed",
+      "line": 314,
+      "content": "          background: 'rgba(255, 255, 255, 0.015)',"
+    },
+    {
+      "type": "removed",
+      "line": 315,
+      "content": "          fontSize: '9px',"
+    },
+    {
+      "type": "removed",
+      "line": 316,
+      "content": "          color: 'var(--text-muted)',"
+    },
+    {
+      "type": "removed",
+      "line": 317,
+      "content": "          textAlign: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 318,
+      "content": "          fontStyle: 'italic',"
+    },
+    {
+      "type": "removed",
+      "line": 319,
+      "content": "        }}>"
+    },
+    {
+      "type": "removed",
+      "line": 320,
+      "content": "          Awaiting Official Results"
+    },
+    {
+      "type": "removed",
+      "line": 321,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 322,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 323,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 324,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 325,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 326,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 327,
+      "content": "export { Flag };"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 327,
+    "added": 0,
+    "removed": 325,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

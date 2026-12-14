@@ -1,0 +1,1725 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\ChatSidebar.jsx",
+  "timestamp": 1795008702.140087,
+  "summary": "Migrated `ChatSidebar.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 6,
+    "module": "fifa_2026_wc_prediction.frontend.src.ChatSidebar",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\ChatSidebar.jsx",
+    "lines_of_code": 325,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\ChatSidebar.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\ChatSidebar.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\ChatSidebar.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 137.7,
+      "new_time_ms": 59.29,
+      "change_pct": -56.94,
+      "regression": false,
+      "details": "Performance within acceptable range (-56.9%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import React, { useRef, useEffect, useState } from 'react';",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "import { X, Hash, Settings, Check, Send, Volume2, MessageSquare, Trophy } from 'lucide-react';",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": "const CHANNELS = ["
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "  { id: 'live-discussion', label: 'live-discussion' },"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": "  { id: 'predictions-talk', label: 'predictions-talk' },"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "  { id: 'var-complaints',   label: 'var-complaints' },"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "];"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "const MOCK_ARCHIVES = {"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "  'predictions-talk': ["
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "    { username: 'VAR_Official',    text: 'Welcome to #predictions-talk! \ud83d\udcc8', timestamp: '09:00' },"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "    { username: 'GoalScorer',      text: 'My model is predicting Spain to go all the way.', timestamp: '09:30' },"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "    { username: 'ZezoFans',        text: 'France Elo rating is sky-high after the group stage.', timestamp: '11:20' },"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "    { username: 'MidfieldMaestro', text: 'Germany vs Argentina final would be epic!', timestamp: '12:45' },"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "  ],"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "  'var-complaints': ["
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "    { username: 'VAR_Official', text: 'Submit complaints about refereeing calls here. \ud83d\udfe5\ud83d\udfe8', timestamp: '08:00' },"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "    { username: 'PitchInvader', text: 'That penalty call in the 89th min was total garbage!', timestamp: '08:45' },"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "    { username: 'VAR_Guru',     text: 'Always trust the VAR! Best camera angles.', timestamp: '10:15' },"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "  ],"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "export default function ChatSidebar({"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "  isOpen, onClose,"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "  messages, nickname, setNickname,"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "  activeChannel, setActiveChannel,"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "  onSendMessage,"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "  isCometChatConfigured,"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "  accuracy,"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "}) {"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "  const [typedMessage, setTypedMessage] = useState('');"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "  const [isChangingName, setIsChangingName] = useState(false);"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "  const [newNameInput, setNewNameInput] = useState(nickname);"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "  const chatEndRef = useRef(null);"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "  useEffect(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "  }, [messages, isOpen, activeChannel]);"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "  const handleSend = async (e) => {"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "    e.preventDefault();"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "    if (!typedMessage.trim()) return;"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "    await onSendMessage(typedMessage);"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "    setTypedMessage('');"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "  };"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "  const handleNameSubmit = (e) => {"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "    e.preventDefault();"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "    if (newNameInput.trim()) {"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "      setNickname(newNameInput.trim());"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "      localStorage.setItem('wc_chat_nickname', newNameInput.trim());"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "      setIsChangingName(false);"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "  };"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "    <>"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "      {/* Backdrop on mobile */}"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "      {isOpen && ("
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "        <div"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "          onClick={onClose}"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "          style={{"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "            position: 'fixed', inset: 0, zIndex: 1050,"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "            background: 'rgba(0,0,0,0.5)',"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "            backdropFilter: 'blur(4px)',"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "          }}"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "          className=\"lg:hidden\""
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "        />"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "      {/* Sidebar Panel */}"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "      <div"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "        className={isOpen ? 'animate-slide-in-right' : ''}"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "        style={{"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "          position: 'fixed', top: '64px', right: 0, bottom: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "          width: isOpen ? '380px' : '0',"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "          zIndex: 1060,"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "          background: '#0d1526',"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "          borderLeft: isOpen ? '1px solid rgba(255,215,0,0.12)' : 'none',"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "          display: 'flex', flexDirection: 'column',"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "          overflow: 'hidden',"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "          transition: 'width 0.3s cubic-bezier(0.16, 1, 0.3, 1)',"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "          fontFamily: 'Inter, sans-serif',"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "          boxShadow: isOpen ? '-8px 0 32px rgba(0,0,0,0.4)' : 'none',"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "          maxWidth: '100vw',"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "        }}"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "      >"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "        {isOpen && ("
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "          <>"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "            {/* Header */}"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "            <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "              padding: '12px 16px',"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "              borderBottom: '1px solid rgba(255,255,255,0.06)',"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "              display: 'flex', alignItems: 'center', justifyContent: 'space-between',"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "              background: '#071428',"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "              flexShrink: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "            }}>"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "                <MessageSquare size={15} color=\"#FFD700\" />"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "                <span style={{ fontSize: '13px', fontWeight: 700, color: '#F0F4FF' }}>\u26bd WC-MATCHDAY</span>"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "              <button onClick={onClose} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.5)', padding: '4px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "                <X size={16} />"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "              </button>"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "            <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "              {/* Channel List */}"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "              <div style={{ width: '140px', background: '#0a1020', borderRight: '1px solid rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column', flexShrink: 0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "                <div style={{ padding: '12px 8px', flex: 1 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "                  <div style={{ fontSize: '9px', fontWeight: 800, color: 'rgba(255,255,255,0.3)', padding: '4px 8px 8px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "                    Text Channels"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "                  </div>"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "                  {CHANNELS.map(ch => ("
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "                    <ChannelBtn"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "                      key={ch.id}"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "                      name={ch.label}"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "                      active={activeChannel === ch.id}"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "                      onClick={() => setActiveChannel(ch.id)}"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "                    />"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "                  ))}"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "                  <div style={{ paddingTop: '20px', fontSize: '9px', fontWeight: 800, color: 'rgba(255,255,255,0.3)', padding: '20px 8px 8px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "                    Stats"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "                  </div>"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "                  <div style={{ padding: '4px 8px', display: 'flex', alignItems: 'center', gap: '6px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "                    <Trophy size={11} color=\"#FFD700\" />"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "                    <span style={{ fontSize: '10px', color: 'rgba(255,255,255,0.4)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "                      {accuracy?.winner_accuracy ?? '\u2013'}%"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "                    </span>"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "                  </div>"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "                </div>"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "                {/* User profile */}"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "                <div style={{ padding: '12px 8px', borderTop: '1px solid rgba(255,255,255,0.05)', background: '#071428' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "                  {isChangingName ? ("
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "                    <form onSubmit={handleNameSubmit} style={{ display: 'flex', gap: '4px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "                      <input"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "                        type=\"text\""
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "                        value={newNameInput}"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "                        onChange={e => setNewNameInput(e.target.value)}"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "                        maxLength={15}"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "                        autoFocus"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "                        style={{"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": "                          flex: 1, padding: '4px 6px',"
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "                          background: '#0a1020', border: '1px solid rgba(255,255,255,0.15)',"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "                          borderRadius: '6px', color: 'white', fontSize: '11px',"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "                          outline: 'none', fontFamily: 'Inter, sans-serif',"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "                        }}"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "                      />"
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "                      <button type=\"submit\" style={{ background: '#FFD700', color: '#040d1a', border: 'none', borderRadius: '6px', padding: '4px 6px', cursor: 'pointer' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "                        <Check size={11} />"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "                      </button>"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "                    </form>"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "                  ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "                        <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "                          width: '26px', height: '26px', borderRadius: '50%',"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "                          background: 'linear-gradient(135deg, #FFD700, #B8860B)',"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "                          display: 'flex', alignItems: 'center', justifyContent: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "                          fontSize: '9px', fontWeight: 800, color: '#040d1a',"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "                        }}>"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "                          {nickname.slice(0, 2).toUpperCase()}"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "                        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "                        <div>"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "                          <div style={{ fontSize: '10px', fontWeight: 600, color: 'rgba(255,255,255,0.8)', lineHeight: 1, maxWidth: '70px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{nickname}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "                          <div style={{ fontSize: '9px', color: 'rgba(255,255,255,0.3)', fontFamily: 'monospace' }}>#Guest</div>"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "                        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "                      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "                      <button onClick={() => { setNewNameInput(nickname); setIsChangingName(true); }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.3)', padding: '2px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "                        <Settings size={12} />"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "                      </button>"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "                    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "                  )}"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "                </div>"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": "              {/* Chat Area */}"
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', background: '#0f1829' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "                {/* Channel Header */}"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "                <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "                  padding: '10px 16px',"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "                  borderBottom: '1px solid rgba(255,255,255,0.05)',"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": "                  display: 'flex', alignItems: 'center', gap: '8px',"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": "                  flexShrink: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "                }}>"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "                  <Hash size={14} color=\"rgba(255,255,255,0.4)\" />"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "                  <span style={{ fontSize: '13px', fontWeight: 600, color: 'rgba(255,255,255,0.85)' }}>{activeChannel}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": "                </div>"
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": "                {/* Messages */}"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": "                <div style={{ flex: 1, overflowY: 'auto', padding: '12px', display: 'flex', flexDirection: 'column', gap: '12px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": "                  {activeChannel === 'live-discussion' ? ("
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": "                    messages.length === 0 ? ("
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": "                      <div style={{ textAlign: 'center', padding: '40px 0', color: 'rgba(255,255,255,0.25)', fontSize: '12px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": "                        <Volume2 size={24} style={{ margin: '0 auto 8px' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": "                        No messages yet. Be the first!"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": "                      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": "                    ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": "                      messages.map((msg, i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 203,
+      "content": "                        <ChatMsg key={i} msg={msg} isMe={msg.username === nickname} />"
+    },
+    {
+      "type": "removed",
+      "line": 204,
+      "content": "                      ))"
+    },
+    {
+      "type": "removed",
+      "line": 205,
+      "content": "                    )"
+    },
+    {
+      "type": "removed",
+      "line": 206,
+      "content": "                  ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 207,
+      "content": "                    <MockArchive channel={activeChannel} />"
+    },
+    {
+      "type": "removed",
+      "line": 208,
+      "content": "                  )}"
+    },
+    {
+      "type": "removed",
+      "line": 209,
+      "content": "                  <div ref={chatEndRef} />"
+    },
+    {
+      "type": "removed",
+      "line": 210,
+      "content": "                </div>"
+    },
+    {
+      "type": "removed",
+      "line": 211,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 212,
+      "content": "                {/* Input */}"
+    },
+    {
+      "type": "removed",
+      "line": 213,
+      "content": "                <div style={{ padding: '12px', borderTop: '1px solid rgba(255,255,255,0.05)', background: '#0a1020', flexShrink: 0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 214,
+      "content": "                  {activeChannel === 'live-discussion' ? ("
+    },
+    {
+      "type": "removed",
+      "line": 215,
+      "content": "                    <form onSubmit={handleSend} style={{ display: 'flex', gap: '8px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 216,
+      "content": "                      <input"
+    },
+    {
+      "type": "removed",
+      "line": 217,
+      "content": "                        type=\"text\""
+    },
+    {
+      "type": "removed",
+      "line": 218,
+      "content": "                        value={typedMessage}"
+    },
+    {
+      "type": "removed",
+      "line": 219,
+      "content": "                        onChange={e => setTypedMessage(e.target.value)}"
+    },
+    {
+      "type": "removed",
+      "line": 220,
+      "content": "                        placeholder={`Message #${activeChannel}`}"
+    },
+    {
+      "type": "removed",
+      "line": 221,
+      "content": "                        maxLength={150}"
+    },
+    {
+      "type": "removed",
+      "line": 222,
+      "content": "                        style={{"
+    },
+    {
+      "type": "removed",
+      "line": 223,
+      "content": "                          flex: 1, padding: '9px 12px',"
+    },
+    {
+      "type": "removed",
+      "line": 224,
+      "content": "                          background: 'rgba(255,255,255,0.06)',"
+    },
+    {
+      "type": "removed",
+      "line": 225,
+      "content": "                          border: '1px solid rgba(255,255,255,0.1)',"
+    },
+    {
+      "type": "removed",
+      "line": 226,
+      "content": "                          borderRadius: '8px', color: 'white',"
+    },
+    {
+      "type": "removed",
+      "line": 227,
+      "content": "                          fontSize: '12px', outline: 'none',"
+    },
+    {
+      "type": "removed",
+      "line": 228,
+      "content": "                          fontFamily: 'Inter, sans-serif',"
+    },
+    {
+      "type": "removed",
+      "line": 229,
+      "content": "                          transition: 'border-color 0.2s',"
+    },
+    {
+      "type": "removed",
+      "line": 230,
+      "content": "                        }}"
+    },
+    {
+      "type": "removed",
+      "line": 231,
+      "content": "                        onFocus={e => e.target.style.borderColor = 'rgba(255,215,0,0.4)'}"
+    },
+    {
+      "type": "removed",
+      "line": 232,
+      "content": "                        onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.1)'}"
+    },
+    {
+      "type": "removed",
+      "line": 233,
+      "content": "                      />"
+    },
+    {
+      "type": "removed",
+      "line": 234,
+      "content": "                      <button"
+    },
+    {
+      "type": "removed",
+      "line": 235,
+      "content": "                        type=\"submit\""
+    },
+    {
+      "type": "removed",
+      "line": 236,
+      "content": "                        style={{"
+    },
+    {
+      "type": "removed",
+      "line": 237,
+      "content": "                          padding: '9px 12px',"
+    },
+    {
+      "type": "removed",
+      "line": 238,
+      "content": "                          background: 'linear-gradient(135deg, #FFD700, #B8860B)',"
+    },
+    {
+      "type": "removed",
+      "line": 239,
+      "content": "                          color: '#040d1a', border: 'none', borderRadius: '8px',"
+    },
+    {
+      "type": "removed",
+      "line": 240,
+      "content": "                          cursor: 'pointer', fontWeight: 700,"
+    },
+    {
+      "type": "removed",
+      "line": 241,
+      "content": "                          display: 'flex', alignItems: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 242,
+      "content": "                        }}"
+    },
+    {
+      "type": "removed",
+      "line": 243,
+      "content": "                      >"
+    },
+    {
+      "type": "removed",
+      "line": 244,
+      "content": "                        <Send size={14} />"
+    },
+    {
+      "type": "removed",
+      "line": 245,
+      "content": "                      </button>"
+    },
+    {
+      "type": "removed",
+      "line": 246,
+      "content": "                    </form>"
+    },
+    {
+      "type": "removed",
+      "line": 247,
+      "content": "                  ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 248,
+      "content": "                    <div style={{ textAlign: 'center', fontSize: '11px', color: 'rgba(255,255,255,0.3)', padding: '8px', background: 'rgba(255,255,255,0.02)', borderRadius: '8px', border: '1px dashed rgba(255,255,255,0.08)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 249,
+      "content": "                      Read-only channel"
+    },
+    {
+      "type": "removed",
+      "line": 250,
+      "content": "                    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 251,
+      "content": "                  )}"
+    },
+    {
+      "type": "removed",
+      "line": 252,
+      "content": "                </div>"
+    },
+    {
+      "type": "removed",
+      "line": 253,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 254,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 255,
+      "content": "          </>"
+    },
+    {
+      "type": "removed",
+      "line": 256,
+      "content": "        )}"
+    },
+    {
+      "type": "removed",
+      "line": 257,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 258,
+      "content": "    </>"
+    },
+    {
+      "type": "removed",
+      "line": 259,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 260,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 261,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 262,
+      "content": "function ChannelBtn({ name, active, onClick }) {"
+    },
+    {
+      "type": "removed",
+      "line": 263,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 264,
+      "content": "    <button"
+    },
+    {
+      "type": "removed",
+      "line": 265,
+      "content": "      onClick={onClick}"
+    },
+    {
+      "type": "removed",
+      "line": 266,
+      "content": "      style={{"
+    },
+    {
+      "type": "removed",
+      "line": 267,
+      "content": "        width: '100%', display: 'flex', alignItems: 'center', gap: '6px',"
+    },
+    {
+      "type": "removed",
+      "line": 268,
+      "content": "        padding: '6px 8px', border: 'none', borderRadius: '6px',"
+    },
+    {
+      "type": "removed",
+      "line": 269,
+      "content": "        cursor: 'pointer', textAlign: 'left',"
+    },
+    {
+      "type": "removed",
+      "line": 270,
+      "content": "        background: active ? 'rgba(255,215,0,0.08)' : 'transparent',"
+    },
+    {
+      "type": "removed",
+      "line": 271,
+      "content": "        color: active ? '#FFD700' : 'rgba(255,255,255,0.45)',"
+    },
+    {
+      "type": "removed",
+      "line": 272,
+      "content": "        fontSize: '11px', fontWeight: active ? 600 : 400,"
+    },
+    {
+      "type": "removed",
+      "line": 273,
+      "content": "        transition: 'all 0.15s', fontFamily: 'Inter, sans-serif',"
+    },
+    {
+      "type": "removed",
+      "line": 274,
+      "content": "      }}"
+    },
+    {
+      "type": "removed",
+      "line": 275,
+      "content": "    >"
+    },
+    {
+      "type": "removed",
+      "line": 276,
+      "content": "      <Hash size={11} style={{ flexShrink: 0 }} />"
+    },
+    {
+      "type": "removed",
+      "line": 277,
+      "content": "      <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 278,
+      "content": "    </button>"
+    },
+    {
+      "type": "removed",
+      "line": 279,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 280,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 281,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 282,
+      "content": "function ChatMsg({ msg, isMe }) {"
+    },
+    {
+      "type": "removed",
+      "line": 283,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 284,
+      "content": "    <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 285,
+      "content": "      <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 286,
+      "content": "        width: '28px', height: '28px', borderRadius: '50%', flexShrink: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 287,
+      "content": "        background: isMe ? 'linear-gradient(135deg, #FFD700, #B8860B)' : 'linear-gradient(135deg, #0066CC, #003366)',"
+    },
+    {
+      "type": "removed",
+      "line": 288,
+      "content": "        display: 'flex', alignItems: 'center', justifyContent: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 289,
+      "content": "        fontSize: '9px', fontWeight: 800,"
+    },
+    {
+      "type": "removed",
+      "line": 290,
+      "content": "        color: isMe ? '#040d1a' : 'white',"
+    },
+    {
+      "type": "removed",
+      "line": 291,
+      "content": "      }}>"
+    },
+    {
+      "type": "removed",
+      "line": 292,
+      "content": "        {msg.username.slice(0, 2).toUpperCase()}"
+    },
+    {
+      "type": "removed",
+      "line": 293,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 294,
+      "content": "      <div>"
+    },
+    {
+      "type": "removed",
+      "line": 295,
+      "content": "        <div style={{ display: 'flex', gap: '8px', alignItems: 'baseline', marginBottom: '2px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 296,
+      "content": "          <span style={{ fontSize: '11px', fontWeight: 700, color: isMe ? '#FFD700' : 'rgba(255,255,255,0.7)' }}>{msg.username}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 297,
+      "content": "          <span style={{ fontSize: '9px', color: 'rgba(255,255,255,0.3)', fontFamily: 'monospace' }}>{msg.timestamp || '\u2014'}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 298,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 299,
+      "content": "        <p style={{"
+    },
+    {
+      "type": "removed",
+      "line": 300,
+      "content": "          fontSize: '12px', color: 'rgba(255,255,255,0.75)',"
+    },
+    {
+      "type": "removed",
+      "line": 301,
+      "content": "          background: 'rgba(255,255,255,0.05)',"
+    },
+    {
+      "type": "removed",
+      "line": 302,
+      "content": "          padding: '6px 10px', borderRadius: '6px',"
+    },
+    {
+      "type": "removed",
+      "line": 303,
+      "content": "          margin: 0, wordBreak: 'break-word', lineHeight: 1.5,"
+    },
+    {
+      "type": "removed",
+      "line": 304,
+      "content": "          border: '1px solid rgba(255,255,255,0.05)',"
+    },
+    {
+      "type": "removed",
+      "line": 305,
+      "content": "        }}>"
+    },
+    {
+      "type": "removed",
+      "line": 306,
+      "content": "          {msg.text}"
+    },
+    {
+      "type": "removed",
+      "line": 307,
+      "content": "        </p>"
+    },
+    {
+      "type": "removed",
+      "line": 308,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 309,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 310,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 311,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 312,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 313,
+      "content": "function MockArchive({ channel }) {"
+    },
+    {
+      "type": "removed",
+      "line": 314,
+      "content": "  const list = MOCK_ARCHIVES[channel] || [];"
+    },
+    {
+      "type": "removed",
+      "line": 315,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 316,
+      "content": "    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 317,
+      "content": "      <div style={{ background: 'rgba(255,215,0,0.05)', border: '1px solid rgba(255,215,0,0.15)', borderRadius: '8px', padding: '8px 12px', fontSize: '11px', color: 'rgba(255,215,0,0.7)', lineHeight: 1.5 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 318,
+      "content": "        \u2139\ufe0f Archived channel \u2014 read only. Post in <strong>#live-discussion</strong>."
+    },
+    {
+      "type": "removed",
+      "line": 319,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 320,
+      "content": "      {list.map((msg, i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 321,
+      "content": "        <ChatMsg key={i} msg={msg} isMe={false} />"
+    },
+    {
+      "type": "removed",
+      "line": 322,
+      "content": "      ))}"
+    },
+    {
+      "type": "removed",
+      "line": 323,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 324,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 325,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 325,
+    "added": 0,
+    "removed": 323,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

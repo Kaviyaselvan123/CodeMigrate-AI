@@ -1,0 +1,2241 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\HomePage.jsx",
+  "timestamp": 1795008758.1481664,
+  "summary": "Migrated `HomePage.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 34,
+    "module": "fifa_2026_wc_prediction.frontend.src.pages.HomePage",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\HomePage.jsx",
+    "lines_of_code": 426,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [
+        "// Country ISO codes",
+        "// Static articles removed \u2014 live news now fetched from NewsAPI via useWC2026News hook",
+        "/* ---------- Sub-Components ---------- */",
+        "// Live article from NewsAPI",
+        "// Fallback / curated article"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\pages\\HomePage.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "newsapi",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\HomePage.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\HomePage.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 137.82,
+      "new_time_ms": 58.08,
+      "change_pct": -57.86,
+      "regression": false,
+      "details": "Performance within acceptable range (-57.9%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import React, { useMemo } from 'react';",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "import { Trophy, ArrowRight, Star, Activity, Zap, TrendingUp, Calendar, CheckCircle2, Clock, Newspaper, ExternalLink, Wifi, WifiOff } from 'lucide-react';",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": "import VideoBlock from '../components/VideoBlock';"
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": "import { useWC2026News } from '../hooks/useWC2026News';"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": "// Country ISO codes"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "const COUNTRY_CODES = {"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "  \"Argentina\":\"ar\",\"Australia\":\"au\",\"Belgium\":\"be\",\"Brazil\":\"br\",\"Canada\":\"ca\","
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "  \"Colombia\":\"co\",\"Croatia\":\"hr\",\"Denmark\":\"dk\",\"Ecuador\":\"ec\",\"Egypt\":\"eg\","
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "  \"England\":\"gb-eng\",\"France\":\"fr\",\"Germany\":\"de\",\"Ghana\":\"gh\",\"Italy\":\"it\","
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "  \"Japan\":\"jp\",\"Mexico\":\"mx\",\"Morocco\":\"ma\",\"Netherlands\":\"nl\",\"Norway\":\"no\","
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "  \"Paraguay\":\"py\",\"Portugal\":\"pt\",\"Saudi Arabia\":\"sa\",\"Senegal\":\"sn\","
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "  \"South Korea\":\"kr\",\"Spain\":\"es\",\"Sweden\":\"se\",\"Switzerland\":\"ch\",\"Tunisia\":\"tn\","
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "  \"USA\":\"us\",\"United States\":\"us\",\"Uruguay\":\"uy\",\"Wales\":\"gb-wls\",\"Algeria\":\"dz\","
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "  \"Bosnia\":\"ba\",\"DR Congo\":\"cd\",\"Turkey\":\"tr\",\"Panama\":\"pa\",\"Cape Verde\":\"cv\","
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "  \"Ivory Coast\":\"ci\",\"Austria\":\"at\",\"Bosnia and Herzegovina\":\"ba\",\"T\u00fcrkiye\":\"tr\","
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "  \"Democratic Republic of the Congo\":\"cd\",\"Costa Rica\":\"cr\",\"Honduras\":\"hn\","
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "  \"Peru\":\"pe\",\"Chile\":\"cl\",\"Venezuela\":\"ve\",\"Bolivia\":\"bo\",\"Serbia\":\"rs\","
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "  \"Ukraine\":\"ua\",\"Poland\":\"pl\",\"Slovakia\":\"sk\",\"Czech Republic\":\"cz\",\"Romania\":\"ro\","
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "  \"Hungary\":\"hu\",\"Scotland\":\"gb-sct\",\"Ireland\":\"ie\",\"Greece\":\"gr\","
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "  \"New Zealand\":\"nz\",\"Cameroon\":\"cm\",\"Nigeria\":\"ng\",\"Mali\":\"ml\",\"Zimbabwe\":\"zw\","
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "function TeamFlag({ name, size = 24 }) {"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "  const code = COUNTRY_CODES[name] || COUNTRY_CODES[name?.replace('T\u00fcrkiye','Turkey')];"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "  if (code) {"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "    return ("
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "      <img"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "        src={`https://flagcdn.com/w40/${code}.png`}"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "        alt={name}"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "        style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(0,0,0,0.1)', flexShrink: 0 }}"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "        onError={e => { e.target.style.display = 'none'; }}"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "      />"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "  let h = 0;"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "  for (let i = 0; i < (name||'').length; i++) h = name.charCodeAt(i) + ((h << 5) - h);"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "  const hue = Math.abs(h) % 360;"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "    <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "      width: size, height: size, borderRadius: '50%', flexShrink: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "      background: `linear-gradient(135deg, hsl(${hue},70%,40%), hsl(${(hue+60)%360},80%,30%))`,"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "      display: 'flex', alignItems: 'center', justifyContent: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "      fontSize: Math.max(8, size * 0.35) + 'px', fontWeight: 800, color: 'white',"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "      border: '1px solid rgba(0,0,0,0.1)',"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "    }}>"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "      {(name||'??').slice(0,2).toUpperCase()}"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "// Static articles removed \u2014 live news now fetched from NewsAPI via useWC2026News hook"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "export default function HomePage({ matches, accuracy, error, navigate }) {"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "  const { articles: newsArticles, loading: newsLoading, isLive: newsIsLive } = useWC2026News(6);"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "  const stats = ["
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "    { label: 'Winner Accuracy', value: accuracy.winner_accuracy ? `${accuracy.winner_accuracy}%` : '\u2013', icon: <Trophy size={18} color=\"#FFD700\" />, color: '#FFD700' },"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "    { label: 'Matches Scored',  value: accuracy.finished_with_predictions ?? '\u2013',                       icon: <CheckCircle2 size={18} color=\"#00CC66\" />, color: '#00CC66' },"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "    { label: 'Exact Scoreline', value: accuracy.scoreline_accuracy ? `${accuracy.scoreline_accuracy}%` : '\u2013', icon: <Star size={18} color=\"#0099FF\" />, color: '#0099FF' },"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "    { label: 'Brier Score',     value: accuracy.brier_score ?? '\u2013',                                     icon: <Activity size={18} color=\"#FF9900\" />, color: '#FF9900' },"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "  ];"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "    <div style={{ fontFamily: 'Inter, sans-serif' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "      {/* ===== HERO ===== */}"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "      <VideoBlock"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "        src=\"/media/placeholder-hero.mp4\""
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "        poster=\"/media/placeholder-hero-poster.jpg\""
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "        mode=\"background\""
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "        height=\"520px\""
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "      >"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "        <div style={{ maxWidth: '1280px', margin: '0 auto', width: '100%', position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: '1fr auto', gap: '40px', alignItems: 'center', textAlign: 'left' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "          <div>"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "            {/* Badge */}"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "            <div className=\"animate-fade-in-up\" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255,215,0,0.1)', border: '1px solid rgba(255,215,0,0.25)', padding: '6px 14px', borderRadius: '20px', marginBottom: '20px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "              <Zap size={13} color=\"#FFD700\" />"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "              <span style={{ fontSize: '12px', fontWeight: 700, color: '#FFD700', textTransform: 'uppercase', letterSpacing: '0.08em' }}>AI-Powered Predictions</span>"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "            {/* Heading */}"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "            <h1 className=\"animate-fade-in-up delay-100\" style={{ fontSize: 'clamp(28px, 5vw, 52px)', fontWeight: 900, color: 'white', letterSpacing: '-0.03em', lineHeight: 1.1, marginBottom: '16px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "              FIFA World Cup<br />"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "              <span className=\"text-gradient-gold\">2026\u2122 Predictions</span>"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "            </h1>"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "            <p className=\"animate-fade-in-up delay-200\" style={{ fontSize: '16px', color: 'rgba(255,255,255,0.6)', lineHeight: 1.7, maxWidth: '520px', marginBottom: '32px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "              Experience the most advanced tournament forecasting platform \u2014 powered by Elo ratings, Poisson models and Monte Carlo simulation across {matches.length || '100+'} matches."
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "            </p>"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "            {/* CTAs */}"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "            <div className=\"animate-fade-in-up delay-300\" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "              <button"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "                id=\"hero-predictions-btn\""
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "                onClick={() => navigate('predictions')}"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "                className=\"btn btn-gold\""
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "                style={{ padding: '13px 24px', fontSize: '14px', borderRadius: '10px' }}"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "              >"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "                <TrendingUp size={16} /> View Predictions"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "              </button>"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "              <button"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "                id=\"hero-about-btn\""
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "                onClick={() => navigate('about')}"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "                className=\"btn btn-outline-white\""
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "                style={{ padding: '13px 24px', fontSize: '14px', borderRadius: '10px' }}"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "              >"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "                How It Works <ArrowRight size={16} />"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "              </button>"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "          {/* Floating Ball */}"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "          <div className=\"animate-float hidden md:flex\" style={{ alignItems: 'center', justifyContent: 'center' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "            <div style={{ position: 'relative' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "              <div style={{ position: 'absolute', inset: -20, background: 'radial-gradient(ellipse, rgba(255,215,0,0.15) 0%, transparent 70%)', borderRadius: '50%' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "              <svg width=\"140\" height=\"140\" viewBox=\"0 0 100 100\" style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.6))' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "                <circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"#f8fafc\" stroke=\"#1e293b\" strokeWidth=\"2.5\" />"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "                <path d=\"M 50 25 L 65 35 L 60 55 L 40 55 L 35 35 Z\" fill=\"#0f172a\" />"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "                <path d=\"M 50 25 L 50 5 M 65 35 L 85 25 M 60 55 L 75 70 M 40 55 L 25 70 M 35 35 L 15 25\" stroke=\"#1e293b\" strokeWidth=\"2\" fill=\"none\" />"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "                <path d=\"M 50 5 L 65 15 L 85 25 L 88 45 L 75 70 L 50 85 L 25 70 L 12 45 L 15 25 L 35 15 Z\" stroke=\"#1e293b\" strokeWidth=\"2\" fill=\"none\" />"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "              </svg>"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "              <div style={{ position: 'absolute', bottom: -8, left: '15%', right: '15%', height: '12px', background: 'rgba(0,0,0,0.3)', borderRadius: '50%', filter: 'blur(6px)' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "      </VideoBlock>"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "      {/* ===== STATS STRIP ===== */}"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "      <section style={{ background: 'var(--navy-600)', padding: '20px 24px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "        <div style={{ maxWidth: '1280px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1px', background: 'rgba(255,255,255,0.1)', borderRadius: '12px', overflow: 'hidden' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "          {stats.map((s, i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "            <div key={i} style={{ background: 'rgba(0,51,102,0.95)', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '12px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "              <div style={{ width: '36px', height: '36px', background: `rgba(${s.color === '#FFD700' ? '255,215,0' : s.color === '#00CC66' ? '0,204,102' : s.color === '#0099FF' ? '0,153,255' : '255,153,0'},0.15)`, borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "                {s.icon}"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "              <div>"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "                <div style={{ fontSize: '20px', fontWeight: 900, color: 'white', lineHeight: 1 }}>{s.value}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "                <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.5)', marginTop: '2px' }}>{s.label}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "          ))}"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "      </section>"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "      {/* ===== FEATURED PREDICTIONS ===== */}"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "      {matches.filter(m => m.prediction && m.status === 'notstarted').length > 0 && ("
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "        <section style={{ background: 'var(--bg-primary)', padding: '48px 24px', borderTop: '1px solid var(--border)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "          <div style={{ maxWidth: '1280px', margin: '0 auto' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "              <div>"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "                <h2 className=\"section-title\"><Zap size={22} color=\"#FFD700\" /> Featured Predictions</h2>"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "                <p className=\"section-subtitle\">Top AI forecasts for upcoming fixtures</p>"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "              <button onClick={() => navigate('predictions')} className=\"btn btn-ghost\" style={{ fontSize: '13px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "                All Predictions <ArrowRight size={14} />"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "              </button>"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '16px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "              {matches.filter(m => m.prediction && m.status === 'notstarted').slice(0, 3).map(m => ("
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "                <PredictionCard key={m.id} m={m} />"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "              ))}"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "        </section>"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "      {/* ===== NEWS & INSIGHTS (Live from NewsAPI) ===== */}"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "      <section style={{ background: 'var(--bg-secondary)', padding: '48px 24px', borderTop: '1px solid var(--border)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "        <div style={{ maxWidth: '1280px', margin: '0 auto' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "          <div style={{ marginBottom: '28px', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "            <div>"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "              <h2 className=\"section-title\">"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "                <Newspaper size={22} color=\"#0066CC\" /> News & Insights"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "              </h2>"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "              <p className=\"section-subtitle\">Latest FIFA World Cup 2026 headlines</p>"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": "            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '20px', background: newsIsLive ? 'rgba(0,200,100,0.1)' : 'rgba(120,120,120,0.1)', border: `1px solid ${newsIsLive ? 'rgba(0,200,100,0.3)' : 'rgba(120,120,120,0.2)'}` }}>"
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "              {newsIsLive"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "                ? <><Wifi size={11} color=\"#00C864\" /><span style={{ fontSize: '10px', fontWeight: 700, color: '#00C864', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Live News</span></>"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "                : <><WifiOff size={11} color=\"#888\" /><span style={{ fontSize: '10px', fontWeight: 700, color: '#888', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Curated</span></>"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "              }"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "          {newsLoading ? ("
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "              {[...Array(6)].map((_, i) => <NewsCardSkeleton key={i} />)}"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "          ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": "            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '20px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": "              {newsArticles.map((art, i) => <NewsCard key={i} art={art} isLive={newsIsLive} />)}"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": "          )}"
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": "      </section>"
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 203,
+      "content": "/* ---------- Sub-Components ---------- */"
+    },
+    {
+      "type": "removed",
+      "line": 204,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 205,
+      "content": "function HomeMatchCard({ m }) {"
+    },
+    {
+      "type": "removed",
+      "line": 206,
+      "content": "  const isLive = m.status !== 'finished' && m.status !== 'notstarted';"
+    },
+    {
+      "type": "removed",
+      "line": 207,
+      "content": "  const hasScore = m.home_score !== null && m.home_score !== undefined;"
+    },
+    {
+      "type": "removed",
+      "line": 208,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 209,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 210,
+      "content": "    <div className=\"match-card card-hover\" style={{ fontFamily: 'Inter, sans-serif' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 211,
+      "content": "      {/* Stage badge */}"
+    },
+    {
+      "type": "removed",
+      "line": 212,
+      "content": "      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 213,
+      "content": "        <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 214,
+      "content": "          fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em',"
+    },
+    {
+      "type": "removed",
+      "line": 215,
+      "content": "          color: '#0066CC', background: 'rgba(0,102,204,0.08)', padding: '3px 8px', borderRadius: '4px',"
+    },
+    {
+      "type": "removed",
+      "line": 216,
+      "content": "        }}>"
+    },
+    {
+      "type": "removed",
+      "line": 217,
+      "content": "          {m.stage === 'group' ? `Group ${m.group}` : m.stage?.toUpperCase()}"
+    },
+    {
+      "type": "removed",
+      "line": 218,
+      "content": "        </span>"
+    },
+    {
+      "type": "removed",
+      "line": 219,
+      "content": "        {isLive ? ("
+    },
+    {
+      "type": "removed",
+      "line": 220,
+      "content": "          <span style={{ fontSize: '10px', fontWeight: 700, color: '#FF4444', display: 'flex', alignItems: 'center', gap: '4px' }} className=\"animate-live\">"
+    },
+    {
+      "type": "removed",
+      "line": 221,
+      "content": "            <span style={{ width: 6, height: 6, background: '#FF4444', borderRadius: '50%' }} />LIVE"
+    },
+    {
+      "type": "removed",
+      "line": 222,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 223,
+      "content": "        ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 224,
+      "content": "          <span style={{ fontSize: '10px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 225,
+      "content": "            <Clock size={10} /> {m.date ? new Date(m.date).toLocaleDateString('en-GB', { month: 'short', day: 'numeric' }) : 'TBD'}"
+    },
+    {
+      "type": "removed",
+      "line": 226,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 227,
+      "content": "        )}"
+    },
+    {
+      "type": "removed",
+      "line": 228,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 229,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 230,
+      "content": "      {/* Teams */}"
+    },
+    {
+      "type": "removed",
+      "line": 231,
+      "content": "      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 232,
+      "content": "        {[{ name: m.home, score: m.home_score }, { name: m.away, score: m.away_score }].map((team, i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 233,
+      "content": "          <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 234,
+      "content": "            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 235,
+      "content": "              <TeamFlag name={team.name} size={22} />"
+    },
+    {
+      "type": "removed",
+      "line": 236,
+      "content": "              <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>{team.name}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 237,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 238,
+      "content": "            {hasScore && ("
+    },
+    {
+      "type": "removed",
+      "line": 239,
+      "content": "              <span style={{ fontSize: '18px', fontWeight: 900, color: 'var(--navy-600)', fontFamily: 'monospace', minWidth: '20px', textAlign: 'right' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 240,
+      "content": "                {team.score}"
+    },
+    {
+      "type": "removed",
+      "line": 241,
+      "content": "              </span>"
+    },
+    {
+      "type": "removed",
+      "line": 242,
+      "content": "            )}"
+    },
+    {
+      "type": "removed",
+      "line": 243,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 244,
+      "content": "        ))}"
+    },
+    {
+      "type": "removed",
+      "line": 245,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 246,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 247,
+      "content": "      {/* Prediction strip */}"
+    },
+    {
+      "type": "removed",
+      "line": 248,
+      "content": "      {m.prediction && ("
+    },
+    {
+      "type": "removed",
+      "line": 249,
+      "content": "        <div style={{ marginTop: '12px', paddingTop: '12px', borderTop: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 250,
+      "content": "          <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 251,
+      "content": "            AI Pick: <strong style={{ color: 'var(--navy-600)' }}>{m.prediction.predicted_winner}</strong>"
+    },
+    {
+      "type": "removed",
+      "line": 252,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 253,
+      "content": "          <span style={{ fontSize: '10px', background: 'rgba(0,51,102,0.07)', color: '#003366', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 254,
+      "content": "            {Math.round(Math.max(m.prediction.p_home, m.prediction.p_away, m.prediction.p_draw) * 100)}% conf."
+    },
+    {
+      "type": "removed",
+      "line": 255,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 256,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 257,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 258,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 259,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 260,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 261,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 262,
+      "content": "function PredictionCard({ m }) {"
+    },
+    {
+      "type": "removed",
+      "line": 263,
+      "content": "  const maxP = Math.max(m.prediction.p_home, m.prediction.p_away, m.prediction.p_draw);"
+    },
+    {
+      "type": "removed",
+      "line": 264,
+      "content": "  const conf = maxP >= 0.55 ? 'high' : maxP >= 0.4 ? 'medium' : 'low';"
+    },
+    {
+      "type": "removed",
+      "line": 265,
+      "content": "  const confColor = conf === 'high' ? '#00CC66' : conf === 'medium' ? '#FF9900' : '#FF3333';"
+    },
+    {
+      "type": "removed",
+      "line": 266,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 267,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 268,
+      "content": "    <div className=\"card-hover\" style={{"
+    },
+    {
+      "type": "removed",
+      "line": 269,
+      "content": "      background: 'var(--bg-card)', border: '1px solid var(--border)',"
+    },
+    {
+      "type": "removed",
+      "line": 270,
+      "content": "      borderRadius: '12px', padding: '16px', boxShadow: 'var(--shadow-card)',"
+    },
+    {
+      "type": "removed",
+      "line": 271,
+      "content": "    }}>"
+    },
+    {
+      "type": "removed",
+      "line": 272,
+      "content": "      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', alignItems: 'flex-start' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 273,
+      "content": "        <span style={{ fontSize: '10px', fontWeight: 700, color: '#0066CC', background: 'rgba(0,102,204,0.08)', padding: '3px 8px', borderRadius: '4px', textTransform: 'uppercase' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 274,
+      "content": "          {m.stage === 'group' ? `Group ${m.group}` : m.stage}"
+    },
+    {
+      "type": "removed",
+      "line": 275,
+      "content": "        </span>"
+    },
+    {
+      "type": "removed",
+      "line": 276,
+      "content": "        <span style={{ fontSize: '10px', background: `${confColor}18`, color: confColor, padding: '2px 8px', borderRadius: '4px', fontWeight: 700, textTransform: 'uppercase' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 277,
+      "content": "          {conf} confidence"
+    },
+    {
+      "type": "removed",
+      "line": 278,
+      "content": "        </span>"
+    },
+    {
+      "type": "removed",
+      "line": 279,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 280,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 281,
+      "content": "      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 282,
+      "content": "        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', width: '80px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 283,
+      "content": "          <TeamFlag name={m.home} size={28} />"
+    },
+    {
+      "type": "removed",
+      "line": 284,
+      "content": "          <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-primary)', textAlign: 'center', lineHeight: 1.2 }}>{m.home}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 285,
+      "content": "          <span style={{ fontSize: '16px', fontWeight: 800, color: 'var(--navy-600)' }}>{Math.round(m.prediction.p_home * 100)}%</span>"
+    },
+    {
+      "type": "removed",
+      "line": 286,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 287,
+      "content": "        <div style={{ textAlign: 'center' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 288,
+      "content": "          <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '4px' }}>Draw</div>"
+    },
+    {
+      "type": "removed",
+      "line": 289,
+      "content": "          <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--text-secondary)' }}>{Math.round(m.prediction.p_draw * 100)}%</div>"
+    },
+    {
+      "type": "removed",
+      "line": 290,
+      "content": "          {m.prediction.scoreline && ("
+    },
+    {
+      "type": "removed",
+      "line": 291,
+      "content": "            <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px' }}>{m.prediction.scoreline}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 292,
+      "content": "          )}"
+    },
+    {
+      "type": "removed",
+      "line": 293,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 294,
+      "content": "        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', width: '80px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 295,
+      "content": "          <TeamFlag name={m.away} size={28} />"
+    },
+    {
+      "type": "removed",
+      "line": 296,
+      "content": "          <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--text-primary)', textAlign: 'center', lineHeight: 1.2 }}>{m.away}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 297,
+      "content": "          <span style={{ fontSize: '16px', fontWeight: 800, color: 'var(--navy-600)' }}>{Math.round(m.prediction.p_away * 100)}%</span>"
+    },
+    {
+      "type": "removed",
+      "line": 298,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 299,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 300,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 301,
+      "content": "      {/* Progress bar */}"
+    },
+    {
+      "type": "removed",
+      "line": 302,
+      "content": "      <div style={{ background: 'var(--bg-tertiary)', borderRadius: '4px', height: '6px', overflow: 'hidden', display: 'flex' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 303,
+      "content": "        <div style={{ width: `${Math.round(m.prediction.p_home * 100)}%`, background: '#003366', borderRadius: '4px 0 0 4px', transition: 'width 1s ease' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 304,
+      "content": "        <div style={{ width: `${Math.round(m.prediction.p_draw * 100)}%`, background: '#9CA3AF' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 305,
+      "content": "        <div style={{ width: `${Math.round(m.prediction.p_away * 100)}%`, background: '#0099FF', borderRadius: '0 4px 4px 0', transition: 'width 1s ease' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 306,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 307,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 308,
+      "content": "      <div style={{ marginTop: '12px', fontSize: '11px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 309,
+      "content": "        <Zap size={10} color=\"#FFD700\" />"
+    },
+    {
+      "type": "removed",
+      "line": 310,
+      "content": "        AI Pick: <strong style={{ color: 'var(--text-primary)' }}>{m.prediction.predicted_winner}</strong>"
+    },
+    {
+      "type": "removed",
+      "line": 311,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 312,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 313,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 314,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 315,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 316,
+      "content": "const CATEGORY_COLORS = ['#0066CC', '#00C864', '#FF9900', '#CC0044', '#9933FF', '#00AACC'];"
+    },
+    {
+      "type": "removed",
+      "line": 317,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 318,
+      "content": "function formatNewsDate(isoStr) {"
+    },
+    {
+      "type": "removed",
+      "line": 319,
+      "content": "  if (!isoStr) return '';"
+    },
+    {
+      "type": "removed",
+      "line": 320,
+      "content": "  const d = new Date(isoStr);"
+    },
+    {
+      "type": "removed",
+      "line": 321,
+      "content": "  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });"
+    },
+    {
+      "type": "removed",
+      "line": 322,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 323,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 324,
+      "content": "function NewsCardSkeleton() {"
+    },
+    {
+      "type": "removed",
+      "line": 325,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 326,
+      "content": "    <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '12px', overflow: 'hidden', animation: 'pulse 1.5s ease-in-out infinite' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 327,
+      "content": "      <div style={{ height: '160px', background: 'var(--bg-tertiary)' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 328,
+      "content": "      <div style={{ padding: '16px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 329,
+      "content": "        <div style={{ height: '10px', width: '60px', background: 'var(--bg-tertiary)', borderRadius: '4px', marginBottom: '12px' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 330,
+      "content": "        <div style={{ height: '14px', background: 'var(--bg-tertiary)', borderRadius: '4px', marginBottom: '8px' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 331,
+      "content": "        <div style={{ height: '14px', width: '80%', background: 'var(--bg-tertiary)', borderRadius: '4px', marginBottom: '12px' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 332,
+      "content": "        <div style={{ height: '10px', width: '40%', background: 'var(--bg-tertiary)', borderRadius: '4px' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 333,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 334,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 335,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 336,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 337,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 338,
+      "content": "function NewsCard({ art, isLive, index = 0 }) {"
+    },
+    {
+      "type": "removed",
+      "line": 339,
+      "content": "  const accentColor = CATEGORY_COLORS[index % CATEGORY_COLORS.length];"
+    },
+    {
+      "type": "removed",
+      "line": 340,
+      "content": "  // Live article from NewsAPI"
+    },
+    {
+      "type": "removed",
+      "line": 341,
+      "content": "  if (isLive) {"
+    },
+    {
+      "type": "removed",
+      "line": 342,
+      "content": "    const category = art.source?.name || 'News';"
+    },
+    {
+      "type": "removed",
+      "line": 343,
+      "content": "    const imgSrc = art.urlToImage;"
+    },
+    {
+      "type": "removed",
+      "line": 344,
+      "content": "    return ("
+    },
+    {
+      "type": "removed",
+      "line": 345,
+      "content": "      <a"
+    },
+    {
+      "type": "removed",
+      "line": 346,
+      "content": "        href={art.url || '#'}"
+    },
+    {
+      "type": "removed",
+      "line": 347,
+      "content": "        target=\"_blank\""
+    },
+    {
+      "type": "removed",
+      "line": 348,
+      "content": "        rel=\"noopener noreferrer\""
+    },
+    {
+      "type": "removed",
+      "line": 349,
+      "content": "        className=\"news-card card-hover\""
+    },
+    {
+      "type": "removed",
+      "line": 350,
+      "content": "        style={{ fontFamily: 'Inter, sans-serif', textDecoration: 'none', display: 'block', cursor: 'pointer' }}"
+    },
+    {
+      "type": "removed",
+      "line": 351,
+      "content": "      >"
+    },
+    {
+      "type": "removed",
+      "line": 352,
+      "content": "        <div className=\"img-wrap\" style={{ position: 'relative', height: '160px', overflow: 'hidden', background: `linear-gradient(135deg, ${accentColor}22, ${accentColor}44)` }}>"
+    },
+    {
+      "type": "removed",
+      "line": 353,
+      "content": "          {imgSrc ? ("
+    },
+    {
+      "type": "removed",
+      "line": 354,
+      "content": "            <img"
+    },
+    {
+      "type": "removed",
+      "line": 355,
+      "content": "              src={imgSrc}"
+    },
+    {
+      "type": "removed",
+      "line": 356,
+      "content": "              alt={art.title}"
+    },
+    {
+      "type": "removed",
+      "line": 357,
+      "content": "              style={{ width: '100%', height: '100%', objectFit: 'cover' }}"
+    },
+    {
+      "type": "removed",
+      "line": 358,
+      "content": "              onError={e => { e.target.style.display = 'none'; }}"
+    },
+    {
+      "type": "removed",
+      "line": 359,
+      "content": "            />"
+    },
+    {
+      "type": "removed",
+      "line": 360,
+      "content": "          ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 361,
+      "content": "            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 362,
+      "content": "              <Newspaper size={48} color={accentColor} style={{ opacity: 0.4 }} />"
+    },
+    {
+      "type": "removed",
+      "line": 363,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 364,
+      "content": "          )}"
+    },
+    {
+      "type": "removed",
+      "line": 365,
+      "content": "          <div style={{ position: 'absolute', top: '10px', right: '10px', background: 'rgba(0,0,0,0.55)', borderRadius: '4px', padding: '2px 6px', display: 'flex', alignItems: 'center', gap: '4px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 366,
+      "content": "            <ExternalLink size={9} color=\"white\" />"
+    },
+    {
+      "type": "removed",
+      "line": 367,
+      "content": "            <span style={{ fontSize: '9px', color: 'white', fontWeight: 700 }}>READ</span>"
+    },
+    {
+      "type": "removed",
+      "line": 368,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 369,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 370,
+      "content": "        <div style={{ padding: '16px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 371,
+      "content": "          <span style={{ fontSize: '10px', fontWeight: 800, color: accentColor, background: `${accentColor}18`, padding: '3px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 372,
+      "content": "            {category}"
+    },
+    {
+      "type": "removed",
+      "line": 373,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 374,
+      "content": "          <h3 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary)', margin: '10px 0 6px', lineHeight: 1.35, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 375,
+      "content": "            {art.title}"
+    },
+    {
+      "type": "removed",
+      "line": 376,
+      "content": "          </h3>"
+    },
+    {
+      "type": "removed",
+      "line": 377,
+      "content": "          <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '12px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 378,
+      "content": "            {art.description}"
+    },
+    {
+      "type": "removed",
+      "line": 379,
+      "content": "          </p>"
+    },
+    {
+      "type": "removed",
+      "line": 380,
+      "content": "          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', color: 'var(--text-subtle)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 381,
+      "content": "            <span>{formatNewsDate(art.publishedAt)}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 382,
+      "content": "            <span>\u00b7</span>"
+    },
+    {
+      "type": "removed",
+      "line": 383,
+      "content": "            <span style={{ color: accentColor, fontWeight: 600 }}>{art.source?.name}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 384,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 385,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 386,
+      "content": "      </a>"
+    },
+    {
+      "type": "removed",
+      "line": 387,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 388,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 389,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 390,
+      "content": "  // Fallback / curated article"
+    },
+    {
+      "type": "removed",
+      "line": 391,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 392,
+      "content": "    <div className=\"news-card card-hover\" style={{ fontFamily: 'Inter, sans-serif' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 393,
+      "content": "      <div className=\"img-wrap\" style={{ background: `linear-gradient(135deg, ${accentColor}22, ${accentColor}55)`, display: 'flex', alignItems: 'center', justifyContent: 'center', height: '160px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 394,
+      "content": "        <span style={{ fontSize: '56px' }}>{art.emoji || '\u26bd'}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 395,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 396,
+      "content": "      <div style={{ padding: '16px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 397,
+      "content": "        <span style={{ fontSize: '10px', fontWeight: 800, color: accentColor, background: `${accentColor}18`, padding: '3px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 398,
+      "content": "          {art.category || art.source?.name || 'News'}"
+    },
+    {
+      "type": "removed",
+      "line": 399,
+      "content": "        </span>"
+    },
+    {
+      "type": "removed",
+      "line": 400,
+      "content": "        <h3 style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary)', margin: '10px 0 6px', lineHeight: 1.35 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 401,
+      "content": "          {art.title}"
+    },
+    {
+      "type": "removed",
+      "line": 402,
+      "content": "        </h3>"
+    },
+    {
+      "type": "removed",
+      "line": 403,
+      "content": "        <p style={{ fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.6, marginBottom: '12px', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 404,
+      "content": "          {art.description || art.excerpt}"
+    },
+    {
+      "type": "removed",
+      "line": 405,
+      "content": "        </p>"
+    },
+    {
+      "type": "removed",
+      "line": 406,
+      "content": "        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '11px', color: 'var(--text-subtle)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 407,
+      "content": "          <span>{formatNewsDate(art.publishedAt) || art.date}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 408,
+      "content": "          {art.source?.name && <><span>\u00b7</span><span style={{ color: accentColor, fontWeight: 600 }}>{art.source.name}</span></>}"
+    },
+    {
+      "type": "removed",
+      "line": 409,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 410,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 411,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 412,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 413,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 414,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 415,
+      "content": "function EmptyState({ message }) {"
+    },
+    {
+      "type": "removed",
+      "line": 416,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 417,
+      "content": "    <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 418,
+      "content": "      textAlign: 'center', padding: '48px 24px',"
+    },
+    {
+      "type": "removed",
+      "line": 419,
+      "content": "      background: 'var(--bg-card)', border: '1px dashed var(--border)',"
+    },
+    {
+      "type": "removed",
+      "line": 420,
+      "content": "      borderRadius: '16px', color: 'var(--text-muted)',"
+    },
+    {
+      "type": "removed",
+      "line": 421,
+      "content": "    }}>"
+    },
+    {
+      "type": "removed",
+      "line": 422,
+      "content": "      <Clock size={36} style={{ margin: '0 auto 12px', opacity: 0.3 }} />"
+    },
+    {
+      "type": "removed",
+      "line": 423,
+      "content": "      <p style={{ fontSize: '14px', fontWeight: 500 }}>{message}</p>"
+    },
+    {
+      "type": "removed",
+      "line": 424,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 425,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 426,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 426,
+    "added": 0,
+    "removed": 424,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

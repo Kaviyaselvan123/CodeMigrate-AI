@@ -1,0 +1,3427 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\index.css",
+  "timestamp": 1795008709.305914,
+  "summary": "Migrated `index.css`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: medium",
+  "plan": {
+    "order": 9,
+    "module": "fifa_2026_wc_prediction.frontend.src.index",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\index.css",
+    "lines_of_code": 659,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "============================================================\nFIFA WORLD CUP 2026 \u2014 Global Design System\n============================================================",
+      "comments": [
+        "/* ============================================================",
+        "/* Navy Palette */",
+        "/* Gold Palette */",
+        "/* Accent Blues */",
+        "/* Backgrounds (Light Mode) */",
+        "/* Text */",
+        "/* Feedback */",
+        "/* Borders */",
+        "/* Shadows */",
+        "/* Layout */",
+        "/* Border Radius */",
+        "/* ============ DARK MODE ============ */",
+        "/* ============ GLOBAL RESETS ============ */",
+        "*, *::before, *::after { box-sizing: border-box; }",
+        "/* ============ CUSTOM SCROLLBAR ============ */",
+        "/* ============ ANIMATIONS ============ */",
+        "/* Animation Utility Classes */",
+        "/* Delay Utilities */",
+        "/* ============ CARD HOVER EFFECT ============ */",
+        "/* ============ GLASS MORPHISM ============ */"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\index.css",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "th",
+          "is_definition": false
+        },
+        {
+          "table": "td",
+          "is_definition": false
+        },
+        {
+          "table": "tr",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\index.css",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\index.css",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 138.54,
+      "new_time_ms": 57.84,
+      "change_pct": -58.25,
+      "regression": false,
+      "details": "Performance within acceptable range (-58.3%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.72,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "@import \"tailwindcss\";",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": "/* ============================================================"
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": "   FIFA WORLD CUP 2026 \u2014 Global Design System"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "   ============================================================ */"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": ":root {"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "  /* Navy Palette */"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "  --navy-950: #020c1b;"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "  --navy-900: #040d1a;"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "  --navy-800: #071428;"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "  --navy-700: #0a1d3d;"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "  --navy-600: #003366;"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "  --navy-500: #1a1a2e;"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "  --navy-400: #16213e;"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "  /* Gold Palette */"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "  --gold-300: #FFE566;"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "  --gold-400: #FFD700;"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "  --gold-500: #D4AF37;"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "  --gold-600: #B8860B;"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "  --gold-700: #8B6914;"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "  /* Accent Blues */"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "  --accent-300: #33B5FF;"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "  --accent-400: #0099FF;"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "  --accent-500: #0066CC;"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "  --accent-600: #0052A3;"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "  /* Backgrounds (Light Mode) */"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "  --bg-primary: #FFFFFF;"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "  --bg-secondary: #F5F7FA;"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "  --bg-tertiary: #EEF2F7;"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "  --bg-card: #FFFFFF;"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "  --bg-card-hover: #F8FAFC;"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "  /* Text */"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "  --text-primary: #1A1A1A;"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "  --text-secondary: #333333;"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "  --text-muted: #666666;"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "  --text-subtle: #999999;"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "  /* Feedback */"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "  --success: #00CC66;"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "  --success-bg: #E8FFF4;"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "  --error: #FF3333;"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "  --error-bg: #FFF0F0;"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "  --warning: #FF9900;"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "  --warning-bg: #FFF8E8;"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "  /* Borders */"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "  --border: #E0E0E0;"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "  --border-strong: #CCCCCC;"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "  /* Shadows */"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "  --shadow-xs: 0 1px 2px rgba(0,0,0,0.05);"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "  --shadow-sm: 0 2px 4px rgba(0,0,0,0.08);"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "  --shadow-xl: 0 16px 40px rgba(0,0,0,0.15);"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "  --shadow-card: 0 2px 8px rgba(0,0,0,0.1);"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "  --shadow-gold: 0 4px 20px rgba(255,215,0,0.25);"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "  --shadow-navy: 0 4px 20px rgba(0,51,102,0.25);"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "  /* Layout */"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "  --navbar-height: 64px;"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "  --sidebar-width: 380px;"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "  /* Border Radius */"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "  --radius-sm: 6px;"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "  --radius-md: 8px;"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "  --radius-lg: 12px;"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "  --radius-xl: 16px;"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "  --radius-2xl: 20px;"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "  --radius-full: 9999px;"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "/* ============ DARK MODE ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": ".dark {"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "  --bg-primary: #07080a;"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "  --bg-secondary: #0c0d10;"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "  --bg-tertiary: #121316;"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "  --bg-card: #121316;"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "  --bg-card-hover: #18191c;"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "  --text-primary: #F0F4FF;"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "  --text-secondary: #CBD5E1;"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "  --text-muted: #94A3B8;"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "  --text-subtle: #64748B;"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "  --border: #1e2a3a;"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "  --border-strong: #2d3a4e;"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "  --shadow-card: 0 2px 8px rgba(0,0,0,0.4);"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "  --success-bg: rgba(0, 204, 102, 0.1);"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "  --error-bg: rgba(255, 51, 51, 0.1);"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "  --warning-bg: rgba(255, 153, 0, 0.1);"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "/* ============ GLOBAL RESETS ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "*, *::before, *::after { box-sizing: border-box; }"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "html { scroll-behavior: smooth; }"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "body {"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "  background-color: var(--bg-secondary);"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "  color: var(--text-primary);"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "  line-height: 1.6;"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "  -webkit-font-smoothing: antialiased;"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "  -moz-osx-font-smoothing: grayscale;"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "  transition: background-color 0.3s, color 0.3s;"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "/* ============ CUSTOM SCROLLBAR ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "::-webkit-scrollbar { width: 6px; height: 6px; }"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "::-webkit-scrollbar-track { background: transparent; }"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "::-webkit-scrollbar-thumb:hover { background: #94A3B8; }"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": ".dark ::-webkit-scrollbar-thumb { background: #1e2a3a; }"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": ".dark ::-webkit-scrollbar-thumb:hover { background: #2d3a4e; }"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "/* ============ ANIMATIONS ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "@keyframes float {"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "  0%, 100% { transform: translateY(0px) rotate(0deg); }"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "  50% { transform: translateY(-14px) rotate(8deg); }"
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "@keyframes fadeInUp {"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "  from { opacity: 0; transform: translateY(28px); }"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "  to { opacity: 1; transform: translateY(0); }"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "@keyframes fadeIn {"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "  from { opacity: 0; }"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "  to { opacity: 1; }"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "@keyframes slideInRight {"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "  from { transform: translateX(100%); opacity: 0; }"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "  to { transform: translateX(0); opacity: 1; }"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "@keyframes slideInLeft {"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "  from { transform: translateX(-100%); opacity: 0; }"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "  to { transform: translateX(0); opacity: 1; }"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": "@keyframes scaleIn {"
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "  from { opacity: 0; transform: scale(0.92); }"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "  to { opacity: 1; transform: scale(1); }"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "@keyframes pulseGold {"
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.4); }"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "  50% { box-shadow: 0 0 0 12px rgba(255, 215, 0, 0); }"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "@keyframes shimmer {"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "  0% { background-position: -200% center; }"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "  100% { background-position: 200% center; }"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "@keyframes spinSlow {"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "  from { transform: rotate(0deg); }"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "  to { transform: rotate(360deg); }"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "@keyframes progressFill {"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "  from { width: 0%; }"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "  to { width: var(--target-width); }"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "@keyframes countUp {"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "  from { transform: translateY(20px); opacity: 0; }"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "  to { transform: translateY(0); opacity: 1; }"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "@keyframes liveBlip {"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "  0%, 100% { opacity: 1; }"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "  50% { opacity: 0.3; }"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "/* Animation Utility Classes */"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": ".animate-float { animation: float 4s ease-in-out infinite; }"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": ".animate-fade-in-up { animation: fadeInUp 0.55s ease-out both; }"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": ".animate-fade-in { animation: fadeIn 0.4s ease-out both; }"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": ".animate-slide-in-right { animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": ".animate-scale-in { animation: scaleIn 0.3s ease-out both; }"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": ".animate-pulse-gold { animation: pulseGold 2.5s infinite; }"
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": ".animate-spin-slow { animation: spinSlow 12s linear infinite; }"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": ".animate-live { animation: liveBlip 1s ease-in-out infinite; }"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": ".animate-count { animation: countUp 0.6s ease-out both; }"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "/* Delay Utilities */"
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": ".delay-100 { animation-delay: 0.1s; }"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": ".delay-200 { animation-delay: 0.2s; }"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": ".delay-300 { animation-delay: 0.3s; }"
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": ".delay-400 { animation-delay: 0.4s; }"
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": ".delay-500 { animation-delay: 0.5s; }"
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": ".delay-600 { animation-delay: 0.6s; }"
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": ".delay-700 { animation-delay: 0.7s; }"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": "/* ============ CARD HOVER EFFECT ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": ".card-hover {"
+    },
+    {
+      "type": "removed",
+      "line": 203,
+      "content": "  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;"
+    },
+    {
+      "type": "removed",
+      "line": 204,
+      "content": "  will-change: transform;"
+    },
+    {
+      "type": "removed",
+      "line": 205,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 206,
+      "content": ".card-hover:hover {"
+    },
+    {
+      "type": "removed",
+      "line": 207,
+      "content": "  transform: translateY(-4px);"
+    },
+    {
+      "type": "removed",
+      "line": 208,
+      "content": "  box-shadow: var(--shadow-xl) !important;"
+    },
+    {
+      "type": "removed",
+      "line": 209,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 210,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 211,
+      "content": "/* ============ GLASS MORPHISM ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 212,
+      "content": ".glass {"
+    },
+    {
+      "type": "removed",
+      "line": 213,
+      "content": "  backdrop-filter: blur(20px) saturate(1.5);"
+    },
+    {
+      "type": "removed",
+      "line": 214,
+      "content": "  -webkit-backdrop-filter: blur(20px) saturate(1.5);"
+    },
+    {
+      "type": "removed",
+      "line": 215,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 216,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 217,
+      "content": ".glass-light {"
+    },
+    {
+      "type": "removed",
+      "line": 218,
+      "content": "  background: rgba(255, 255, 255, 0.7);"
+    },
+    {
+      "type": "removed",
+      "line": 219,
+      "content": "  backdrop-filter: blur(20px);"
+    },
+    {
+      "type": "removed",
+      "line": 220,
+      "content": "  -webkit-backdrop-filter: blur(20px);"
+    },
+    {
+      "type": "removed",
+      "line": 221,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 222,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 223,
+      "content": ".glass-navy {"
+    },
+    {
+      "type": "removed",
+      "line": 224,
+      "content": "  background: rgba(0, 51, 102, 0.75);"
+    },
+    {
+      "type": "removed",
+      "line": 225,
+      "content": "  backdrop-filter: blur(20px);"
+    },
+    {
+      "type": "removed",
+      "line": 226,
+      "content": "  -webkit-backdrop-filter: blur(20px);"
+    },
+    {
+      "type": "removed",
+      "line": 227,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 228,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 229,
+      "content": ".glass-dark {"
+    },
+    {
+      "type": "removed",
+      "line": 230,
+      "content": "  background: rgba(7, 8, 10, 0.8);"
+    },
+    {
+      "type": "removed",
+      "line": 231,
+      "content": "  backdrop-filter: blur(20px);"
+    },
+    {
+      "type": "removed",
+      "line": 232,
+      "content": "  -webkit-backdrop-filter: blur(20px);"
+    },
+    {
+      "type": "removed",
+      "line": 233,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 234,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 235,
+      "content": "/* ============ GRADIENT TEXT ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 236,
+      "content": ".text-gradient-gold {"
+    },
+    {
+      "type": "removed",
+      "line": 237,
+      "content": "  background: linear-gradient(135deg, #FFD700 0%, #FFB800 40%, #FFE566 100%);"
+    },
+    {
+      "type": "removed",
+      "line": 238,
+      "content": "  -webkit-background-clip: text;"
+    },
+    {
+      "type": "removed",
+      "line": 239,
+      "content": "  -webkit-text-fill-color: transparent;"
+    },
+    {
+      "type": "removed",
+      "line": 240,
+      "content": "  background-clip: text;"
+    },
+    {
+      "type": "removed",
+      "line": 241,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 242,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 243,
+      "content": ".text-gradient-navy {"
+    },
+    {
+      "type": "removed",
+      "line": 244,
+      "content": "  background: linear-gradient(135deg, #0066CC 0%, #003366 100%);"
+    },
+    {
+      "type": "removed",
+      "line": 245,
+      "content": "  -webkit-background-clip: text;"
+    },
+    {
+      "type": "removed",
+      "line": 246,
+      "content": "  -webkit-text-fill-color: transparent;"
+    },
+    {
+      "type": "removed",
+      "line": 247,
+      "content": "  background-clip: text;"
+    },
+    {
+      "type": "removed",
+      "line": 248,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 249,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 250,
+      "content": ".text-gradient-premium {"
+    },
+    {
+      "type": "removed",
+      "line": 251,
+      "content": "  background: linear-gradient(90deg, #F0F4FF, #FFD700, #F0F4FF);"
+    },
+    {
+      "type": "removed",
+      "line": 252,
+      "content": "  background-size: 200%;"
+    },
+    {
+      "type": "removed",
+      "line": 253,
+      "content": "  -webkit-background-clip: text;"
+    },
+    {
+      "type": "removed",
+      "line": 254,
+      "content": "  -webkit-text-fill-color: transparent;"
+    },
+    {
+      "type": "removed",
+      "line": 255,
+      "content": "  background-clip: text;"
+    },
+    {
+      "type": "removed",
+      "line": 256,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 257,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 258,
+      "content": "/* ============ SKELETON LOADING ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 259,
+      "content": ".skeleton {"
+    },
+    {
+      "type": "removed",
+      "line": 260,
+      "content": "  background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);"
+    },
+    {
+      "type": "removed",
+      "line": 261,
+      "content": "  background-size: 200% auto;"
+    },
+    {
+      "type": "removed",
+      "line": 262,
+      "content": "  animation: shimmer 1.5s linear infinite;"
+    },
+    {
+      "type": "removed",
+      "line": 263,
+      "content": "  border-radius: var(--radius-md);"
+    },
+    {
+      "type": "removed",
+      "line": 264,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 265,
+      "content": ".dark .skeleton {"
+    },
+    {
+      "type": "removed",
+      "line": 266,
+      "content": "  background: linear-gradient(90deg, #1e2a3a 25%, #0d1526 50%, #1e2a3a 75%);"
+    },
+    {
+      "type": "removed",
+      "line": 267,
+      "content": "  background-size: 200% auto;"
+    },
+    {
+      "type": "removed",
+      "line": 268,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 269,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 270,
+      "content": "/* ============ NAV LINK ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 271,
+      "content": ".nav-link {"
+    },
+    {
+      "type": "removed",
+      "line": 272,
+      "content": "  position: relative;"
+    },
+    {
+      "type": "removed",
+      "line": 273,
+      "content": "  transition: color 0.2s, background 0.2s;"
+    },
+    {
+      "type": "removed",
+      "line": 274,
+      "content": "  white-space: nowrap;"
+    },
+    {
+      "type": "removed",
+      "line": 275,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 276,
+      "content": ".nav-link::after {"
+    },
+    {
+      "type": "removed",
+      "line": 277,
+      "content": "  content: '';"
+    },
+    {
+      "type": "removed",
+      "line": 278,
+      "content": "  position: absolute;"
+    },
+    {
+      "type": "removed",
+      "line": 279,
+      "content": "  bottom: -2px;"
+    },
+    {
+      "type": "removed",
+      "line": 280,
+      "content": "  left: 50%;"
+    },
+    {
+      "type": "removed",
+      "line": 281,
+      "content": "  right: 50%;"
+    },
+    {
+      "type": "removed",
+      "line": 282,
+      "content": "  height: 2px;"
+    },
+    {
+      "type": "removed",
+      "line": 283,
+      "content": "  background: var(--gold-400);"
+    },
+    {
+      "type": "removed",
+      "line": 284,
+      "content": "  border-radius: 1px;"
+    },
+    {
+      "type": "removed",
+      "line": 285,
+      "content": "  transition: left 0.25s, right 0.25s;"
+    },
+    {
+      "type": "removed",
+      "line": 286,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 287,
+      "content": ".nav-link:hover::after,"
+    },
+    {
+      "type": "removed",
+      "line": 288,
+      "content": ".nav-link.active::after {"
+    },
+    {
+      "type": "removed",
+      "line": 289,
+      "content": "  left: 0;"
+    },
+    {
+      "type": "removed",
+      "line": 290,
+      "content": "  right: 0;"
+    },
+    {
+      "type": "removed",
+      "line": 291,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 292,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 293,
+      "content": "/* ============ BUTTON STYLES ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 294,
+      "content": ".btn {"
+    },
+    {
+      "type": "removed",
+      "line": 295,
+      "content": "  display: inline-flex;"
+    },
+    {
+      "type": "removed",
+      "line": 296,
+      "content": "  align-items: center;"
+    },
+    {
+      "type": "removed",
+      "line": 297,
+      "content": "  gap: 8px;"
+    },
+    {
+      "type": "removed",
+      "line": 298,
+      "content": "  font-weight: 600;"
+    },
+    {
+      "type": "removed",
+      "line": 299,
+      "content": "  border-radius: var(--radius-sm);"
+    },
+    {
+      "type": "removed",
+      "line": 300,
+      "content": "  transition: all 0.25s;"
+    },
+    {
+      "type": "removed",
+      "line": 301,
+      "content": "  cursor: pointer;"
+    },
+    {
+      "type": "removed",
+      "line": 302,
+      "content": "  font-family: 'Inter', sans-serif;"
+    },
+    {
+      "type": "removed",
+      "line": 303,
+      "content": "  border: none;"
+    },
+    {
+      "type": "removed",
+      "line": 304,
+      "content": "  text-decoration: none;"
+    },
+    {
+      "type": "removed",
+      "line": 305,
+      "content": "  white-space: nowrap;"
+    },
+    {
+      "type": "removed",
+      "line": 306,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 307,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 308,
+      "content": ".btn-primary {"
+    },
+    {
+      "type": "removed",
+      "line": 309,
+      "content": "  background: var(--navy-600);"
+    },
+    {
+      "type": "removed",
+      "line": 310,
+      "content": "  color: white;"
+    },
+    {
+      "type": "removed",
+      "line": 311,
+      "content": "  padding: 10px 20px;"
+    },
+    {
+      "type": "removed",
+      "line": 312,
+      "content": "  box-shadow: var(--shadow-navy);"
+    },
+    {
+      "type": "removed",
+      "line": 313,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 314,
+      "content": ".btn-primary:hover {"
+    },
+    {
+      "type": "removed",
+      "line": 315,
+      "content": "  background: var(--navy-700);"
+    },
+    {
+      "type": "removed",
+      "line": 316,
+      "content": "  transform: translateY(-1px);"
+    },
+    {
+      "type": "removed",
+      "line": 317,
+      "content": "  box-shadow: 0 6px 24px rgba(0,51,102,0.35);"
+    },
+    {
+      "type": "removed",
+      "line": 318,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 319,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 320,
+      "content": ".btn-gold {"
+    },
+    {
+      "type": "removed",
+      "line": 321,
+      "content": "  background: var(--gold-400);"
+    },
+    {
+      "type": "removed",
+      "line": 322,
+      "content": "  color: var(--navy-900);"
+    },
+    {
+      "type": "removed",
+      "line": 323,
+      "content": "  padding: 10px 20px;"
+    },
+    {
+      "type": "removed",
+      "line": 324,
+      "content": "  font-weight: 800;"
+    },
+    {
+      "type": "removed",
+      "line": 325,
+      "content": "  box-shadow: var(--shadow-gold);"
+    },
+    {
+      "type": "removed",
+      "line": 326,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 327,
+      "content": ".btn-gold:hover {"
+    },
+    {
+      "type": "removed",
+      "line": 328,
+      "content": "  background: var(--gold-500);"
+    },
+    {
+      "type": "removed",
+      "line": 329,
+      "content": "  transform: translateY(-1px);"
+    },
+    {
+      "type": "removed",
+      "line": 330,
+      "content": "  box-shadow: 0 6px 24px rgba(255,215,0,0.4);"
+    },
+    {
+      "type": "removed",
+      "line": 331,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 332,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 333,
+      "content": ".btn-outline-white {"
+    },
+    {
+      "type": "removed",
+      "line": 334,
+      "content": "  background: rgba(255,255,255,0.1);"
+    },
+    {
+      "type": "removed",
+      "line": 335,
+      "content": "  color: white;"
+    },
+    {
+      "type": "removed",
+      "line": 336,
+      "content": "  border: 2px solid rgba(255,255,255,0.5);"
+    },
+    {
+      "type": "removed",
+      "line": 337,
+      "content": "  padding: 10px 20px;"
+    },
+    {
+      "type": "removed",
+      "line": 338,
+      "content": "  backdrop-filter: blur(8px);"
+    },
+    {
+      "type": "removed",
+      "line": 339,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 340,
+      "content": ".btn-outline-white:hover {"
+    },
+    {
+      "type": "removed",
+      "line": 341,
+      "content": "  background: rgba(255,255,255,0.2);"
+    },
+    {
+      "type": "removed",
+      "line": 342,
+      "content": "  border-color: white;"
+    },
+    {
+      "type": "removed",
+      "line": 343,
+      "content": "  transform: translateY(-1px);"
+    },
+    {
+      "type": "removed",
+      "line": 344,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 345,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 346,
+      "content": ".btn-ghost {"
+    },
+    {
+      "type": "removed",
+      "line": 347,
+      "content": "  background: transparent;"
+    },
+    {
+      "type": "removed",
+      "line": 348,
+      "content": "  color: var(--text-secondary);"
+    },
+    {
+      "type": "removed",
+      "line": 349,
+      "content": "  border: 1px solid var(--border);"
+    },
+    {
+      "type": "removed",
+      "line": 350,
+      "content": "  padding: 8px 16px;"
+    },
+    {
+      "type": "removed",
+      "line": 351,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 352,
+      "content": ".btn-ghost:hover {"
+    },
+    {
+      "type": "removed",
+      "line": 353,
+      "content": "  background: var(--bg-card-hover);"
+    },
+    {
+      "type": "removed",
+      "line": 354,
+      "content": "  border-color: var(--border-strong);"
+    },
+    {
+      "type": "removed",
+      "line": 355,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 356,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 357,
+      "content": "/* ============ SECTION STYLES ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 358,
+      "content": ".section-title {"
+    },
+    {
+      "type": "removed",
+      "line": 359,
+      "content": "  font-size: 22px;"
+    },
+    {
+      "type": "removed",
+      "line": 360,
+      "content": "  font-weight: 800;"
+    },
+    {
+      "type": "removed",
+      "line": 361,
+      "content": "  color: var(--text-primary);"
+    },
+    {
+      "type": "removed",
+      "line": 362,
+      "content": "  letter-spacing: -0.02em;"
+    },
+    {
+      "type": "removed",
+      "line": 363,
+      "content": "  display: flex;"
+    },
+    {
+      "type": "removed",
+      "line": 364,
+      "content": "  align-items: center;"
+    },
+    {
+      "type": "removed",
+      "line": 365,
+      "content": "  gap: 10px;"
+    },
+    {
+      "type": "removed",
+      "line": 366,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 367,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 368,
+      "content": ".section-subtitle {"
+    },
+    {
+      "type": "removed",
+      "line": 369,
+      "content": "  font-size: 14px;"
+    },
+    {
+      "type": "removed",
+      "line": 370,
+      "content": "  color: var(--text-muted);"
+    },
+    {
+      "type": "removed",
+      "line": 371,
+      "content": "  margin-top: 4px;"
+    },
+    {
+      "type": "removed",
+      "line": 372,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 373,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 374,
+      "content": "/* ============ MATCH CARD ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 375,
+      "content": ".match-card {"
+    },
+    {
+      "type": "removed",
+      "line": 376,
+      "content": "  background: var(--bg-card);"
+    },
+    {
+      "type": "removed",
+      "line": 377,
+      "content": "  border: 1px solid var(--border);"
+    },
+    {
+      "type": "removed",
+      "line": 378,
+      "content": "  border-radius: var(--radius-xl);"
+    },
+    {
+      "type": "removed",
+      "line": 379,
+      "content": "  padding: 16px;"
+    },
+    {
+      "type": "removed",
+      "line": 380,
+      "content": "  box-shadow: var(--shadow-card);"
+    },
+    {
+      "type": "removed",
+      "line": 381,
+      "content": "  position: relative;"
+    },
+    {
+      "type": "removed",
+      "line": 382,
+      "content": "  overflow: hidden;"
+    },
+    {
+      "type": "removed",
+      "line": 383,
+      "content": "  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.2s;"
+    },
+    {
+      "type": "removed",
+      "line": 384,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 385,
+      "content": ".match-card:hover {"
+    },
+    {
+      "type": "removed",
+      "line": 386,
+      "content": "  transform: translateY(-4px);"
+    },
+    {
+      "type": "removed",
+      "line": 387,
+      "content": "  box-shadow: var(--shadow-xl);"
+    },
+    {
+      "type": "removed",
+      "line": 388,
+      "content": "  border-color: var(--border-strong);"
+    },
+    {
+      "type": "removed",
+      "line": 389,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 390,
+      "content": ".match-card.live-card {"
+    },
+    {
+      "type": "removed",
+      "line": 391,
+      "content": "  border-color: rgba(255, 68, 68, 0.3);"
+    },
+    {
+      "type": "removed",
+      "line": 392,
+      "content": "  box-shadow: 0 0 20px rgba(255, 68, 68, 0.06);"
+    },
+    {
+      "type": "removed",
+      "line": 393,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 394,
+      "content": ".match-card.live-card::before {"
+    },
+    {
+      "type": "removed",
+      "line": 395,
+      "content": "  content: '';"
+    },
+    {
+      "type": "removed",
+      "line": 396,
+      "content": "  position: absolute;"
+    },
+    {
+      "type": "removed",
+      "line": 397,
+      "content": "  top: 0;"
+    },
+    {
+      "type": "removed",
+      "line": 398,
+      "content": "  left: 0;"
+    },
+    {
+      "type": "removed",
+      "line": 399,
+      "content": "  right: 0;"
+    },
+    {
+      "type": "removed",
+      "line": 400,
+      "content": "  height: 2px;"
+    },
+    {
+      "type": "removed",
+      "line": 401,
+      "content": "  background: linear-gradient(90deg, transparent, #FF4444, transparent);"
+    },
+    {
+      "type": "removed",
+      "line": 402,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 403,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 404,
+      "content": "/* ============ HERO SECTION ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 405,
+      "content": ".hero-bg {"
+    },
+    {
+      "type": "removed",
+      "line": 406,
+      "content": "  background: linear-gradient(135deg,"
+    },
+    {
+      "type": "removed",
+      "line": 407,
+      "content": "    var(--navy-950) 0%,"
+    },
+    {
+      "type": "removed",
+      "line": 408,
+      "content": "    var(--navy-700) 30%,"
+    },
+    {
+      "type": "removed",
+      "line": 409,
+      "content": "    #003d80 60%,"
+    },
+    {
+      "type": "removed",
+      "line": 410,
+      "content": "    var(--navy-600) 100%"
+    },
+    {
+      "type": "removed",
+      "line": 411,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 412,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 413,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 414,
+      "content": ".hero-pattern {"
+    },
+    {
+      "type": "removed",
+      "line": 415,
+      "content": "  background-image: radial-gradient(circle at 25% 25%, rgba(255,215,0,0.04) 0%, transparent 50%),"
+    },
+    {
+      "type": "removed",
+      "line": 416,
+      "content": "                    radial-gradient(circle at 75% 75%, rgba(0,153,255,0.04) 0%, transparent 50%),"
+    },
+    {
+      "type": "removed",
+      "line": 417,
+      "content": "                    linear-gradient(60deg, rgba(0,51,102,0.3) 1px, transparent 1px),"
+    },
+    {
+      "type": "removed",
+      "line": 418,
+      "content": "                    linear-gradient(-60deg, rgba(0,51,102,0.3) 1px, transparent 1px);"
+    },
+    {
+      "type": "removed",
+      "line": 419,
+      "content": "  background-size: 60% 60%, 60% 60%, 48px 84px, 48px 84px;"
+    },
+    {
+      "type": "removed",
+      "line": 420,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 421,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 422,
+      "content": "/* ============ STANDINGS TABLE ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 423,
+      "content": ".standings-table { width: 100%; border-collapse: collapse; }"
+    },
+    {
+      "type": "removed",
+      "line": 424,
+      "content": ".standings-table th {"
+    },
+    {
+      "type": "removed",
+      "line": 425,
+      "content": "  background: var(--navy-600);"
+    },
+    {
+      "type": "removed",
+      "line": 426,
+      "content": "  color: white;"
+    },
+    {
+      "type": "removed",
+      "line": 427,
+      "content": "  font-weight: 700;"
+    },
+    {
+      "type": "removed",
+      "line": 428,
+      "content": "  font-size: 11px;"
+    },
+    {
+      "type": "removed",
+      "line": 429,
+      "content": "  text-transform: uppercase;"
+    },
+    {
+      "type": "removed",
+      "line": 430,
+      "content": "  letter-spacing: 0.06em;"
+    },
+    {
+      "type": "removed",
+      "line": 431,
+      "content": "  padding: 12px 10px;"
+    },
+    {
+      "type": "removed",
+      "line": 432,
+      "content": "  text-align: center;"
+    },
+    {
+      "type": "removed",
+      "line": 433,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 434,
+      "content": ".standings-table th:first-child { text-align: left; padding-left: 16px; }"
+    },
+    {
+      "type": "removed",
+      "line": 435,
+      "content": ".standings-table td {"
+    },
+    {
+      "type": "removed",
+      "line": 436,
+      "content": "  padding: 11px 10px;"
+    },
+    {
+      "type": "removed",
+      "line": 437,
+      "content": "  text-align: center;"
+    },
+    {
+      "type": "removed",
+      "line": 438,
+      "content": "  border-bottom: 1px solid var(--border);"
+    },
+    {
+      "type": "removed",
+      "line": 439,
+      "content": "  font-size: 13px;"
+    },
+    {
+      "type": "removed",
+      "line": 440,
+      "content": "  font-weight: 500;"
+    },
+    {
+      "type": "removed",
+      "line": 441,
+      "content": "  color: var(--text-secondary);"
+    },
+    {
+      "type": "removed",
+      "line": 442,
+      "content": "  transition: background 0.2s;"
+    },
+    {
+      "type": "removed",
+      "line": 443,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 444,
+      "content": ".standings-table td:first-child { text-align: left; padding-left: 16px; }"
+    },
+    {
+      "type": "removed",
+      "line": 445,
+      "content": ".standings-table tr:hover td { background: rgba(0,51,102,0.04); }"
+    },
+    {
+      "type": "removed",
+      "line": 446,
+      "content": ".dark .standings-table tr:hover td { background: rgba(255,255,255,0.03); }"
+    },
+    {
+      "type": "removed",
+      "line": 447,
+      "content": ".standings-table tr.qualify-champion td { background: rgba(255,215,0,0.06); }"
+    },
+    {
+      "type": "removed",
+      "line": 448,
+      "content": ".standings-table tr.qualify-ucl td { background: rgba(0,102,204,0.05); }"
+    },
+    {
+      "type": "removed",
+      "line": 449,
+      "content": ".standings-table tr.qualify-el td { background: rgba(0,153,255,0.04); }"
+    },
+    {
+      "type": "removed",
+      "line": 450,
+      "content": ".standings-table tr.qualify-rel td { background: rgba(255,51,51,0.04); }"
+    },
+    {
+      "type": "removed",
+      "line": 451,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 452,
+      "content": "/* ============ PROGRESS / CONFIDENCE BARS ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 453,
+      "content": ".progress-track {"
+    },
+    {
+      "type": "removed",
+      "line": 454,
+      "content": "  background: var(--bg-tertiary);"
+    },
+    {
+      "type": "removed",
+      "line": 455,
+      "content": "  border-radius: var(--radius-full);"
+    },
+    {
+      "type": "removed",
+      "line": 456,
+      "content": "  overflow: hidden;"
+    },
+    {
+      "type": "removed",
+      "line": 457,
+      "content": "  height: 8px;"
+    },
+    {
+      "type": "removed",
+      "line": 458,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 459,
+      "content": ".dark .progress-track { background: rgba(255,255,255,0.06); }"
+    },
+    {
+      "type": "removed",
+      "line": 460,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 461,
+      "content": ".progress-fill {"
+    },
+    {
+      "type": "removed",
+      "line": 462,
+      "content": "  height: 100%;"
+    },
+    {
+      "type": "removed",
+      "line": 463,
+      "content": "  border-radius: var(--radius-full);"
+    },
+    {
+      "type": "removed",
+      "line": 464,
+      "content": "  transition: width 1s cubic-bezier(0.25, 0.8, 0.25, 1);"
+    },
+    {
+      "type": "removed",
+      "line": 465,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 466,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 467,
+      "content": "/* ============ NEWS CARD ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 468,
+      "content": ".news-card { background: var(--bg-card); border-radius: var(--radius-xl); border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow-card); }"
+    },
+    {
+      "type": "removed",
+      "line": 469,
+      "content": ".news-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); }"
+    },
+    {
+      "type": "removed",
+      "line": 470,
+      "content": ".news-card .img-wrap { overflow: hidden; aspect-ratio: 16/9; }"
+    },
+    {
+      "type": "removed",
+      "line": 471,
+      "content": ".news-card .img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }"
+    },
+    {
+      "type": "removed",
+      "line": 472,
+      "content": ".news-card:hover .img-wrap img { transform: scale(1.06); }"
+    },
+    {
+      "type": "removed",
+      "line": 473,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 474,
+      "content": "/* ============ CONFIDENCE COLORS ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 475,
+      "content": ".conf-high { color: var(--success); }"
+    },
+    {
+      "type": "removed",
+      "line": 476,
+      "content": ".conf-medium { color: var(--warning); }"
+    },
+    {
+      "type": "removed",
+      "line": 477,
+      "content": ".conf-low { color: var(--error); }"
+    },
+    {
+      "type": "removed",
+      "line": 478,
+      "content": ".conf-high-bg { background: var(--success-bg); }"
+    },
+    {
+      "type": "removed",
+      "line": 479,
+      "content": ".conf-medium-bg { background: var(--warning-bg); }"
+    },
+    {
+      "type": "removed",
+      "line": 480,
+      "content": ".conf-low-bg { background: var(--error-bg); }"
+    },
+    {
+      "type": "removed",
+      "line": 481,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 482,
+      "content": "/* ============ STATUS BADGE ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 483,
+      "content": ".badge-live { color: #FF4444; font-weight: 700; animation: liveBlip 1s ease-in-out infinite; }"
+    },
+    {
+      "type": "removed",
+      "line": 484,
+      "content": ".badge-ft { color: var(--text-muted); }"
+    },
+    {
+      "type": "removed",
+      "line": 485,
+      "content": ".badge-upcoming { color: var(--accent-500); }"
+    },
+    {
+      "type": "removed",
+      "line": 486,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 487,
+      "content": "/* ============ PAGE WRAPPER ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 488,
+      "content": ".page-content {"
+    },
+    {
+      "type": "removed",
+      "line": 489,
+      "content": "  max-width: 1280px;"
+    },
+    {
+      "type": "removed",
+      "line": 490,
+      "content": "  margin: 0 auto;"
+    },
+    {
+      "type": "removed",
+      "line": 491,
+      "content": "  padding: 32px 24px;"
+    },
+    {
+      "type": "removed",
+      "line": 492,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 493,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 494,
+      "content": "@media (max-width: 768px) {"
+    },
+    {
+      "type": "removed",
+      "line": 495,
+      "content": "  .page-content { padding: 24px 16px; }"
+    },
+    {
+      "type": "removed",
+      "line": 496,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 497,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 498,
+      "content": "/* ============ TABS ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 499,
+      "content": ".tab-bar { display: flex; gap: 4px; border-bottom: 2px solid var(--border); margin-bottom: 24px; }"
+    },
+    {
+      "type": "removed",
+      "line": 500,
+      "content": ".tab-btn {"
+    },
+    {
+      "type": "removed",
+      "line": 501,
+      "content": "  padding: 10px 18px;"
+    },
+    {
+      "type": "removed",
+      "line": 502,
+      "content": "  font-size: 13px;"
+    },
+    {
+      "type": "removed",
+      "line": 503,
+      "content": "  font-weight: 600;"
+    },
+    {
+      "type": "removed",
+      "line": 504,
+      "content": "  color: var(--text-muted);"
+    },
+    {
+      "type": "removed",
+      "line": 505,
+      "content": "  background: none;"
+    },
+    {
+      "type": "removed",
+      "line": 506,
+      "content": "  border: none;"
+    },
+    {
+      "type": "removed",
+      "line": 507,
+      "content": "  border-bottom: 2px solid transparent;"
+    },
+    {
+      "type": "removed",
+      "line": 508,
+      "content": "  margin-bottom: -2px;"
+    },
+    {
+      "type": "removed",
+      "line": 509,
+      "content": "  cursor: pointer;"
+    },
+    {
+      "type": "removed",
+      "line": 510,
+      "content": "  transition: all 0.2s;"
+    },
+    {
+      "type": "removed",
+      "line": 511,
+      "content": "  white-space: nowrap;"
+    },
+    {
+      "type": "removed",
+      "line": 512,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 513,
+      "content": ".tab-btn:hover { color: var(--text-primary); }"
+    },
+    {
+      "type": "removed",
+      "line": 514,
+      "content": ".tab-btn.active { color: var(--navy-600); border-bottom-color: var(--navy-600); font-weight: 700; }"
+    },
+    {
+      "type": "removed",
+      "line": 515,
+      "content": ".dark .tab-btn.active { color: var(--gold-400); border-bottom-color: var(--gold-400); }"
+    },
+    {
+      "type": "removed",
+      "line": 516,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 517,
+      "content": "/* ============ TOAST NOTIFICATION ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 518,
+      "content": ".toast {"
+    },
+    {
+      "type": "removed",
+      "line": 519,
+      "content": "  position: fixed;"
+    },
+    {
+      "type": "removed",
+      "line": 520,
+      "content": "  bottom: 24px;"
+    },
+    {
+      "type": "removed",
+      "line": 521,
+      "content": "  right: 24px;"
+    },
+    {
+      "type": "removed",
+      "line": 522,
+      "content": "  z-index: 9999;"
+    },
+    {
+      "type": "removed",
+      "line": 523,
+      "content": "  background: var(--bg-card);"
+    },
+    {
+      "type": "removed",
+      "line": 524,
+      "content": "  border: 1px solid var(--border);"
+    },
+    {
+      "type": "removed",
+      "line": 525,
+      "content": "  border-radius: var(--radius-lg);"
+    },
+    {
+      "type": "removed",
+      "line": 526,
+      "content": "  padding: 12px 20px;"
+    },
+    {
+      "type": "removed",
+      "line": 527,
+      "content": "  box-shadow: var(--shadow-xl);"
+    },
+    {
+      "type": "removed",
+      "line": 528,
+      "content": "  animation: slideInRight 0.3s ease-out;"
+    },
+    {
+      "type": "removed",
+      "line": 529,
+      "content": "  font-size: 13px;"
+    },
+    {
+      "type": "removed",
+      "line": 530,
+      "content": "  font-weight: 600;"
+    },
+    {
+      "type": "removed",
+      "line": 531,
+      "content": "  display: flex;"
+    },
+    {
+      "type": "removed",
+      "line": 532,
+      "content": "  align-items: center;"
+    },
+    {
+      "type": "removed",
+      "line": 533,
+      "content": "  gap: 10px;"
+    },
+    {
+      "type": "removed",
+      "line": 534,
+      "content": "  max-width: 340px;"
+    },
+    {
+      "type": "removed",
+      "line": 535,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 536,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 537,
+      "content": "/* ============ RESPONSIVE GRID HELPERS ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 538,
+      "content": "@media (min-width: 640px) { .sm\\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); } }"
+    },
+    {
+      "type": "removed",
+      "line": 539,
+      "content": "@media (min-width: 768px) {"
+    },
+    {
+      "type": "removed",
+      "line": 540,
+      "content": "  .md\\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }"
+    },
+    {
+      "type": "removed",
+      "line": 541,
+      "content": "  .md\\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }"
+    },
+    {
+      "type": "removed",
+      "line": 542,
+      "content": "  .md\\:flex { display: flex; }"
+    },
+    {
+      "type": "removed",
+      "line": 543,
+      "content": "  .md\\:hidden { display: none; }"
+    },
+    {
+      "type": "removed",
+      "line": 544,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 545,
+      "content": "@media (min-width: 1024px) {"
+    },
+    {
+      "type": "removed",
+      "line": 546,
+      "content": "  .lg\\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }"
+    },
+    {
+      "type": "removed",
+      "line": 547,
+      "content": "  .lg\\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }"
+    },
+    {
+      "type": "removed",
+      "line": 548,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 549,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 550,
+      "content": "/* ============ ACCESSIBILITY ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 551,
+      "content": "*:focus-visible {"
+    },
+    {
+      "type": "removed",
+      "line": 552,
+      "content": "  outline: 2px solid var(--gold-400);"
+    },
+    {
+      "type": "removed",
+      "line": 553,
+      "content": "  outline-offset: 2px;"
+    },
+    {
+      "type": "removed",
+      "line": 554,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 555,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 556,
+      "content": "button, a { -webkit-tap-highlight-color: transparent; }"
+    },
+    {
+      "type": "removed",
+      "line": 557,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 558,
+      "content": "/* ============ TRANSITION UTILITIES ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 559,
+      "content": ".transition-fast { transition: all 0.15s ease; }"
+    },
+    {
+      "type": "removed",
+      "line": 560,
+      "content": ".transition-normal { transition: all 0.3s ease; }"
+    },
+    {
+      "type": "removed",
+      "line": 561,
+      "content": ".transition-slow { transition: all 0.5s ease; }"
+    },
+    {
+      "type": "removed",
+      "line": 562,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 563,
+      "content": "/* ============ CIRCULAR PROGRESS ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 564,
+      "content": ".ring-svg { transform: rotate(-90deg); }"
+    },
+    {
+      "type": "removed",
+      "line": 565,
+      "content": ".ring-track { fill: none; stroke: var(--border); }"
+    },
+    {
+      "type": "removed",
+      "line": 566,
+      "content": ".ring-fill { fill: none; stroke-linecap: round; transition: stroke-dashoffset 1.5s cubic-bezier(0.25, 0.8, 0.25, 1); }"
+    },
+    {
+      "type": "removed",
+      "line": 567,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 568,
+      "content": "/* ============ TOURNAMENT BRACKET ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 569,
+      "content": ".bracket-container {"
+    },
+    {
+      "type": "removed",
+      "line": 570,
+      "content": "  border-radius: var(--radius-xl);"
+    },
+    {
+      "type": "removed",
+      "line": 571,
+      "content": "  border: 1px solid var(--border);"
+    },
+    {
+      "type": "removed",
+      "line": 572,
+      "content": "  background: var(--bg-card);"
+    },
+    {
+      "type": "removed",
+      "line": 573,
+      "content": "  padding: 24px;"
+    },
+    {
+      "type": "removed",
+      "line": 574,
+      "content": "  box-shadow: var(--shadow-card);"
+    },
+    {
+      "type": "removed",
+      "line": 575,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 576,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 577,
+      "content": ".bracket-container::-webkit-scrollbar { height: 6px; }"
+    },
+    {
+      "type": "removed",
+      "line": 578,
+      "content": ".bracket-container::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }"
+    },
+    {
+      "type": "removed",
+      "line": 579,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 580,
+      "content": ".bracket-round {"
+    },
+    {
+      "type": "removed",
+      "line": 581,
+      "content": "  min-width: 228px;"
+    },
+    {
+      "type": "removed",
+      "line": 582,
+      "content": "  padding: 0 14px;"
+    },
+    {
+      "type": "removed",
+      "line": 583,
+      "content": "  flex-shrink: 0;"
+    },
+    {
+      "type": "removed",
+      "line": 584,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 585,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 586,
+      "content": "/* ============ MATCH NODE ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 587,
+      "content": ".match-node {"
+    },
+    {
+      "type": "removed",
+      "line": 588,
+      "content": "  transition: transform 0.2s ease, box-shadow 0.2s ease;"
+    },
+    {
+      "type": "removed",
+      "line": 589,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 590,
+      "content": ".match-node:hover {"
+    },
+    {
+      "type": "removed",
+      "line": 591,
+      "content": "  transform: translateY(-2px);"
+    },
+    {
+      "type": "removed",
+      "line": 592,
+      "content": "  box-shadow: var(--shadow-md) !important;"
+    },
+    {
+      "type": "removed",
+      "line": 593,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 594,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 595,
+      "content": "/* Gold glow for predicted winners */"
+    },
+    {
+      "type": "removed",
+      "line": 596,
+      "content": ".match-node-gold {"
+    },
+    {
+      "type": "removed",
+      "line": 597,
+      "content": "  border-color: rgba(255, 215, 0, 0.5) !important;"
+    },
+    {
+      "type": "removed",
+      "line": 598,
+      "content": "  box-shadow: 0 0 12px rgba(255, 215, 0, 0.25), var(--shadow-sm) !important;"
+    },
+    {
+      "type": "removed",
+      "line": 599,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 600,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 601,
+      "content": "/* ============ BRACKET CONNECTORS ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 602,
+      "content": ".bracket-connectors-svg line {"
+    },
+    {
+      "type": "removed",
+      "line": 603,
+      "content": "  stroke: var(--border-strong);"
+    },
+    {
+      "type": "removed",
+      "line": 604,
+      "content": "  transition: stroke 0.3s;"
+    },
+    {
+      "type": "removed",
+      "line": 605,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 606,
+      "content": ".dark .bracket-connectors-svg line {"
+    },
+    {
+      "type": "removed",
+      "line": 607,
+      "content": "  stroke: var(--border);"
+    },
+    {
+      "type": "removed",
+      "line": 608,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 609,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 610,
+      "content": "/* ============ 3RD PLACE CONNECTOR ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 611,
+      "content": ".third-place-connector {"
+    },
+    {
+      "type": "removed",
+      "line": 612,
+      "content": "  position: relative;"
+    },
+    {
+      "type": "removed",
+      "line": 613,
+      "content": "  height: 2px;"
+    },
+    {
+      "type": "removed",
+      "line": 614,
+      "content": "  margin: 0 auto 8px;"
+    },
+    {
+      "type": "removed",
+      "line": 615,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 616,
+      "content": ".third-place-connector::before {"
+    },
+    {
+      "type": "removed",
+      "line": 617,
+      "content": "  content: '';"
+    },
+    {
+      "type": "removed",
+      "line": 618,
+      "content": "  position: absolute;"
+    },
+    {
+      "type": "removed",
+      "line": 619,
+      "content": "  top: 0;"
+    },
+    {
+      "type": "removed",
+      "line": 620,
+      "content": "  left: 25%;"
+    },
+    {
+      "type": "removed",
+      "line": 621,
+      "content": "  right: 25%;"
+    },
+    {
+      "type": "removed",
+      "line": 622,
+      "content": "  height: 2px;"
+    },
+    {
+      "type": "removed",
+      "line": 623,
+      "content": "  background: linear-gradient(90deg, transparent, #CD7F32, transparent);"
+    },
+    {
+      "type": "removed",
+      "line": 624,
+      "content": "  border-radius: 1px;"
+    },
+    {
+      "type": "removed",
+      "line": 625,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 626,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 627,
+      "content": "/* ============ BRACKET PAGE LAYOUT ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 628,
+      "content": ".bracket-page-layout {"
+    },
+    {
+      "type": "removed",
+      "line": 629,
+      "content": "  display: grid;"
+    },
+    {
+      "type": "removed",
+      "line": 630,
+      "content": "  grid-template-columns: 1fr 340px;"
+    },
+    {
+      "type": "removed",
+      "line": 631,
+      "content": "  gap: 24px;"
+    },
+    {
+      "type": "removed",
+      "line": 632,
+      "content": "  align-items: start;"
+    },
+    {
+      "type": "removed",
+      "line": 633,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 634,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 635,
+      "content": "@media (max-width: 1200px) {"
+    },
+    {
+      "type": "removed",
+      "line": 636,
+      "content": "  .bracket-page-layout {"
+    },
+    {
+      "type": "removed",
+      "line": 637,
+      "content": "    grid-template-columns: 1fr;"
+    },
+    {
+      "type": "removed",
+      "line": 638,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 639,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 640,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 641,
+      "content": "/* ============ DEV TOOLS PANEL ============ */"
+    },
+    {
+      "type": "removed",
+      "line": 642,
+      "content": ".dev-tools-panel {"
+    },
+    {
+      "type": "removed",
+      "line": 643,
+      "content": "  background: rgba(255, 215, 0, 0.04);"
+    },
+    {
+      "type": "removed",
+      "line": 644,
+      "content": "  border: 1px dashed rgba(255, 215, 0, 0.3);"
+    },
+    {
+      "type": "removed",
+      "line": 645,
+      "content": "  border-radius: var(--radius-lg);"
+    },
+    {
+      "type": "removed",
+      "line": 646,
+      "content": "  padding: 12px 16px;"
+    },
+    {
+      "type": "removed",
+      "line": 647,
+      "content": "  margin-bottom: 16px;"
+    },
+    {
+      "type": "removed",
+      "line": 648,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 649,
+      "content": ".dev-tools-panel summary {"
+    },
+    {
+      "type": "removed",
+      "line": 650,
+      "content": "  cursor: pointer;"
+    },
+    {
+      "type": "removed",
+      "line": 651,
+      "content": "  font-size: 11px;"
+    },
+    {
+      "type": "removed",
+      "line": 652,
+      "content": "  font-weight: 700;"
+    },
+    {
+      "type": "removed",
+      "line": 653,
+      "content": "  color: var(--gold-400);"
+    },
+    {
+      "type": "removed",
+      "line": 654,
+      "content": "  letter-spacing: 0.06em;"
+    },
+    {
+      "type": "removed",
+      "line": 655,
+      "content": "  text-transform: uppercase;"
+    },
+    {
+      "type": "removed",
+      "line": 656,
+      "content": "  user-select: none;"
+    },
+    {
+      "type": "removed",
+      "line": 657,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 658,
+      "content": ".dev-tools-panel summary:hover { opacity: 0.8; }"
+    },
+    {
+      "type": "removed",
+      "line": 659,
+      "content": ""
+    }
+  ],
+  "confidence_level": "medium",
+  "flags": [],
+  "lines_changed": {
+    "total": 659,
+    "added": 0,
+    "removed": 657,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

@@ -1,0 +1,841 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\hooks\\useWC2026News.js",
+  "timestamp": 1795008747.932946,
+  "summary": "Migrated `useWC2026News.js`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 29,
+    "module": "fifa_2026_wc_prediction.frontend.src.hooks.useWC2026News",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\hooks\\useWC2026News.js",
+    "lines_of_code": 144,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [
+        "// Fallback articles shown if API is unavailable (e.g. localhost restriction)",
+        "/**",
+        "* useWC2026News \u2014 fetches live FIFA World Cup 2026 news from NewsAPI.",
+        "* Falls back to curated articles if the API is blocked (e.g. localhost restriction)",
+        "* or if the key is invalid.",
+        "*/",
+        "// Strategy 1: Use our own backend proxy at /api/news (avoids CORS)",
+        "// Backend not running \u2014 fall through to direct call",
+        "// Strategy 2: Direct NewsAPI call (works in production with correct CORS headers)"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\hooks\\useWC2026News.js",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [
+        {
+          "path": "/api/news",
+          "method": "GET",
+          "defined_in": "fifa_2026_wc_prediction\\backend\\main.py"
+        }
+      ],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "newsapi",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\hooks\\useWC2026News.js",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\hooks\\useWC2026News.js",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 126.22,
+      "new_time_ms": 54.09,
+      "change_pct": -57.14,
+      "regression": false,
+      "details": "Performance within acceptable range (-57.1%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import { useState, useEffect } from 'react';",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": "const NEWS_API_KEY = import.meta.env.VITE_NEWS_API_KEY || '';"
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "// Fallback articles shown if API is unavailable (e.g. localhost restriction)"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": "const FALLBACK_ARTICLES = ["
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "    title: \"Spain Win FIFA World Cup 2026, Defeating Argentina 1-0 in Epic Final\","
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "    description: \"Spain claimed their second World Cup title after a tense 1-0 victory over Argentina at MetLife Stadium. Lamine Yamal was the standout performer throughout the tournament.\","
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "    source: { name: 'FIFA.com' },"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "    publishedAt: '2026-07-19T23:00:00Z',"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "    urlToImage: null,"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "    url: 'https://www.fifa.com',"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "    category: 'Final',"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "    emoji: '\ud83c\udfc6',"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "    title: \"Kylian Mbapp\u00e9 Wins Golden Boot with 10 Goals at World Cup 2026\","
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "    description: \"France's Kylian Mbapp\u00e9 claimed the Golden Boot with an extraordinary 10-goal haul, becoming the tournament's all-time top scorer. His performance was hailed as one of the greatest in World Cup history.\","
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "    source: { name: 'BBC Sport' },"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "    publishedAt: '2026-07-20T10:00:00Z',"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "    urlToImage: null,"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "    url: '#',"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "    category: 'Golden Boot',"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "    emoji: '\ud83d\udc5f',"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "    title: \"Unai Sim\u00f3n Sets World Cup Record with 7 Clean Sheets & 650 Minutes\","
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "    description: \"Spain's Unai Sim\u00f3n won the Golden Glove after a historic tournament \u2014 7 clean sheets and 650 consecutive minutes without conceding, breaking all previous World Cup goalkeeper records.\","
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "    source: { name: 'ESPN' },"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "    publishedAt: '2026-07-20T08:00:00Z',"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "    urlToImage: null,"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "    url: '#',"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "    category: 'Golden Glove',"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "    emoji: '\ud83e\udde4',"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "    title: \"Michael Olise Tops Assist Chart with 5 Assists for France at WC 2026\","
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "    description: \"Bayern Munich's Michael Olise finished as the tournament's top assist provider with 5 assists, playing a crucial role in France's run to the semi-finals.\","
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "    source: { name: 'Sky Sports' },"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "    publishedAt: '2026-07-18T14:00:00Z',"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "    urlToImage: null,"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "    url: '#',"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "    category: 'Analysis',"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "    emoji: '\ud83c\udfaf',"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "    title: \"2026 FIFA World Cup: Most Cards in Tournament History with 281 Total\","
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "    description: \"The 2026 World Cup was the most disciplined in modern history \u2014 but still saw 266 yellow cards and 15 red cards across 104 matches. Argentina received the most cautions as a team.\","
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "    source: { name: 'The Guardian' },"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "    publishedAt: '2026-07-19T20:00:00Z',"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "    urlToImage: null,"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "    url: '#',"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "    category: 'Stats',"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "    emoji: '\ud83d\udfe8',"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "    title: \"Norway and Erling Haaland Bow Out in Quarter-Finals Despite 7-Goal Haul\","
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "    description: \"Despite Erling Haaland's remarkable 7 goals, Norway were eliminated in the quarter-finals, unable to progress past defending champion Spain's resolute defensive unit.\","
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "    source: { name: 'Reuters' },"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "    publishedAt: '2026-07-12T18:00:00Z',"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "    urlToImage: null,"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "    url: '#',"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "    category: 'Match Report',"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "    emoji: '\u26bd',"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "];"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": " * useWC2026News \u2014 fetches live FIFA World Cup 2026 news from NewsAPI."
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": " * Falls back to curated articles if the API is blocked (e.g. localhost restriction)"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": " * or if the key is invalid."
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "export function useWC2026News(pageSize = 6) {"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "  const [articles, setArticles] = useState([]);"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "  const [loading, setLoading] = useState(true);"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "  const [error, setError] = useState(null);"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "  const [isLive, setIsLive] = useState(false);"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "  useEffect(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "    let cancelled = false;"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "    async function fetchNews() {"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "      setLoading(true);"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "      setError(null);"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "      try {"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "        // Strategy 1: Use our own backend proxy at /api/news (avoids CORS)"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "        let data = null;"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "        try {"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "          const proxyRes = await fetch(`http://localhost:8000/api/news?pageSize=${pageSize}`);"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "          if (proxyRes.ok) {"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "            data = await proxyRes.json();"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "          }"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "        } catch (_) {"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "          // Backend not running \u2014 fall through to direct call"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "        // Strategy 2: Direct NewsAPI call (works in production with correct CORS headers)"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "        if (!data || data.status !== 'ok') {"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "          const url = `https://newsapi.org/v2/everything?` +"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "            `q=%22FIFA+World+Cup+2026%22+OR+%22World+Cup+2026%22&` +"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "            `language=en&sortBy=publishedAt&pageSize=${pageSize}&` +"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "            `apiKey=${NEWS_API_KEY}`;"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "          const res = await fetch(url);"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "          data = await res.json();"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "        if (!cancelled) {"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "          if (data.status === 'ok' && Array.isArray(data.articles) && data.articles.length > 0) {"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "            const filtered = data.articles"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "              .filter(a => a.title && a.title !== '[Removed]' && a.description)"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "              .slice(0, pageSize);"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "            if (filtered.length > 0) {"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "              setArticles(filtered);"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "              setIsLive(true);"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "            } else {"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "              setArticles(FALLBACK_ARTICLES);"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "              setIsLive(false);"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "            }"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "          } else {"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "            setArticles(FALLBACK_ARTICLES);"
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "            setIsLive(false);"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "            if (data.message) setError(data.message);"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "          }"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "      } catch (err) {"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "        if (!cancelled) {"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "          setArticles(FALLBACK_ARTICLES);"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "          setIsLive(false);"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "          setError('NewsAPI CORS restriction \u2014 using curated articles.');"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "      } finally {"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "        if (!cancelled) setLoading(false);"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "    fetchNews();"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "    return () => { cancelled = true; };"
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "  }, [pageSize]);"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "  return { articles, loading, error, isLive };"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 144,
+    "added": 0,
+    "removed": 142,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

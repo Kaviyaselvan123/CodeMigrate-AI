@@ -1,0 +1,3266 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\LiveScoresDashboard.jsx",
+  "timestamp": 1795008711.1651385,
+  "summary": "Migrated `LiveScoresDashboard.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 10,
+    "module": "fifa_2026_wc_prediction.frontend.src.LiveScoresDashboard",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\LiveScoresDashboard.jsx",
+    "lines_of_code": 629,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "LiveScoresDashboard \u2014 Fixtures / Bracket / Projection tabs\nNow receives all data via props from FIFAApp (no own fetching).\nSub-components: TeamBadge, MatchCard, KnockoutBracket, ForwardProjection, etc.",
+      "comments": [
+        "/**",
+        "* LiveScoresDashboard \u2014 Fixtures / Bracket / Projection tabs",
+        "* Now receives all data via props from FIFAApp (no own fetching).",
+        "* Sub-components: TeamBadge, MatchCard, KnockoutBracket, ForwardProjection, etc.",
+        "*/",
+        "// \u2500\u2500\u2500 Country \u2192 ISO flag code \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 Props: matches, accuracy, projectionData, projectionLoading, projectionError, loadProjection",
+        "// \u2500\u2500\u2500 TeamBadge \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 StatPill \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 MatchCard \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 StatusBadge \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 BracketMatchNode \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 KnockoutBracket \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 ForwardProjection \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 Empty state \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\LiveScoresDashboard.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "fifaapp",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\LiveScoresDashboard.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\LiveScoresDashboard.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 86.64,
+      "new_time_ms": 60.27,
+      "change_pct": -30.44,
+      "regression": false,
+      "details": "Performance within acceptable range (-30.4%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "/**",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": " * LiveScoresDashboard \u2014 Fixtures / Bracket / Projection tabs",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": " * Now receives all data via props from FIFAApp (no own fetching)."
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": " * Sub-components: TeamBadge, MatchCard, KnockoutBracket, ForwardProjection, etc."
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "import React, { useState, useMemo, useRef } from \"react\";"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, CartesianGrid, Tooltip } from \"recharts\";"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "import {"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "  Radio, Check, X, Clock, Trophy, Settings, Hash, Volume2, Shield,"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "  Calendar, Sparkles, TrendingUp, Zap, Target, MessageSquare, Send"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "} from \"lucide-react\";"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "// \u2500\u2500\u2500 Country \u2192 ISO flag code \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "const COUNTRY_CODES = {"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "  \"Argentina\": \"ar\", \"Australia\": \"au\", \"Belgium\": \"be\", \"Brazil\": \"br\", \"Canada\": \"ca\","
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "  \"Colombia\": \"co\", \"Croatia\": \"hr\", \"Denmark\": \"dk\", \"Ecuador\": \"ec\", \"Egypt\": \"eg\","
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "  \"England\": \"gb-eng\", \"France\": \"fr\", \"Germany\": \"de\", \"Ghana\": \"gh\", \"Italy\": \"it\","
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "  \"Japan\": \"jp\", \"Mexico\": \"mx\", \"Morocco\": \"ma\", \"Netherlands\": \"nl\", \"Norway\": \"no\","
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "  \"Paraguay\": \"py\", \"Portugal\": \"pt\", \"Saudi Arabia\": \"sa\", \"Senegal\": \"sn\","
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "  \"South Korea\": \"kr\", \"Spain\": \"es\", \"Sweden\": \"se\", \"Switzerland\": \"ch\", \"Tunisia\": \"tn\","
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "  \"USA\": \"us\", \"United States\": \"us\", \"Uruguay\": \"uy\", \"Wales\": \"gb-wls\", \"Algeria\": \"dz\","
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "  \"Bosnia\": \"ba\", \"Bosnia and Herzegovina\": \"ba\", \"DR Congo\": \"cd\", \"Turkey\": \"tr\","
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "  \"T\u00fcrkiye\": \"tr\", \"Panama\": \"pa\", \"Cape Verde\": \"cv\", \"Ivory Coast\": \"ci\","
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "  \"Austria\": \"at\", \"Democratic Republic of the Congo\": \"cd\", \"Costa Rica\": \"cr\","
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "  \"Honduras\": \"hn\", \"Peru\": \"pe\", \"Chile\": \"cl\", \"Serbia\": \"rs\", \"Ukraine\": \"ua\","
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "  \"Poland\": \"pl\", \"Cameroon\": \"cm\", \"Nigeria\": \"ng\","
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "// \u2500\u2500\u2500 Props: matches, accuracy, projectionData, projectionLoading, projectionError, loadProjection"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "export default function FixturesContent({"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "  matches = [],"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "  accuracy = { winner_accuracy: 0, scoreline_accuracy: 0, brier_score: 0, finished_with_predictions: 0, by_group: {} },"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "  projectionData,"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "  projectionLoading,"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "  projectionError,"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "  loadProjection,"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "}) {"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "  const [filter, setFilter] = useState(\"all\");"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "  const [activeTab, setActiveTab] = useState(\"fixtures\");"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "  const filteredMatches = useMemo(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "    if (filter === \"all\") return matches;"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "    if (filter === \"live\") return matches.filter(m => m.status !== \"finished\" && m.status !== \"notstarted\");"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "    if (filter === \"finished\") return matches.filter(m => m.status === \"finished\");"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "    if (filter === \"upcoming\") return matches.filter(m => m.status === \"notstarted\");"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "    return matches;"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "  }, [matches, filter]);"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "  const sortedMatches = useMemo(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "    const list = [...filteredMatches];"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "    list.sort((a, b) => {"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "      const aLive = a.status !== \"finished\" && a.status !== \"notstarted\";"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "      const bLive = b.status !== \"finished\" && b.status !== \"notstarted\";"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "      if (aLive && !bLive) return -1;"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "      if (!aLive && bLive) return 1;"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "      if (a.status === \"finished\" && b.status === \"finished\") {"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "        return new Date(b.date || 0) - new Date(a.date || 0);"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "      if (a.status === \"notstarted\" && b.status === \"notstarted\") {"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "        return new Date(a.date || 9e15) - new Date(b.date || 9e15);"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "      return a.status === \"finished\" ? 1 : -1;"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "    });"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "    return list;"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "  }, [filteredMatches]);"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "  const chartData = useMemo(() =>"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "    Object.entries(accuracy.by_group || {}).map(([g, v]) => ({"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "      group: g === \"r32\" ? \"R32\" : g === \"r16\" ? \"R16\" : g === \"qf\" ? \"QF\" : g === \"sf\" ? \"SF\" : g === \"final\" ? \"Final\" : `Grp ${g}`,"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "      accuracy: v.accuracy_pct,"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "    })),"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "    [accuracy]"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "    <div style={{ background: \"var(--bg-secondary)\", minHeight: \"100vh\", fontFamily: \"Inter, sans-serif\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "      {/* Page header */}"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "      <div style={{ background: \"linear-gradient(135deg, #040d1a, #003366)\", padding: \"36px 24px 28px\", borderBottom: \"1px solid rgba(255,215,0,0.15)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "        <div style={{ maxWidth: \"1280px\", margin: \"0 auto\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "          <h1 style={{ fontSize: \"32px\", fontWeight: 900, color: \"white\", marginBottom: \"8px\", letterSpacing: \"-0.02em\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "            <span className=\"text-gradient-gold\">Fixtures & Predictions</span>"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "          </h1>"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "          <p style={{ color: \"rgba(255,255,255,0.5)\", fontSize: \"14px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "            {matches.length} matches tracked \u2022 Live scores, AI predictions & bracket simulation"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "          </p>"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "      <div style={{ maxWidth: \"1280px\", margin: \"0 auto\", padding: \"24px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "        {/* Stats Pills */}"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "        <div style={{ display: \"grid\", gridTemplateColumns: \"repeat(auto-fill, minmax(180px, 1fr))\", gap: \"12px\", marginBottom: \"24px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "          <StatPill label=\"Winner Accuracy\" value={accuracy.winner_accuracy} suffix=\"%\" icon={<Trophy size={14} color=\"#FFD700\" />} color=\"#FFD700\" />"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "          <StatPill label=\"Exact Scoreline\" value={accuracy.scoreline_accuracy} suffix=\"%\" icon={<Check size={14} color=\"#00CC66\" />} color=\"#00CC66\" />"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "          <StatPill label=\"Brier Score\" value={accuracy.brier_score} suffix=\"\" icon={<Clock size={14} color=\"#0099FF\" />} color=\"#0099FF\" />"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "          <StatPill label=\"Scored Matches\" value={accuracy.finished_with_predictions} suffix=\"\" icon={<Calendar size={14} color=\"#FF9900\" />} color=\"#FF9900\" />"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "        {/* Tabs */}"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "        <div style={{ display: \"flex\", alignItems: \"center\", justifyContent: \"space-between\", borderBottom: \"2px solid var(--border)\", marginBottom: \"20px\", flexWrap: \"wrap\", gap: \"8px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "          <div style={{ display: \"flex\", gap: \"0\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "            {["
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "              { id: \"fixtures\", label: \"Fixtures & Predictions\" },"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "              { id: \"bracket\", label: \"Knockout Bracket\" },"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "              { id: \"projection\", label: \"Forward Projection\", icon: <TrendingUp size={13} /> },"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "            ].map(tab => ("
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "              <button"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "                key={tab.id}"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "                id={`tab-${tab.id}`}"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "                onClick={() => setActiveTab(tab.id)}"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "                style={{"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "                  padding: \"10px 16px\", background: \"none\", border: \"none\","
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "                  borderBottom: `2px solid ${activeTab === tab.id ? \"#003366\" : \"transparent\"}`,"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "                  marginBottom: \"-2px\", cursor: \"pointer\","
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "                  fontSize: \"13px\", fontWeight: activeTab === tab.id ? 700 : 500,"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "                  color: activeTab === tab.id ? \"#003366\" : \"var(--text-muted)\","
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "                  display: \"flex\", alignItems: \"center\", gap: \"6px\","
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "                  transition: \"all 0.2s\", fontFamily: \"Inter, sans-serif\","
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "                  whiteSpace: \"nowrap\","
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "                }}"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "              >"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "                {tab.icon}{tab.label}"
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "              </button>"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "            ))}"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "          {activeTab === \"fixtures\" && ("
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "            <div style={{ display: \"flex\", gap: \"4px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "              {[\"all\", \"live\", \"upcoming\", \"finished\"].map(f => ("
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "                <button"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "                  key={f}"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "                  onClick={() => setFilter(f)}"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "                  style={{"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "                    padding: \"6px 12px\", fontSize: \"11px\", fontWeight: 700, borderRadius: \"6px\","
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "                    textTransform: \"uppercase\", letterSpacing: \"0.04em\", cursor: \"pointer\","
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "                    fontFamily: \"Inter, sans-serif\","
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "                    background: filter === f ? \"#003366\" : \"var(--bg-card)\","
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "                    color: filter === f ? \"white\" : \"var(--text-muted)\","
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "                    border: filter === f ? \"1px solid #003366\" : \"1px solid var(--border)\","
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "                    transition: \"all 0.2s\","
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "                  }}"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "                >{f}</button>"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "              ))}"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": "          )}"
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "        {/* Tab Panels */}"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "        {activeTab === \"fixtures\" ? ("
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "          sortedMatches.length === 0 ? ("
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "            <EmptyMsg />"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "          ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "            <div style={{ display: \"grid\", gridTemplateColumns: \"repeat(auto-fill, minmax(300px, 1fr))\", gap: \"16px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "              {sortedMatches.map(m => <MatchCard key={m.id} m={m} />)}"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "          )"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "        ) : activeTab === \"bracket\" ? ("
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "          <KnockoutBracket matches={matches} />"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "        ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "          <ForwardProjection data={projectionData} loading={projectionLoading} error={projectionError} onRefresh={loadProjection} />"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "        )}"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "        {/* Chart \u2014 below fixtures when there's data */}"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "        {activeTab === \"fixtures\" && chartData.length > 0 && ("
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "          <div style={{ marginTop: \"24px\", background: \"var(--bg-card)\", border: \"1px solid var(--border)\", borderRadius: \"14px\", padding: \"20px\", boxShadow: \"var(--shadow-card)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "            <h3 style={{ fontSize: \"13px\", fontWeight: 700, color: \"var(--text-primary)\", marginBottom: \"14px\", display: \"flex\", alignItems: \"center\", gap: \"6px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "              <Radio size={14} color=\"#FFD700\" /> Winner Accuracy by Group & Stage"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "            </h3>"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "            <ResponsiveContainer width=\"100%\" height={160}>"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "              <BarChart data={chartData}>"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "                <CartesianGrid strokeDasharray=\"3 3\" stroke=\"var(--border)\" />"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "                <XAxis dataKey=\"group\" style={{ fontSize: 11 }} tick={{ fill: \"var(--text-muted)\" }} tickLine={false} />"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "                <YAxis style={{ fontSize: 11 }} domain={[0, 100]} tick={{ fill: \"var(--text-muted)\" }} tickLine={false} />"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "                <Tooltip contentStyle={{ background: \"var(--bg-card)\", border: \"1px solid var(--border)\", borderRadius: \"8px\", fontSize: 11 }} />"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "                <Bar dataKey=\"accuracy\" fill=\"url(#barGrad)\" radius={[4, 4, 0, 0]} />"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "                <defs>"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "                  <linearGradient id=\"barGrad\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "                    <stop offset=\"0%\" stopColor=\"#003366\" stopOpacity={0.9} />"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": "                    <stop offset=\"100%\" stopColor=\"#0066CC\" stopOpacity={0.5} />"
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "                  </linearGradient>"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "                </defs>"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "              </BarChart>"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "            </ResponsiveContainer>"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": "        )}"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "// \u2500\u2500\u2500 TeamBadge \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": "export function TeamBadge({ name, size = 24 }) {"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": "  const code = COUNTRY_CODES[name] || COUNTRY_CODES[name?.replace(\"T\u00fcrkiye\", \"Turkey\")];"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": "  if (code) {"
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": "    return ("
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": "      <img"
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": "        src={`https://flagcdn.com/w40/${code}.png`}"
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": "        alt={name}"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": "        style={{ width: size, height: size, borderRadius: \"50%\", objectFit: \"cover\", border: \"1px solid rgba(0,0,0,0.1)\", flexShrink: 0 }}"
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": "        onError={e => { e.target.style.display = \"none\"; }}"
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": "      />"
+    },
+    {
+      "type": "removed",
+      "line": 203,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 204,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 205,
+      "content": "  let h1 = 0, h2 = 0;"
+    },
+    {
+      "type": "removed",
+      "line": 206,
+      "content": "  for (let i = 0; i < (name || \"\").length; i++) {"
+    },
+    {
+      "type": "removed",
+      "line": 207,
+      "content": "    h1 = name.charCodeAt(i) + ((h1 << 5) - h1);"
+    },
+    {
+      "type": "removed",
+      "line": 208,
+      "content": "    h2 = name.charCodeAt(i) + ((h2 << 7) - h2);"
+    },
+    {
+      "type": "removed",
+      "line": 209,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 210,
+      "content": "  const hue = Math.abs(h1) % 360;"
+    },
+    {
+      "type": "removed",
+      "line": 211,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 212,
+      "content": "    <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 213,
+      "content": "      width: size, height: size, borderRadius: \"50%\", flexShrink: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 214,
+      "content": "      background: `linear-gradient(135deg, hsl(${hue},70%,40%), hsl(${(hue + 60) % 360},80%,30%))`,"
+    },
+    {
+      "type": "removed",
+      "line": 215,
+      "content": "      display: \"flex\", alignItems: \"center\", justifyContent: \"center\","
+    },
+    {
+      "type": "removed",
+      "line": 216,
+      "content": "      fontSize: Math.max(8, size * 0.35) + \"px\", fontWeight: 800, color: \"white\","
+    },
+    {
+      "type": "removed",
+      "line": 217,
+      "content": "    }}>"
+    },
+    {
+      "type": "removed",
+      "line": 218,
+      "content": "      {(name || \"??\").slice(0, 2).toUpperCase()}"
+    },
+    {
+      "type": "removed",
+      "line": 219,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 220,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 221,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 222,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 223,
+      "content": "// \u2500\u2500\u2500 StatPill \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 224,
+      "content": "function StatPill({ label, value, suffix, icon, color }) {"
+    },
+    {
+      "type": "removed",
+      "line": 225,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 226,
+      "content": "    <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 227,
+      "content": "      background: \"var(--bg-card)\", border: \"1px solid var(--border)\", borderRadius: \"10px\","
+    },
+    {
+      "type": "removed",
+      "line": 228,
+      "content": "      padding: \"12px 14px\", display: \"flex\", alignItems: \"center\", gap: \"10px\","
+    },
+    {
+      "type": "removed",
+      "line": 229,
+      "content": "      boxShadow: \"var(--shadow-xs)\","
+    },
+    {
+      "type": "removed",
+      "line": 230,
+      "content": "    }}>"
+    },
+    {
+      "type": "removed",
+      "line": 231,
+      "content": "      <div style={{ width: \"30px\", height: \"30px\", background: `${color}15`, borderRadius: \"8px\", display: \"flex\", alignItems: \"center\", justifyContent: \"center\", flexShrink: 0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 232,
+      "content": "        {icon}"
+    },
+    {
+      "type": "removed",
+      "line": 233,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 234,
+      "content": "      <div>"
+    },
+    {
+      "type": "removed",
+      "line": 235,
+      "content": "        <div style={{ fontSize: \"18px\", fontWeight: 900, color: \"var(--text-primary)\", lineHeight: 1 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 236,
+      "content": "          {value === null || value === undefined ? \"\u2013\" : value}{suffix}"
+    },
+    {
+      "type": "removed",
+      "line": 237,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 238,
+      "content": "        <div style={{ fontSize: \"10px\", color: \"var(--text-muted)\", marginTop: \"2px\" }}>{label}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 239,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 240,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 241,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 242,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 243,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 244,
+      "content": "// \u2500\u2500\u2500 MatchCard \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 245,
+      "content": "function MatchCard({ m }) {"
+    },
+    {
+      "type": "removed",
+      "line": 246,
+      "content": "  const isLive = m.status !== \"finished\" && m.status !== \"notstarted\";"
+    },
+    {
+      "type": "removed",
+      "line": 247,
+      "content": "  const isDone = m.status === \"finished\";"
+    },
+    {
+      "type": "removed",
+      "line": 248,
+      "content": "  const hasSim = m.is_simulated;"
+    },
+    {
+      "type": "removed",
+      "line": 249,
+      "content": "  const hasScore = m.home_score !== null && m.home_score !== undefined;"
+    },
+    {
+      "type": "removed",
+      "line": 250,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 251,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 252,
+      "content": "    <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 253,
+      "content": "      background: \"var(--bg-card)\","
+    },
+    {
+      "type": "removed",
+      "line": 254,
+      "content": "      border: `1px solid ${isLive ? \"rgba(255,68,68,0.3)\" : m.prediction?.is_winner_path ? \"rgba(255,215,0,0.3)\" : \"var(--border)\"}`,"
+    },
+    {
+      "type": "removed",
+      "line": 255,
+      "content": "      borderRadius: \"14px\", padding: \"14px\","
+    },
+    {
+      "type": "removed",
+      "line": 256,
+      "content": "      boxShadow: isLive ? \"0 0 20px rgba(255,68,68,0.05)\" : \"var(--shadow-card)\","
+    },
+    {
+      "type": "removed",
+      "line": 257,
+      "content": "      position: \"relative\", overflow: \"hidden\","
+    },
+    {
+      "type": "removed",
+      "line": 258,
+      "content": "      transition: \"transform 0.25s, box-shadow 0.25s\","
+    },
+    {
+      "type": "removed",
+      "line": 259,
+      "content": "    }}"
+    },
+    {
+      "type": "removed",
+      "line": 260,
+      "content": "      onMouseEnter={e => { e.currentTarget.style.transform = \"translateY(-3px)\"; e.currentTarget.style.boxShadow = \"var(--shadow-xl)\"; }}"
+    },
+    {
+      "type": "removed",
+      "line": 261,
+      "content": "      onMouseLeave={e => { e.currentTarget.style.transform = \"none\"; e.currentTarget.style.boxShadow = isLive ? \"0 0 20px rgba(255,68,68,0.05)\" : \"var(--shadow-card)\"; }}"
+    },
+    {
+      "type": "removed",
+      "line": 262,
+      "content": "    >"
+    },
+    {
+      "type": "removed",
+      "line": 263,
+      "content": "      {isLive && <div style={{ position: \"absolute\", top: 0, left: 0, right: 0, height: \"2px\", background: \"linear-gradient(90deg, transparent, #FF4444, transparent)\" }} />}"
+    },
+    {
+      "type": "removed",
+      "line": 264,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 265,
+      "content": "      {/* Winner Path banner */}"
+    },
+    {
+      "type": "removed",
+      "line": 266,
+      "content": "      {m.prediction?.is_winner_path && ("
+    },
+    {
+      "type": "removed",
+      "line": 267,
+      "content": "        <div style={{ marginBottom: \"10px\", background: \"rgba(255,215,0,0.08)\", border: \"1px solid rgba(255,215,0,0.25)\", borderRadius: \"8px\", padding: \"6px 10px\", display: \"flex\", justifyContent: \"space-between\", fontSize: \"10px\", color: \"#B8860B\", fontWeight: 700 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 268,
+      "content": "          <span>\u2b50 Champion's Path</span>"
+    },
+    {
+      "type": "removed",
+      "line": 269,
+      "content": "          <span style={{ color: \"var(--text-muted)\" }}>vs {m.prediction.winner_path_opposition}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 270,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 271,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 272,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 273,
+      "content": "      {/* Header */}"
+    },
+    {
+      "type": "removed",
+      "line": 274,
+      "content": "      <div style={{ display: \"flex\", justifyContent: \"space-between\", alignItems: \"center\", marginBottom: \"10px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 275,
+      "content": "        <div style={{ display: \"flex\", alignItems: \"center\", gap: \"6px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 276,
+      "content": "          <span style={{ fontSize: \"10px\", fontWeight: 700, color: \"#0066CC\", background: \"rgba(0,102,204,0.08)\", padding: \"2px 7px\", borderRadius: \"4px\", textTransform: \"uppercase\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 277,
+      "content": "            {m.stage === \"group\" ? `Group ${m.group}` : m.stage?.toUpperCase()}"
+    },
+    {
+      "type": "removed",
+      "line": 278,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 279,
+      "content": "          {hasSim && <span style={{ fontSize: \"9px\", fontWeight: 800, color: \"#FF9900\", background: \"rgba(255,153,0,0.1)\", padding: \"2px 6px\", borderRadius: \"3px\" }}>SIM</span>}"
+    },
+    {
+      "type": "removed",
+      "line": 280,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 281,
+      "content": "        <StatusBadge status={m.status} />"
+    },
+    {
+      "type": "removed",
+      "line": 282,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 283,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 284,
+      "content": "      {/* Teams + Scores */}"
+    },
+    {
+      "type": "removed",
+      "line": 285,
+      "content": "      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\", marginBottom: \"12px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 286,
+      "content": "        {[{ name: m.home, score: m.home_score }, { name: m.away, score: m.away_score }].map((team, i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 287,
+      "content": "          <div key={i} style={{ display: \"flex\", alignItems: \"center\", justifyContent: \"space-between\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 288,
+      "content": "            <span style={{ display: \"flex\", alignItems: \"center\", gap: \"8px\", fontSize: \"14px\", fontWeight: 600, color: \"var(--text-primary)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 289,
+      "content": "              <TeamBadge name={team.name} size={20} />{team.name}"
+    },
+    {
+      "type": "removed",
+      "line": 290,
+      "content": "            </span>"
+    },
+    {
+      "type": "removed",
+      "line": 291,
+      "content": "            {hasScore && ("
+    },
+    {
+      "type": "removed",
+      "line": 292,
+      "content": "              <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 293,
+      "content": "                fontSize: \"16px\", fontWeight: 900, fontFamily: \"monospace\","
+    },
+    {
+      "type": "removed",
+      "line": 294,
+      "content": "                color: hasSim ? \"var(--text-muted)\" : \"#003366\","
+    },
+    {
+      "type": "removed",
+      "line": 295,
+      "content": "                background: hasSim ? \"var(--bg-secondary)\" : \"rgba(0,51,102,0.06)\","
+    },
+    {
+      "type": "removed",
+      "line": 296,
+      "content": "                padding: \"2px 8px\", borderRadius: \"6px\", minWidth: \"28px\", textAlign: \"center\","
+    },
+    {
+      "type": "removed",
+      "line": 297,
+      "content": "              }}>"
+    },
+    {
+      "type": "removed",
+      "line": 298,
+      "content": "                {team.score}"
+    },
+    {
+      "type": "removed",
+      "line": 299,
+      "content": "              </span>"
+    },
+    {
+      "type": "removed",
+      "line": 300,
+      "content": "            )}"
+    },
+    {
+      "type": "removed",
+      "line": 301,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 302,
+      "content": "        ))}"
+    },
+    {
+      "type": "removed",
+      "line": 303,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 304,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 305,
+      "content": "      {/* Prediction */}"
+    },
+    {
+      "type": "removed",
+      "line": 306,
+      "content": "      {m.prediction && ("
+    },
+    {
+      "type": "removed",
+      "line": 307,
+      "content": "        <div style={{ borderTop: \"1px solid var(--border)\", paddingTop: \"10px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 308,
+      "content": "          <div style={{ display: \"flex\", justifyContent: \"space-between\", marginBottom: \"8px\", fontSize: \"11px\", flexWrap: \"wrap\", gap: \"4px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 309,
+      "content": "            <span style={{ color: \"var(--text-muted)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 310,
+      "content": "              Pick: <strong style={{ color: \"var(--navy-600, #003366)\" }}>{m.prediction.predicted_winner}</strong>"
+    },
+    {
+      "type": "removed",
+      "line": 311,
+      "content": "              {m.prediction.scoreline && <span style={{ fontFamily: \"monospace\", marginLeft: \"6px\", color: \"var(--text-secondary)\" }}>({m.prediction.scoreline})</span>}"
+    },
+    {
+      "type": "removed",
+      "line": 312,
+      "content": "            </span>"
+    },
+    {
+      "type": "removed",
+      "line": 313,
+      "content": "            {m.prediction.is_dynamic && ("
+    },
+    {
+      "type": "removed",
+      "line": 314,
+      "content": "              <span style={{ fontSize: \"9px\", fontWeight: 800, color: \"#0099FF\", background: \"rgba(0,153,255,0.1)\", padding: \"2px 6px\", borderRadius: \"4px\" }}>ELO</span>"
+    },
+    {
+      "type": "removed",
+      "line": 315,
+      "content": "            )}"
+    },
+    {
+      "type": "removed",
+      "line": 316,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 317,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 318,
+      "content": "          {/* 3-col probability cards */}"
+    },
+    {
+      "type": "removed",
+      "line": 319,
+      "content": "          <div style={{ display: \"grid\", gridTemplateColumns: \"1fr 1fr 1fr\", gap: \"6px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 320,
+      "content": "            {["
+    },
+    {
+      "type": "removed",
+      "line": 321,
+      "content": "              { name: m.home, pct: Math.round(m.prediction.p_home * 100), color: \"#003366\" },"
+    },
+    {
+      "type": "removed",
+      "line": 322,
+      "content": "              { name: \"Draw\", pct: Math.round(m.prediction.p_draw * 100), color: \"#6B7280\", emoji: \"\ud83e\udd1d\" },"
+    },
+    {
+      "type": "removed",
+      "line": 323,
+      "content": "              { name: m.away, pct: Math.round(m.prediction.p_away * 100), color: \"#0099FF\" },"
+    },
+    {
+      "type": "removed",
+      "line": 324,
+      "content": "            ].map((col, i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 325,
+      "content": "              <div key={i} style={{ background: \"var(--bg-secondary)\", borderRadius: \"8px\", padding: \"8px 6px\", textAlign: \"center\", border: \"1px solid var(--border)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 326,
+      "content": "                {col.emoji ? ("
+    },
+    {
+      "type": "removed",
+      "line": 327,
+      "content": "                  <span style={{ fontSize: \"14px\" }}>{col.emoji}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 328,
+      "content": "                ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 329,
+      "content": "                  <TeamBadge name={col.name} size={16} />"
+    },
+    {
+      "type": "removed",
+      "line": 330,
+      "content": "                )}"
+    },
+    {
+      "type": "removed",
+      "line": 331,
+      "content": "                <div style={{ fontSize: \"9px\", color: \"var(--text-muted)\", margin: \"3px 0 2px\", overflow: \"hidden\", textOverflow: \"ellipsis\", whiteSpace: \"nowrap\" }}>{col.name}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 332,
+      "content": "                <div style={{ fontSize: \"14px\", fontWeight: 900, color: col.color }}>{col.pct}%</div>"
+    },
+    {
+      "type": "removed",
+      "line": 333,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 334,
+      "content": "            ))}"
+    },
+    {
+      "type": "removed",
+      "line": 335,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 336,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 337,
+      "content": "          {/* Evaluation */}"
+    },
+    {
+      "type": "removed",
+      "line": 338,
+      "content": "          {isDone && hasScore && m.correct_winner !== undefined && ("
+    },
+    {
+      "type": "removed",
+      "line": 339,
+      "content": "            <div style={{ marginTop: \"8px\", paddingTop: \"8px\", borderTop: \"1px solid var(--border)\", display: \"flex\", alignItems: \"center\", gap: \"6px\", fontSize: \"11px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 340,
+      "content": "              {m.correct_winner"
+    },
+    {
+      "type": "removed",
+      "line": 341,
+      "content": "                ? <><Check size={12} color=\"#00CC66\" /><span style={{ color: \"#00CC66\", fontWeight: 600 }}>Prediction Correct</span></>"
+    },
+    {
+      "type": "removed",
+      "line": 342,
+      "content": "                : <><X size={12} color=\"#FF3333\" /><span style={{ color: \"#FF3333\", fontWeight: 600 }}>Prediction Missed</span></>"
+    },
+    {
+      "type": "removed",
+      "line": 343,
+      "content": "              }"
+    },
+    {
+      "type": "removed",
+      "line": 344,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 345,
+      "content": "          )}"
+    },
+    {
+      "type": "removed",
+      "line": 346,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 347,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 348,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 349,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 350,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 351,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 352,
+      "content": "// \u2500\u2500\u2500 StatusBadge \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 353,
+      "content": "function StatusBadge({ status }) {"
+    },
+    {
+      "type": "removed",
+      "line": 354,
+      "content": "  if (status === \"finished\") return <span style={{ fontSize: \"10px\", fontWeight: 700, color: \"var(--text-muted)\", background: \"var(--bg-secondary)\", padding: \"2px 8px\", borderRadius: \"4px\", border: \"1px solid var(--border)\" }}>FT</span>;"
+    },
+    {
+      "type": "removed",
+      "line": 355,
+      "content": "  if (status === \"notstarted\") return <span style={{ fontSize: \"10px\", fontWeight: 700, color: \"#0066CC\", background: \"rgba(0,102,204,0.08)\", padding: \"2px 8px\", borderRadius: \"4px\" }}>UPCOMING</span>;"
+    },
+    {
+      "type": "removed",
+      "line": 356,
+      "content": "  return <span style={{ fontSize: \"10px\", fontWeight: 700, color: \"#FF4444\", display: \"flex\", alignItems: \"center\", gap: \"4px\" }} className=\"animate-live\"><Radio size={10} /> LIVE {status}</span>;"
+    },
+    {
+      "type": "removed",
+      "line": 357,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 358,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 359,
+      "content": "// \u2500\u2500\u2500 BracketMatchNode \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 360,
+      "content": "function BracketMatchNode({ match }) {"
+    },
+    {
+      "type": "removed",
+      "line": 361,
+      "content": "  if (!match) return ("
+    },
+    {
+      "type": "removed",
+      "line": 362,
+      "content": "    <div style={{ background: \"var(--bg-secondary)\", border: \"1px dashed var(--border)\", borderRadius: \"10px\", padding: \"10px\", width: \"176px\", height: \"64px\", display: \"flex\", alignItems: \"center\", justifyContent: \"center\", fontSize: \"10px\", color: \"var(--text-muted)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 363,
+      "content": "      TBD"
+    },
+    {
+      "type": "removed",
+      "line": 364,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 365,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 366,
+      "content": "  const isSim = match.is_simulated;"
+    },
+    {
+      "type": "removed",
+      "line": 367,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 368,
+      "content": "    <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 369,
+      "content": "      background: \"var(--bg-card)\", border: `1px ${isSim ? \"dashed\" : \"solid\"} ${isSim ? \"rgba(255,153,0,0.3)\" : \"var(--border)\"}`,"
+    },
+    {
+      "type": "removed",
+      "line": 370,
+      "content": "      borderRadius: \"10px\", padding: \"10px\", width: \"176px\","
+    },
+    {
+      "type": "removed",
+      "line": 371,
+      "content": "      boxShadow: \"var(--shadow-xs)\","
+    },
+    {
+      "type": "removed",
+      "line": 372,
+      "content": "    }}>"
+    },
+    {
+      "type": "removed",
+      "line": 373,
+      "content": "      <div style={{ display: \"flex\", justifyContent: \"space-between\", fontSize: \"9px\", color: \"var(--text-muted)\", marginBottom: \"6px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 374,
+      "content": "        <span>#{match.id}{isSim && <span style={{ marginLeft: \"4px\", color: \"#FF9900\", fontWeight: 800 }}>SIM</span>}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 375,
+      "content": "        <StatusBadge status={match.status} />"
+    },
+    {
+      "type": "removed",
+      "line": 376,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 377,
+      "content": "      {[{ name: match.home, score: match.home_score }, { name: match.away, score: match.away_score }].map((t, i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 378,
+      "content": "        <div key={i} style={{ display: \"flex\", justifyContent: \"space-between\", alignItems: \"center\", marginBottom: i === 0 ? \"3px\" : 0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 379,
+      "content": "          <span style={{ display: \"flex\", alignItems: \"center\", gap: \"4px\", fontSize: \"11px\", fontWeight: 600, color: \"var(--text-primary)\", maxWidth: \"110px\", overflow: \"hidden\", textOverflow: \"ellipsis\", whiteSpace: \"nowrap\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 380,
+      "content": "            <TeamBadge name={t.name} size={14} />{t.name}"
+    },
+    {
+      "type": "removed",
+      "line": 381,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 382,
+      "content": "          <span style={{ fontSize: \"12px\", fontWeight: 800, color: isSim ? \"var(--text-muted)\" : \"#003366\", fontFamily: \"monospace\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 383,
+      "content": "            {t.score !== null && t.score !== undefined ? t.score : \"\u2013\"}"
+    },
+    {
+      "type": "removed",
+      "line": 384,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 385,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 386,
+      "content": "      ))}"
+    },
+    {
+      "type": "removed",
+      "line": 387,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 388,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 389,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 390,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 391,
+      "content": "// \u2500\u2500\u2500 KnockoutBracket \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 392,
+      "content": "function KnockoutBracket({ matches }) {"
+    },
+    {
+      "type": "removed",
+      "line": 393,
+      "content": "  const kMatches = useMemo(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 394,
+      "content": "    const stages = { r32: [], r16: [], qf: [], sf: [], final: [] };"
+    },
+    {
+      "type": "removed",
+      "line": 395,
+      "content": "    matches.forEach(m => { const s = m.stage?.toLowerCase(); if (stages[s]) stages[s].push(m); });"
+    },
+    {
+      "type": "removed",
+      "line": 396,
+      "content": "    return stages;"
+    },
+    {
+      "type": "removed",
+      "line": 397,
+      "content": "  }, [matches]);"
+    },
+    {
+      "type": "removed",
+      "line": 398,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 399,
+      "content": "  const leftR16 = kMatches.r16.slice(0, 4);"
+    },
+    {
+      "type": "removed",
+      "line": 400,
+      "content": "  const rightR16 = kMatches.r16.slice(4, 8);"
+    },
+    {
+      "type": "removed",
+      "line": 401,
+      "content": "  const leftQF = kMatches.qf.slice(0, 2);"
+    },
+    {
+      "type": "removed",
+      "line": 402,
+      "content": "  const rightQF = kMatches.qf.slice(2, 4);"
+    },
+    {
+      "type": "removed",
+      "line": 403,
+      "content": "  const leftSF = kMatches.sf[0];"
+    },
+    {
+      "type": "removed",
+      "line": 404,
+      "content": "  const rightSF = kMatches.sf[1];"
+    },
+    {
+      "type": "removed",
+      "line": 405,
+      "content": "  const finalM = kMatches.final[0];"
+    },
+    {
+      "type": "removed",
+      "line": 406,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 407,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 408,
+      "content": "    <div style={{ background: \"var(--bg-card)\", border: \"1px solid var(--border)\", borderRadius: \"14px\", padding: \"20px\", overflowX: \"auto\", boxShadow: \"var(--shadow-card)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 409,
+      "content": "      <div style={{ display: \"flex\", alignItems: \"center\", justifyContent: \"center\", gap: \"16px\", minWidth: \"960px\", padding: \"16px 8px\", userSelect: \"none\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 410,
+      "content": "        {/* Left R16 */}"
+    },
+    {
+      "type": "removed",
+      "line": 411,
+      "content": "        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\", justifyContent: \"space-around\", height: \"360px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 412,
+      "content": "          {[0, 1, 2, 3].map(i => <BracketMatchNode key={i} match={leftR16[i] || (kMatches.r32[i] ? { ...kMatches.r32[i] } : null)} />)}"
+    },
+    {
+      "type": "removed",
+      "line": 413,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 414,
+      "content": "        {/* Left QF */}"
+    },
+    {
+      "type": "removed",
+      "line": 415,
+      "content": "        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"32px\", justifyContent: \"space-around\", height: \"360px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 416,
+      "content": "          {[0, 1].map(i => <BracketMatchNode key={i} match={leftQF[i]} />)}"
+    },
+    {
+      "type": "removed",
+      "line": 417,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 418,
+      "content": "        {/* Left SF */}"
+    },
+    {
+      "type": "removed",
+      "line": 419,
+      "content": "        <div style={{ display: \"flex\", flexDirection: \"column\", justifyContent: \"center\", height: \"360px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 420,
+      "content": "          <BracketMatchNode match={leftSF} />"
+    },
+    {
+      "type": "removed",
+      "line": 421,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 422,
+      "content": "        {/* Center Final */}"
+    },
+    {
+      "type": "removed",
+      "line": 423,
+      "content": "        <div style={{ display: \"flex\", flexDirection: \"column\", alignItems: \"center\", justifyContent: \"center\", gap: \"12px\", padding: \"20px 16px\", background: \"rgba(0,51,102,0.04)\", borderRadius: \"14px\", border: \"1px solid rgba(255,215,0,0.15)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 424,
+      "content": "          <span style={{ fontSize: \"10px\", fontWeight: 900, color: \"#B8860B\", background: \"rgba(255,215,0,0.12)\", border: \"1px solid rgba(255,215,0,0.25)\", padding: \"4px 12px\", borderRadius: \"20px\", textTransform: \"uppercase\", letterSpacing: \"0.08em\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 425,
+      "content": "            \ud83c\udfc6 World Champions"
+    },
+    {
+      "type": "removed",
+      "line": 426,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 427,
+      "content": "          <Trophy size={48} color=\"#FFD700\" style={{ filter: \"drop-shadow(0 0 16px rgba(255,215,0,0.4))\" }} />"
+    },
+    {
+      "type": "removed",
+      "line": 428,
+      "content": "          <BracketMatchNode match={finalM} />"
+    },
+    {
+      "type": "removed",
+      "line": 429,
+      "content": "          <span style={{ fontSize: \"9px\", fontWeight: 700, color: \"var(--text-muted)\", textTransform: \"uppercase\", letterSpacing: \"0.08em\" }}>Grand Final</span>"
+    },
+    {
+      "type": "removed",
+      "line": 430,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 431,
+      "content": "        {/* Right SF */}"
+    },
+    {
+      "type": "removed",
+      "line": 432,
+      "content": "        <div style={{ display: \"flex\", flexDirection: \"column\", justifyContent: \"center\", height: \"360px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 433,
+      "content": "          <BracketMatchNode match={rightSF} />"
+    },
+    {
+      "type": "removed",
+      "line": 434,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 435,
+      "content": "        {/* Right QF */}"
+    },
+    {
+      "type": "removed",
+      "line": 436,
+      "content": "        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"32px\", justifyContent: \"space-around\", height: \"360px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 437,
+      "content": "          {[0, 1].map(i => <BracketMatchNode key={i} match={rightQF[i]} />)}"
+    },
+    {
+      "type": "removed",
+      "line": 438,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 439,
+      "content": "        {/* Right R16 */}"
+    },
+    {
+      "type": "removed",
+      "line": 440,
+      "content": "        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\", justifyContent: \"space-around\", height: \"360px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 441,
+      "content": "          {[0, 1, 2, 3].map(i => <BracketMatchNode key={i} match={rightR16[i] || (kMatches.r32[i + 4] ? { ...kMatches.r32[i + 4] } : null)} />)}"
+    },
+    {
+      "type": "removed",
+      "line": 442,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 443,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 444,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 445,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 446,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 447,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 448,
+      "content": "// \u2500\u2500\u2500 ForwardProjection \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 449,
+      "content": "function ForwardProjection({ data, loading, error, onRefresh }) {"
+    },
+    {
+      "type": "removed",
+      "line": 450,
+      "content": "  if (loading && !data) return ("
+    },
+    {
+      "type": "removed",
+      "line": 451,
+      "content": "    <div style={{ textAlign: \"center\", padding: \"64px 24px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 452,
+      "content": "      <div style={{ width: \"56px\", height: \"56px\", margin: \"0 auto 16px\", position: \"relative\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 453,
+      "content": "        <div style={{ position: \"absolute\", inset: 0, border: \"3px solid var(--border)\", borderRadius: \"50%\" }} />"
+    },
+    {
+      "type": "removed",
+      "line": 454,
+      "content": "        <div style={{ position: \"absolute\", inset: 0, border: \"3px solid #003366\", borderTop: \"3px solid transparent\", borderRadius: \"50%\", animation: \"spin 1s linear infinite\" }} />"
+    },
+    {
+      "type": "removed",
+      "line": 455,
+      "content": "        <TrendingUp size={20} style={{ position: \"absolute\", inset: 0, margin: \"auto\", color: \"#003366\" }} />"
+    },
+    {
+      "type": "removed",
+      "line": 456,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 457,
+      "content": "      <p style={{ fontSize: \"14px\", fontWeight: 600, color: \"var(--text-primary)\" }}>Running Monte Carlo Simulation...</p>"
+    },
+    {
+      "type": "removed",
+      "line": 458,
+      "content": "      <p style={{ fontSize: \"12px\", color: \"var(--text-muted)\", marginTop: \"4px\" }}>Projecting tournament bracket forward</p>"
+    },
+    {
+      "type": "removed",
+      "line": 459,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 460,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 461,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 462,
+      "content": "  if (error) return ("
+    },
+    {
+      "type": "removed",
+      "line": 463,
+      "content": "    <div style={{ textAlign: \"center\", padding: \"48px 24px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 464,
+      "content": "      <div style={{ width: \"56px\", height: \"56px\", margin: \"0 auto 16px\", background: \"rgba(255,51,51,0.08)\", borderRadius: \"14px\", display: \"flex\", alignItems: \"center\", justifyContent: \"center\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 465,
+      "content": "        <X size={24} color=\"#FF3333\" />"
+    },
+    {
+      "type": "removed",
+      "line": 466,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 467,
+      "content": "      <p style={{ fontSize: \"14px\", fontWeight: 600, color: \"var(--text-primary)\", marginBottom: \"8px\" }}>Projection Unavailable</p>"
+    },
+    {
+      "type": "removed",
+      "line": 468,
+      "content": "      <p style={{ fontSize: \"12px\", color: \"var(--text-muted)\", maxWidth: \"400px\", margin: \"0 auto 16px\" }}>{error}</p>"
+    },
+    {
+      "type": "removed",
+      "line": 469,
+      "content": "      <button onClick={onRefresh} style={{ padding: \"8px 20px\", background: \"rgba(0,51,102,0.08)\", border: \"1px solid rgba(0,51,102,0.2)\", borderRadius: \"8px\", cursor: \"pointer\", fontSize: \"12px\", fontWeight: 700, color: \"#003366\", fontFamily: \"Inter, sans-serif\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 470,
+      "content": "        Retry"
+    },
+    {
+      "type": "removed",
+      "line": 471,
+      "content": "      </button>"
+    },
+    {
+      "type": "removed",
+      "line": 472,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 473,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 474,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 475,
+      "content": "  if (!data) return null;"
+    },
+    {
+      "type": "removed",
+      "line": 476,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 477,
+      "content": "  const { known_fixture_predictions, simulated_projection, most_likely_final, sims_run } = data;"
+    },
+    {
+      "type": "removed",
+      "line": 478,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 479,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 480,
+      "content": "    <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"16px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 481,
+      "content": "      {/* Header */}"
+    },
+    {
+      "type": "removed",
+      "line": 482,
+      "content": "      <div style={{ background: \"var(--bg-card)\", border: \"1px solid var(--border)\", borderRadius: \"14px\", padding: \"16px 20px\", display: \"flex\", alignItems: \"center\", justifyContent: \"space-between\", boxShadow: \"var(--shadow-card)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 483,
+      "content": "        <div style={{ display: \"flex\", alignItems: \"center\", gap: \"12px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 484,
+      "content": "          <div style={{ width: \"36px\", height: \"36px\", background: \"linear-gradient(135deg, #FFD700, #B8860B)\", borderRadius: \"8px\", display: \"flex\", alignItems: \"center\", justifyContent: \"center\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 485,
+      "content": "            <TrendingUp size={18} color=\"#040d1a\" />"
+    },
+    {
+      "type": "removed",
+      "line": 486,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 487,
+      "content": "          <div>"
+    },
+    {
+      "type": "removed",
+      "line": 488,
+      "content": "            <p style={{ fontSize: \"14px\", fontWeight: 700, color: \"var(--text-primary)\", margin: 0 }}>Forward Projection Engine</p>"
+    },
+    {
+      "type": "removed",
+      "line": 489,
+      "content": "            <p style={{ fontSize: \"11px\", color: \"var(--text-muted)\", margin: 0, fontFamily: \"monospace\" }}>Elo + Poisson Monte Carlo \u2022 {sims_run?.toLocaleString() || \"5,000\"} simulations</p>"
+    },
+    {
+      "type": "removed",
+      "line": 490,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 491,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 492,
+      "content": "        <button onClick={onRefresh} disabled={loading} style={{ padding: \"8px 14px\", background: loading ? \"var(--bg-secondary)\" : \"rgba(0,51,102,0.08)\", border: `1px solid ${loading ? \"var(--border)\" : \"rgba(0,51,102,0.2)\"}`, borderRadius: \"8px\", cursor: loading ? \"not-allowed\" : \"pointer\", fontSize: \"11px\", fontWeight: 700, color: loading ? \"var(--text-muted)\" : \"#003366\", fontFamily: \"Inter, sans-serif\", display: \"flex\", alignItems: \"center\", gap: \"6px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 493,
+      "content": "          {loading ? \"Simulating...\" : <><Zap size={12} /> Re-simulate</>}"
+    },
+    {
+      "type": "removed",
+      "line": 494,
+      "content": "        </button>"
+    },
+    {
+      "type": "removed",
+      "line": 495,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 496,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 497,
+      "content": "      {/* Disclaimer */}"
+    },
+    {
+      "type": "removed",
+      "line": 498,
+      "content": "      <div style={{ background: \"rgba(0,102,204,0.05)\", border: \"1px solid rgba(0,102,204,0.15)\", borderRadius: \"10px\", padding: \"12px 16px\", fontSize: \"11px\", color: \"var(--text-muted)\", lineHeight: 1.6, display: \"flex\", gap: \"8px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 499,
+      "content": "        <Shield size={14} color=\"#0066CC\" style={{ flexShrink: 0, marginTop: \"1px\" }} />"
+    },
+    {
+      "type": "removed",
+      "line": 500,
+      "content": "        <span><strong style={{ color: \"#0066CC\" }}>How this works:</strong> For rounds without real pairings, the engine uses rating-tier seeding. Percentages = probability of reaching that stage, not confirmed placement.</span>"
+    },
+    {
+      "type": "removed",
+      "line": 501,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 502,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 503,
+      "content": "      {/* Most Likely Final */}"
+    },
+    {
+      "type": "removed",
+      "line": 504,
+      "content": "      {most_likely_final && <MostLikelyFinalCard data={most_likely_final} />}"
+    },
+    {
+      "type": "removed",
+      "line": 505,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 506,
+      "content": "      {/* Known Fixtures */}"
+    },
+    {
+      "type": "removed",
+      "line": 507,
+      "content": "      {known_fixture_predictions?.length > 0 && ("
+    },
+    {
+      "type": "removed",
+      "line": 508,
+      "content": "        <div style={{ background: \"var(--bg-card)\", border: \"1px solid var(--border)\", borderRadius: \"14px\", padding: \"16px\", boxShadow: \"var(--shadow-card)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 509,
+      "content": "          <h3 style={{ fontSize: \"13px\", fontWeight: 700, color: \"var(--text-primary)\", marginBottom: \"12px\", display: \"flex\", alignItems: \"center\", gap: \"6px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 510,
+      "content": "            <Target size={14} color=\"#0066CC\" /> Known Fixture Predictions"
+    },
+    {
+      "type": "removed",
+      "line": 511,
+      "content": "          </h3>"
+    },
+    {
+      "type": "removed",
+      "line": 512,
+      "content": "          <div style={{ display: \"grid\", gridTemplateColumns: \"repeat(auto-fill, minmax(260px, 1fr))\", gap: \"10px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 513,
+      "content": "            {known_fixture_predictions.map((f, i) => {"
+    },
+    {
+      "type": "removed",
+      "line": 514,
+      "content": "              const [hs, as_] = (f.predicted_score || \"0-0\").split(\"-\").map(Number);"
+    },
+    {
+      "type": "removed",
+      "line": 515,
+      "content": "              return ("
+    },
+    {
+      "type": "removed",
+      "line": 516,
+      "content": "                <div key={i} style={{ background: \"var(--bg-secondary)\", border: \"1px solid var(--border)\", borderRadius: \"10px\", padding: \"12px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 517,
+      "content": "                  {[{ name: f.home, score: hs }, { name: f.away, score: as_ }].map((t, j) => ("
+    },
+    {
+      "type": "removed",
+      "line": 518,
+      "content": "                    <div key={j} style={{ display: \"flex\", justifyContent: \"space-between\", alignItems: \"center\", marginBottom: j === 0 ? \"4px\" : 0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 519,
+      "content": "                      <span style={{ display: \"flex\", alignItems: \"center\", gap: \"6px\", fontSize: \"12px\", fontWeight: 600, color: \"var(--text-primary)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 520,
+      "content": "                        <TeamBadge name={t.name} size={16} />{t.name}"
+    },
+    {
+      "type": "removed",
+      "line": 521,
+      "content": "                      </span>"
+    },
+    {
+      "type": "removed",
+      "line": 522,
+      "content": "                      <span style={{ fontSize: \"14px\", fontWeight: 900, color: \"#003366\", fontFamily: \"monospace\" }}>{t.score}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 523,
+      "content": "                    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 524,
+      "content": "                  ))}"
+    },
+    {
+      "type": "removed",
+      "line": 525,
+      "content": "                  <div style={{ marginTop: \"8px\", paddingTop: \"8px\", borderTop: \"1px solid var(--border)\", display: \"flex\", justifyContent: \"space-between\", fontSize: \"10px\", color: \"var(--text-muted)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 526,
+      "content": "                    <span>Pick: <strong style={{ color: \"var(--text-primary)\" }}>{f.predicted_winner}</strong></span>"
+    },
+    {
+      "type": "removed",
+      "line": 527,
+      "content": "                    <span style={{ fontFamily: \"monospace\" }}>{Math.round(f.p_home * 100)}% | {Math.round(f.p_away * 100)}%</span>"
+    },
+    {
+      "type": "removed",
+      "line": 528,
+      "content": "                  </div>"
+    },
+    {
+      "type": "removed",
+      "line": 529,
+      "content": "                </div>"
+    },
+    {
+      "type": "removed",
+      "line": 530,
+      "content": "              );"
+    },
+    {
+      "type": "removed",
+      "line": 531,
+      "content": "            })}"
+    },
+    {
+      "type": "removed",
+      "line": 532,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 533,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 534,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 535,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 536,
+      "content": "      {/* Projection Bars */}"
+    },
+    {
+      "type": "removed",
+      "line": 537,
+      "content": "      {simulated_projection && ("
+    },
+    {
+      "type": "removed",
+      "line": 538,
+      "content": "        <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"14px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 539,
+      "content": "          <ProjectionSection title=\"Win It All\" icon={<Trophy size={14} color=\"#FFD700\" />} data={simulated_projection.win_it_all_pct} color=\"#003366\" trackColor=\"rgba(0,51,102,0.1)\" />"
+    },
+    {
+      "type": "removed",
+      "line": 540,
+      "content": "          <ProjectionSection title=\"Reach the Final\" icon={<Target size={14} color=\"#0099FF\" />} data={simulated_projection.reach_final_pct} color=\"#0066CC\" trackColor=\"rgba(0,102,204,0.1)\" />"
+    },
+    {
+      "type": "removed",
+      "line": 541,
+      "content": "          <ProjectionSection title=\"Reach the Semifinals\" icon={<TrendingUp size={14} color=\"#00CC66\" />} data={simulated_projection.reach_semifinal_pct} color=\"#00CC66\" trackColor=\"rgba(0,204,102,0.1)\" />"
+    },
+    {
+      "type": "removed",
+      "line": 542,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 543,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 544,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 545,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 546,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 547,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 548,
+      "content": "function MostLikelyFinalCard({ data }) {"
+    },
+    {
+      "type": "removed",
+      "line": 549,
+      "content": "  const [hs, as_] = (data.predicted_score || \"0-0\").split(\"-\").map(Number);"
+    },
+    {
+      "type": "removed",
+      "line": 550,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 551,
+      "content": "    <div style={{ background: \"var(--bg-card)\", border: \"1px solid rgba(255,215,0,0.25)\", borderRadius: \"14px\", padding: \"20px\", boxShadow: \"0 4px 20px rgba(255,215,0,0.06)\", position: \"relative\", overflow: \"hidden\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 552,
+      "content": "      <div style={{ position: \"absolute\", top: 0, left: 0, right: 0, height: \"2px\", background: \"linear-gradient(90deg, transparent, #FFD700, transparent)\" }} />"
+    },
+    {
+      "type": "removed",
+      "line": 553,
+      "content": "      <div style={{ textAlign: \"center\", marginBottom: \"16px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 554,
+      "content": "        <div style={{ display: \"inline-flex\", alignItems: \"center\", gap: \"6px\", background: \"rgba(255,215,0,0.1)\", border: \"1px solid rgba(255,215,0,0.25)\", padding: \"5px 14px\", borderRadius: \"20px\", marginBottom: \"8px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 555,
+      "content": "          <Trophy size={13} color=\"#FFD700\" />"
+    },
+    {
+      "type": "removed",
+      "line": 556,
+      "content": "          <span style={{ fontSize: \"10px\", fontWeight: 900, color: \"#B8860B\", textTransform: \"uppercase\", letterSpacing: \"0.08em\" }}>Most Likely Final</span>"
+    },
+    {
+      "type": "removed",
+      "line": 557,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 558,
+      "content": "        <p style={{ fontSize: \"11px\", color: \"var(--text-muted)\", margin: 0 }}>{data.note || \"Based on Monte Carlo simulation\"}</p>"
+    },
+    {
+      "type": "removed",
+      "line": 559,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 560,
+      "content": "      <div style={{ display: \"flex\", alignItems: \"center\", justifyContent: \"center\", gap: \"24px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 561,
+      "content": "        <div style={{ textAlign: \"center\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 562,
+      "content": "          <div style={{ width: \"56px\", height: \"56px\", background: \"var(--bg-secondary)\", border: \"1px solid var(--border)\", borderRadius: \"12px\", display: \"flex\", alignItems: \"center\", justifyContent: \"center\", margin: \"0 auto 6px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 563,
+      "content": "            <TeamBadge name={data.home} size={32} />"
+    },
+    {
+      "type": "removed",
+      "line": 564,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 565,
+      "content": "          <p style={{ fontSize: \"12px\", fontWeight: 700, color: \"var(--text-primary)\", margin: \"0 0 2px\" }}>{data.home}</p>"
+    },
+    {
+      "type": "removed",
+      "line": 566,
+      "content": "          <p style={{ fontSize: \"10px\", color: \"var(--text-muted)\", margin: 0 }}>{Math.round(data.p_home * 100)}% win</p>"
+    },
+    {
+      "type": "removed",
+      "line": 567,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 568,
+      "content": "        <div style={{ fontSize: \"36px\", fontWeight: 900, color: \"#003366\", fontFamily: \"monospace\" }}>{hs} \u2013 {as_}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 569,
+      "content": "        <div style={{ textAlign: \"center\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 570,
+      "content": "          <div style={{ width: \"56px\", height: \"56px\", background: \"var(--bg-secondary)\", border: \"1px solid var(--border)\", borderRadius: \"12px\", display: \"flex\", alignItems: \"center\", justifyContent: \"center\", margin: \"0 auto 6px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 571,
+      "content": "            <TeamBadge name={data.away} size={32} />"
+    },
+    {
+      "type": "removed",
+      "line": 572,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 573,
+      "content": "          <p style={{ fontSize: \"12px\", fontWeight: 700, color: \"var(--text-primary)\", margin: \"0 0 2px\" }}>{data.away}</p>"
+    },
+    {
+      "type": "removed",
+      "line": 574,
+      "content": "          <p style={{ fontSize: \"10px\", color: \"var(--text-muted)\", margin: 0 }}>{Math.round(data.p_away * 100)}% win</p>"
+    },
+    {
+      "type": "removed",
+      "line": 575,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 576,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 577,
+      "content": "      <div style={{ textAlign: \"center\", marginTop: \"14px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 578,
+      "content": "        <span style={{ fontSize: \"12px\", color: \"var(--text-secondary)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 579,
+      "content": "          <Zap size={11} color=\"#FFD700\" style={{ verticalAlign: \"middle\", marginRight: \"4px\" }} />"
+    },
+    {
+      "type": "removed",
+      "line": 580,
+      "content": "          Predicted Champion: <strong style={{ color: \"#B8860B\" }}>{data.predicted_winner}</strong>"
+    },
+    {
+      "type": "removed",
+      "line": 581,
+      "content": "        </span>"
+    },
+    {
+      "type": "removed",
+      "line": 582,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 583,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 584,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 585,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 586,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 587,
+      "content": "function ProjectionSection({ title, icon, data, color, trackColor }) {"
+    },
+    {
+      "type": "removed",
+      "line": 588,
+      "content": "  if (!data || Object.keys(data).length === 0) return null;"
+    },
+    {
+      "type": "removed",
+      "line": 589,
+      "content": "  const entries = Object.entries(data).sort((a, b) => b[1] - a[1]);"
+    },
+    {
+      "type": "removed",
+      "line": 590,
+      "content": "  const maxPct = Math.max(...entries.map(([, v]) => v));"
+    },
+    {
+      "type": "removed",
+      "line": 591,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 592,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 593,
+      "content": "    <div style={{ background: \"var(--bg-card)\", border: \"1px solid var(--border)\", borderRadius: \"14px\", padding: \"16px\", boxShadow: \"var(--shadow-card)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 594,
+      "content": "      <div style={{ display: \"flex\", alignItems: \"center\", justifyContent: \"space-between\", marginBottom: \"12px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 595,
+      "content": "        <h3 style={{ fontSize: \"13px\", fontWeight: 700, color: \"var(--text-primary)\", margin: 0, display: \"flex\", alignItems: \"center\", gap: \"6px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 596,
+      "content": "          {icon} {title}"
+    },
+    {
+      "type": "removed",
+      "line": 597,
+      "content": "        </h3>"
+    },
+    {
+      "type": "removed",
+      "line": 598,
+      "content": "        <span style={{ fontSize: \"10px\", color: \"var(--text-muted)\" }}>{entries.length} teams</span>"
+    },
+    {
+      "type": "removed",
+      "line": 599,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 600,
+      "content": "      <div style={{ display: \"flex\", flexDirection: \"column\", gap: \"8px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 601,
+      "content": "        {entries.map(([team, pct]) => {"
+    },
+    {
+      "type": "removed",
+      "line": 602,
+      "content": "          const w = maxPct > 0 ? (pct / maxPct) * 100 : 0;"
+    },
+    {
+      "type": "removed",
+      "line": 603,
+      "content": "          return ("
+    },
+    {
+      "type": "removed",
+      "line": 604,
+      "content": "            <div key={team} style={{ display: \"flex\", alignItems: \"center\", gap: \"10px\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 605,
+      "content": "              <div style={{ display: \"flex\", alignItems: \"center\", gap: \"6px\", width: \"130px\", flexShrink: 0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 606,
+      "content": "                <TeamBadge name={team} size={16} />"
+    },
+    {
+      "type": "removed",
+      "line": 607,
+      "content": "                <span style={{ fontSize: \"11px\", fontWeight: 600, color: \"var(--text-primary)\", overflow: \"hidden\", textOverflow: \"ellipsis\", whiteSpace: \"nowrap\" }}>{team}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 608,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 609,
+      "content": "              <div style={{ flex: 1, height: \"7px\", background: trackColor || \"var(--bg-tertiary)\", borderRadius: \"4px\", overflow: \"hidden\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 610,
+      "content": "                <div style={{ width: `${Math.max(w, 2)}%`, height: \"100%\", background: color, borderRadius: \"4px\", transition: \"width 0.7s ease\" }} />"
+    },
+    {
+      "type": "removed",
+      "line": 611,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 612,
+      "content": "              <span style={{ fontSize: \"11px\", fontWeight: 700, color, width: \"44px\", textAlign: \"right\", fontFamily: \"monospace\" }}>{pct.toFixed(1)}%</span>"
+    },
+    {
+      "type": "removed",
+      "line": 613,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 614,
+      "content": "          );"
+    },
+    {
+      "type": "removed",
+      "line": 615,
+      "content": "        })}"
+    },
+    {
+      "type": "removed",
+      "line": 616,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 617,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 618,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 619,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 620,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 621,
+      "content": "// \u2500\u2500\u2500 Empty state \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 622,
+      "content": "function EmptyMsg() {"
+    },
+    {
+      "type": "removed",
+      "line": 623,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 624,
+      "content": "    <div style={{ textAlign: \"center\", padding: \"48px\", background: \"var(--bg-card)\", borderRadius: \"14px\", border: \"1px dashed var(--border)\", color: \"var(--text-muted)\" }}>"
+    },
+    {
+      "type": "removed",
+      "line": 625,
+      "content": "      <Clock size={36} style={{ margin: \"0 auto 12px\", opacity: 0.3 }} />"
+    },
+    {
+      "type": "removed",
+      "line": 626,
+      "content": "      <p style={{ fontSize: \"14px\", fontWeight: 500 }}>No matches match this filter</p>"
+    },
+    {
+      "type": "removed",
+      "line": 627,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 628,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 629,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 629,
+    "added": 0,
+    "removed": 627,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

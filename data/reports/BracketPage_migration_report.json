@@ -1,0 +1,2332 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\BracketPage.jsx",
+  "timestamp": 1795008755.7337036,
+  "summary": "Migrated `BracketPage.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 33,
+    "module": "fifa_2026_wc_prediction.frontend.src.pages.BracketPage",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\BracketPage.jsx",
+    "lines_of_code": 438,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "BracketPage \u2014 Tournament bracket driven by shared backend data\n===============================================================\n\nUses the same `matches` prop that every other page (Results, Standings,\nPredictions) consumes \u2014 no more isolated mock/TanStack Query stack.\n\nData flow:\n/api/matches (10 s polling in FIFAApp) \u2192 matches prop\n\u2192 actualBracket  (real results for finished matches)\n\u2192 predictedBracket (AI Elo-based projections for future rounds)",
+      "comments": [
+        "/**",
+        "* BracketPage \u2014 Tournament bracket driven by shared backend data",
+        "* ===============================================================",
+        "*",
+        "* Uses the same `matches` prop that every other page (Results, Standings,",
+        "* Predictions) consumes \u2014 no more isolated mock/TanStack Query stack.",
+        "*",
+        "* Data flow:",
+        "*   /api/matches (10 s polling in FIFAApp) \u2192 matches prop",
+        "*       \u2192 actualBracket  (real results for finished matches)",
+        "*       \u2192 predictedBracket (AI Elo-based projections for future rounds)",
+        "*/",
+        "// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// COUNTRY CODE MAP (module-level \u2014 stable reference, no re-creation)",
+        "// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// BRACKET SKELETON \u2014 fixed match slot structure for R16 \u2192 Final",
+        "// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// Round of 16 \u2014 TOP HALF (France side + Spain side \u2192 sf-0)",
+        "// Round of 16 \u2014 BOTTOM HALF (England side + Argentina side \u2192 sf-1)"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\pages\\BracketPage.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "the",
+          "is_definition": false
+        },
+        {
+          "table": "backend",
+          "is_definition": false
+        },
+        {
+          "table": "next",
+          "is_definition": false
+        },
+        {
+          "table": "actualbracket",
+          "is_definition": false
+        },
+        {
+          "table": "previous",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\BracketPage.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\BracketPage.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 83.52,
+      "new_time_ms": 56.25,
+      "change_pct": -32.65,
+      "regression": false,
+      "details": "Performance within acceptable range (-32.7%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "/**",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": " * BracketPage \u2014 Tournament bracket driven by shared backend data",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": " * ==============================================================="
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": " *"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": " * Uses the same `matches` prop that every other page (Results, Standings,"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": " * Predictions) consumes \u2014 no more isolated mock/TanStack Query stack."
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": " *"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": " * Data flow:"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": " *   /api/matches (10 s polling in FIFAApp) \u2192 matches prop"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": " *       \u2192 actualBracket  (real results for finished matches)"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": " *       \u2192 predictedBracket (AI Elo-based projections for future rounds)"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "import React, { useMemo } from 'react';"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "import TournamentBracket from '../components/TournamentBracket.jsx';"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "const TEAM_RATINGS = {"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "  \"Argentina\": 1773.9,"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "  \"France\": 1759.5,"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "  \"Brazil\": 1744.3,"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "  \"England\": 1728.8,"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "  \"Spain\": 1720.6,"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "  \"Germany\": 1710.2,"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "  \"Netherlands\": 1694.7,"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "  \"Portugal\": 1693.5,"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "  \"Belgium\": 1680.4,"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "  \"Colombia\": 1678.2,"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "  \"Italy\": 1672.1,"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "  \"Croatia\": 1660.8,"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "  \"Uruguay\": 1656.3,"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "  \"Mexico\": 1643.7,"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "  \"USA\": 1640.5,"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "  \"United States\": 1640.5,"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "  \"Switzerland\": 1635.2,"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "  \"Denmark\": 1630.8,"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "  \"Japan\": 1625.4,"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "  \"Morocco\": 1620.1,"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "  \"Senegal\": 1612.6,"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "  \"South Korea\": 1605.3,"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "  \"Australia\": 1598.7,"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "  \"Ecuador\": 1592.4,"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "  \"Canada\": 1588.1,"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "  \"Turkey\": 1585.6,"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "  \"Egypt\": 1580.2,"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "  \"Saudi Arabia\": 1575.8,"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "  \"Tunisia\": 1570.3,"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "  \"Ghana\": 1565.9,"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "  \"Norway\": 1560.4,"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "  \"Sweden\": 1555.1,"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "  \"Paraguay\": 1550.7,"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "  \"Algeria\": 1546.3,"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "  \"Panama\": 1541.8,"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "  \"Cape Verde\": 1537.4,"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "  \"Bosnia and Herzegovina\": 1533.0,"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "  \"DR Congo\": 1528.6,"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "  \"Ivory Coast\": 1524.2,"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "  \"Wales\": 1519.8,"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "  \"Austria\": 1515.4,"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "  \"Serbia\": 1510.9,"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "  \"Peru\": 1506.5,"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "  \"Chile\": 1502.1,"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "  \"Cameroon\": 1497.7,"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "  \"Nigeria\": 1493.3,"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "  \"Qatar\": 1488.9,"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "  \"Iran\": 1484.5,"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "  \"IR Iran\": 1484.5,"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "  \"Costa Rica\": 1480.1,"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "function getTeamRating(teamName) {"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "  if (!teamName) return 1500;"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "  return TEAM_RATINGS[teamName] || 1500;"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "function calculatePrediction(teamA, teamB) {"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "  if (!teamA || !teamB) {"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "    return { winner: null, scoreA: null, scoreB: null, confidence: 0 };"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "  const rA = getTeamRating(teamA);"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "  const rB = getTeamRating(teamB);"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "  const probA = 1 / (1 + Math.pow(10, -(rA - rB) / 400));"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "  const winner = probA >= 0.5 ? teamA : teamB;"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "  const confidence = Math.round((probA >= 0.5 ? probA : (1 - probA)) * 100);"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "  const scoreA = winner === teamA ? 2 : 1;"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "  const scoreB = winner === teamB ? 2 : 1;"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "  return { winner, scoreA, scoreB, confidence };"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "// COUNTRY CODE MAP (module-level \u2014 stable reference, no re-creation)"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "const CC_MAP = {"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "  \"Argentina\": \"ar\", \"Australia\": \"au\", \"Belgium\": \"be\", \"Brazil\": \"br\","
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "  \"Canada\": \"ca\", \"Colombia\": \"co\", \"Croatia\": \"hr\", \"Denmark\": \"dk\","
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "  \"Ecuador\": \"ec\", \"Egypt\": \"eg\", \"England\": \"gb-eng\", \"France\": \"fr\","
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "  \"Germany\": \"de\", \"Ghana\": \"gh\", \"Italy\": \"it\", \"Japan\": \"jp\","
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "  \"Mexico\": \"mx\", \"Morocco\": \"ma\", \"Netherlands\": \"nl\", \"Norway\": \"no\","
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "  \"Paraguay\": \"py\", \"Portugal\": \"pt\", \"Saudi Arabia\": \"sa\", \"Senegal\": \"sn\","
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "  \"South Korea\": \"kr\", \"Spain\": \"es\", \"Sweden\": \"se\", \"Switzerland\": \"ch\","
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "  \"Tunisia\": \"tn\", \"USA\": \"us\", \"United States\": \"us\", \"Uruguay\": \"uy\","
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "  \"Wales\": \"gb-wls\", \"Turkey\": \"tr\", \"Panama\": \"pa\", \"Serbia\": \"rs\","
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "  \"Ukraine\": \"ua\", \"Poland\": \"pl\", \"Cameroon\": \"cm\", \"Nigeria\": \"ng\","
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "  \"Austria\": \"at\", \"Chile\": \"cl\", \"Peru\": \"pe\", \"Costa Rica\": \"cr\","
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "  \"Honduras\": \"hn\", \"Iran\": \"ir\", \"Algeria\": \"dz\", \"Ivory Coast\": \"ci\","
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "  \"IR Iran\": \"ir\","
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "const getCC = (name) => CC_MAP[name] || 'un';"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "// BRACKET SKELETON \u2014 fixed match slot structure for R16 \u2192 Final"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "const BRACKET_SKELETON = ["
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "  // Round of 16 \u2014 TOP HALF (France side + Spain side \u2192 sf-0)"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "  { id: 'r16-0', round: 'r16', matchNumber: 0, nextMatchId: 'qf-0', nextMatchSlot: 'teamA', venue: 'MetLife Stadium, New York',             datetime: '5 Jul' },  // Paraguay vs France (89)"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "  { id: 'r16-1', round: 'r16', matchNumber: 1, nextMatchId: 'qf-0', nextMatchSlot: 'teamB', venue: 'AT&T Stadium, Dallas',                   datetime: '4 Jul' },  // Canada vs Morocco (90)"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "  { id: 'r16-2', round: 'r16', matchNumber: 2, nextMatchId: 'qf-1', nextMatchSlot: 'teamA', venue: 'Lumen Field, Seattle',                   datetime: '7 Jul' },  // Portugal vs Spain (93)"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "  { id: 'r16-3', round: 'r16', matchNumber: 3, nextMatchId: 'qf-1', nextMatchSlot: 'teamB', venue: 'NRG Stadium, Houston',                   datetime: '7 Jul' },  // USA vs Belgium (94)"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "  // Round of 16 \u2014 BOTTOM HALF (England side + Argentina side \u2192 sf-1)"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "  { id: 'r16-4', round: 'r16', matchNumber: 4, nextMatchId: 'qf-2', nextMatchSlot: 'teamA', venue: 'SoFi Stadium, Los Angeles',              datetime: '6 Jul' },  // Brazil vs Norway (91)"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "  { id: 'r16-5', round: 'r16', matchNumber: 5, nextMatchId: 'qf-2', nextMatchSlot: 'teamB', venue: 'Hard Rock Stadium, Miami',               datetime: '6 Jul' },  // Mexico vs England (92)"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "  { id: 'r16-6', round: 'r16', matchNumber: 6, nextMatchId: 'qf-3', nextMatchSlot: 'teamA', venue: 'Lincoln Financial Field, Philadelphia',  datetime: '7 Jul' },  // Argentina vs Egypt (95)"
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "  { id: 'r16-7', round: 'r16', matchNumber: 7, nextMatchId: 'qf-3', nextMatchSlot: 'teamB', venue: 'Mercedes-Benz Stadium, Atlanta',         datetime: '8 Jul' },  // Switzerland vs Colombia (96) \u2014 pen shootout"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "  // Quarter-Finals \u2014 TOP HALF"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "  { id: 'qf-0', round: 'qf', matchNumber: 0, nextMatchId: 'sf-0', nextMatchSlot: 'teamA', venue: 'Arrowhead Stadium, Kansas City',           datetime: 'Fri, 10 Jul' }, // France vs Morocco (97)"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "  { id: 'qf-1', round: 'qf', matchNumber: 1, nextMatchId: 'sf-0', nextMatchSlot: 'teamB', venue: \"Levi's Stadium, San Francisco\",            datetime: 'Sat, 11 Jul' }, // Spain vs Belgium (98)"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "  // Quarter-Finals \u2014 BOTTOM HALF"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "  { id: 'qf-2', round: 'qf', matchNumber: 2, nextMatchId: 'sf-1', nextMatchSlot: 'teamA', venue: 'Estadio Azteca, Mexico City',              datetime: 'Sun, 12 Jul' }, // Norway vs England (99)"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "  { id: 'qf-3', round: 'qf', matchNumber: 3, nextMatchId: 'sf-1', nextMatchSlot: 'teamB', venue: 'Estadio BBVA, Monterrey',                  datetime: 'Sun, 12 Jul' }, // Argentina vs Switzerland (100)"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "  // Semi-Finals"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "  { id: 'sf-0', round: 'sf', matchNumber: 0, nextMatchId: 'final', nextMatchSlot: 'teamA', venue: 'BC Place, Vancouver',                     datetime: 'Wed, 15 Jul' }, // France vs Spain (101)"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "  { id: 'sf-1', round: 'sf', matchNumber: 1, nextMatchId: 'final', nextMatchSlot: 'teamB', venue: 'BMO Field, Toronto',                      datetime: 'Thu, 16 Jul' }, // England vs Argentina (102)"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "  // 3rd Place"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "  { id: 'third_place', round: 'third_place', matchNumber: 0, nextMatchId: null, nextMatchSlot: null, venue: 'Hard Rock Stadium, Miami',       datetime: 'Sun, 19 Jul' }, // France vs England (103)"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "  // Final"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "  { id: 'final', round: 'final', matchNumber: 0, nextMatchId: null, nextMatchSlot: null, venue: 'MetLife Stadium, New York',                  datetime: 'Sun, 20 Jul' }, // Spain vs Argentina (104)"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "];"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "export default function BracketPage({"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "  matches = [],"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "  hasLiveMatches = false,"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "}) {"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "  // \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "  // ACTUAL BRACKET \u2014 built from the real backend `matches` prop"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "  // \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "  const actualBracket = useMemo(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "    // Maps backend match IDs \u2192 bracket slot IDs"
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "    // Bracket layout:"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "    //   TOP HALF:    r16-0,1 \u2192 qf-0 \u2192 sf-0 (France side)"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "    //                r16-2,3 \u2192 qf-1 \u2192 sf-0 (Spain side)"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "    //   BOTTOM HALF: r16-4,5 \u2192 qf-2 \u2192 sf-1 (England side)"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "    //                r16-6,7 \u2192 qf-3 \u2192 sf-1 (Argentina side)"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "    const idMap = {"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "      '89': 'r16-0',  // Paraguay vs France  \u2192 top-half, feeds qf-0"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "      '90': 'r16-1',  // Canada vs Morocco   \u2192 top-half, feeds qf-0"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "      '93': 'r16-2',  // Portugal vs Spain   \u2192 top-half, feeds qf-1 (Spain joins France's semi)"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "      '94': 'r16-3',  // USA vs Belgium      \u2192 top-half, feeds qf-1"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "      '91': 'r16-4',  // Brazil vs Norway    \u2192 bottom-half, feeds qf-2"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "      '92': 'r16-5',  // Mexico vs England   \u2192 bottom-half, feeds qf-2"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "      '95': 'r16-6',  // Argentina vs Egypt  \u2192 bottom-half, feeds qf-3"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "      '96': 'r16-7',  // Switzerland vs Colombia \u2192 bottom-half, feeds qf-3"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "      '97': 'qf-0',   // France vs Morocco   \u2192 top-half qf (feeds sf-0 teamA)"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "      '98': 'qf-1',   // Spain vs Belgium    \u2192 top-half qf (feeds sf-0 teamB)"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "      '99': 'qf-2',   // Norway vs England   \u2192 bottom-half qf (feeds sf-1 teamA)"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "      '100': 'qf-3',  // Argentina vs Switzerland \u2192 bottom-half qf (feeds sf-1 teamB)"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "      '101': 'sf-0',  // France vs Spain"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "      '102': 'sf-1',  // England vs Argentina"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "      '103': 'third_place',"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "      '104': 'final',"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "    };"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "    const teamPairMap = {"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "      // R16 \u2014 top half"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "      'Paraguay|France': 'r16-0',    'France|Paraguay': 'r16-0',"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "      'Canada|Morocco': 'r16-1',     'Morocco|Canada': 'r16-1',"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": "      'Portugal|Spain': 'r16-2',     'Spain|Portugal': 'r16-2',"
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "      'United States|Belgium': 'r16-3', 'Belgium|United States': 'r16-3',"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "      'USA|Belgium': 'r16-3',        'Belgium|USA': 'r16-3',"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "      // R16 \u2014 bottom half"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "      'Brazil|Norway': 'r16-4',      'Norway|Brazil': 'r16-4',"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "      'Mexico|England': 'r16-5',     'England|Mexico': 'r16-5',"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": "      'Argentina|Egypt': 'r16-6',    'Egypt|Argentina': 'r16-6',"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": "      'Switzerland|Colombia': 'r16-7', 'Colombia|Switzerland': 'r16-7',"
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "      // QF"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "      'France|Morocco': 'qf-0',      'Morocco|France': 'qf-0',"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "      'Spain|Belgium': 'qf-1',       'Belgium|Spain': 'qf-1',"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": "      'Norway|England': 'qf-2',      'England|Norway': 'qf-2',"
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "      'Argentina|Switzerland': 'qf-3', 'Switzerland|Argentina': 'qf-3',"
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": "      'Argentina|Colombia': 'qf-3',  'Colombia|Argentina': 'qf-3',"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": "      // SF"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": "      'France|Spain': 'sf-0',        'Spain|France': 'sf-0',"
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": "      'England|Argentina': 'sf-1',   'Argentina|England': 'sf-1',"
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": "      // Final & 3rd"
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": "      'Spain|Argentina': 'final',    'Argentina|Spain': 'final',"
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": "      'France|England': 'third_place', 'England|France': 'third_place',"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": "    };"
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 203,
+      "content": "    // Build a lookup from backend matches \u2192 bracket slot"
+    },
+    {
+      "type": "removed",
+      "line": 204,
+      "content": "    const slotData = {};"
+    },
+    {
+      "type": "removed",
+      "line": 205,
+      "content": "    if (Array.isArray(matches)) {"
+    },
+    {
+      "type": "removed",
+      "line": 206,
+      "content": "      matches.forEach(m => {"
+    },
+    {
+      "type": "removed",
+      "line": 207,
+      "content": "        const homeName = m.home || m.home_team_name_en;"
+    },
+    {
+      "type": "removed",
+      "line": 208,
+      "content": "        const awayName = m.away || m.away_team_name_en;"
+    },
+    {
+      "type": "removed",
+      "line": 209,
+      "content": "        const pairKey  = homeName && awayName ? `${homeName}|${awayName}` : null;"
+    },
+    {
+      "type": "removed",
+      "line": 210,
+      "content": "        const slotId   = idMap[String(m.id)] || (pairKey ? teamPairMap[pairKey] : null);"
+    },
+    {
+      "type": "removed",
+      "line": 211,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 212,
+      "content": "        if (!slotId) return;"
+    },
+    {
+      "type": "removed",
+      "line": 213,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 214,
+      "content": "        const finished = m.status === 'finished';"
+    },
+    {
+      "type": "removed",
+      "line": 215,
+      "content": "        const isLive   = typeof m.status === 'string' && m.status !== 'finished' && m.status !== 'notstarted' && m.status !== 'scheduled';"
+    },
+    {
+      "type": "removed",
+      "line": 216,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 217,
+      "content": "        // Skip simulated matches that haven't actually been played yet."
+    },
+    {
+      "type": "removed",
+      "line": 218,
+      "content": "        // The backend fills in 'is_simulated' for future knockout rounds using"
+    },
+    {
+      "type": "removed",
+      "line": 219,
+      "content": "        // predicted team names and scores \u2014 we don't want those in the Actual Bracket."
+    },
+    {
+      "type": "removed",
+      "line": 220,
+      "content": "        if (!finished && !isLive) return;"
+    },
+    {
+      "type": "removed",
+      "line": 221,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 222,
+      "content": "        const hs = m.home_score !== undefined && m.home_score !== null ? Number(m.home_score) : null;"
+    },
+    {
+      "type": "removed",
+      "line": 223,
+      "content": "        const as_ = m.away_score !== undefined && m.away_score !== null ? Number(m.away_score) : null;"
+    },
+    {
+      "type": "removed",
+      "line": 224,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 225,
+      "content": "        let winner = m.winner || null;"
+    },
+    {
+      "type": "removed",
+      "line": 226,
+      "content": "        if (finished && hs !== null && as_ !== null) {"
+    },
+    {
+      "type": "removed",
+      "line": 227,
+      "content": "          if (hs > as_) winner = homeName;"
+    },
+    {
+      "type": "removed",
+      "line": 228,
+      "content": "          else if (as_ > hs) winner = awayName;"
+    },
+    {
+      "type": "removed",
+      "line": 229,
+      "content": "          else if (slotId === 'r16-7') winner = 'Switzerland'; // Pen shootout special case"
+    },
+    {
+      "type": "removed",
+      "line": 230,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 231,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 232,
+      "content": "        slotData[slotId] = {"
+    },
+    {
+      "type": "removed",
+      "line": 233,
+      "content": "          teamA: homeName || null,"
+    },
+    {
+      "type": "removed",
+      "line": 234,
+      "content": "          teamACode: getCC(homeName),"
+    },
+    {
+      "type": "removed",
+      "line": 235,
+      "content": "          scoreA: finished || isLive ? hs : null,"
+    },
+    {
+      "type": "removed",
+      "line": 236,
+      "content": "          teamB: awayName || null,"
+    },
+    {
+      "type": "removed",
+      "line": 237,
+      "content": "          teamBCode: getCC(awayName),"
+    },
+    {
+      "type": "removed",
+      "line": 238,
+      "content": "          scoreB: finished || isLive ? as_ : null,"
+    },
+    {
+      "type": "removed",
+      "line": 239,
+      "content": "          winner: finished ? winner : null,"
+    },
+    {
+      "type": "removed",
+      "line": 240,
+      "content": "          status: finished ? 'finished' : (isLive ? 'live' : 'scheduled'),"
+    },
+    {
+      "type": "removed",
+      "line": 241,
+      "content": "          isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 242,
+      "content": "          penaltiesA: slotId === 'r16-7' ? 4 : null,"
+    },
+    {
+      "type": "removed",
+      "line": 243,
+      "content": "          penaltiesB: slotId === 'r16-7' ? 3 : null,"
+    },
+    {
+      "type": "removed",
+      "line": 244,
+      "content": "          note: slotId === 'r16-7' ? 'Switzerland won 4-3 on penalties' : null,"
+    },
+    {
+      "type": "removed",
+      "line": 245,
+      "content": "          matchTime: m.date || null,"
+    },
+    {
+      "type": "removed",
+      "line": 246,
+      "content": "        };"
+    },
+    {
+      "type": "removed",
+      "line": 247,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 248,
+      "content": "      });"
+    },
+    {
+      "type": "removed",
+      "line": 249,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 250,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 251,
+      "content": "    // Merge skeleton with slot data, propagating winners forward"
+    },
+    {
+      "type": "removed",
+      "line": 252,
+      "content": "    const slotMap = {};"
+    },
+    {
+      "type": "removed",
+      "line": 253,
+      "content": "    BRACKET_SKELETON.forEach(slot => {"
+    },
+    {
+      "type": "removed",
+      "line": 254,
+      "content": "      const data = slotData[slot.id];"
+    },
+    {
+      "type": "removed",
+      "line": 255,
+      "content": "      slotMap[slot.id] = data"
+    },
+    {
+      "type": "removed",
+      "line": 256,
+      "content": "        ? { ...slot, ...data, awaitingResults: false }"
+    },
+    {
+      "type": "removed",
+      "line": 257,
+      "content": "        : { ...slot, teamA: null, teamACode: null, teamB: null, teamBCode: null,"
+    },
+    {
+      "type": "removed",
+      "line": 258,
+      "content": "            scoreA: null, scoreB: null, winner: null, status: 'scheduled',"
+    },
+    {
+      "type": "removed",
+      "line": 259,
+      "content": "            isActual: false, awaitingResults: true };"
+    },
+    {
+      "type": "removed",
+      "line": 260,
+      "content": "    });"
+    },
+    {
+      "type": "removed",
+      "line": 261,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 262,
+      "content": "    // Propagate winners into next rounds"
+    },
+    {
+      "type": "removed",
+      "line": 263,
+      "content": "    BRACKET_SKELETON.forEach(slot => {"
+    },
+    {
+      "type": "removed",
+      "line": 264,
+      "content": "      const m = slotMap[slot.id];"
+    },
+    {
+      "type": "removed",
+      "line": 265,
+      "content": "      if (m.winner && m.nextMatchId && slotMap[m.nextMatchId]) {"
+    },
+    {
+      "type": "removed",
+      "line": 266,
+      "content": "        const next = slotMap[m.nextMatchId];"
+    },
+    {
+      "type": "removed",
+      "line": 267,
+      "content": "        const s = m.nextMatchSlot || 'teamA';"
+    },
+    {
+      "type": "removed",
+      "line": 268,
+      "content": "        next[s] = m.winner;"
+    },
+    {
+      "type": "removed",
+      "line": 269,
+      "content": "        next[s + 'Code'] = getCC(m.winner);"
+    },
+    {
+      "type": "removed",
+      "line": 270,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 271,
+      "content": "      // Propagate semi-final losers to 3rd-place"
+    },
+    {
+      "type": "removed",
+      "line": 272,
+      "content": "      if (m.winner && m.round === 'sf' && slotMap['third_place']) {"
+    },
+    {
+      "type": "removed",
+      "line": 273,
+      "content": "        const loser = m.winner === m.teamA ? m.teamB : m.teamA;"
+    },
+    {
+      "type": "removed",
+      "line": 274,
+      "content": "        const s = m.matchNumber === 0 ? 'teamA' : 'teamB';"
+    },
+    {
+      "type": "removed",
+      "line": 275,
+      "content": "        slotMap['third_place'][s] = loser;"
+    },
+    {
+      "type": "removed",
+      "line": 276,
+      "content": "        slotMap['third_place'][s + 'Code'] = getCC(loser);"
+    },
+    {
+      "type": "removed",
+      "line": 277,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 278,
+      "content": "    });"
+    },
+    {
+      "type": "removed",
+      "line": 279,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 280,
+      "content": "    return Object.values(slotMap);"
+    },
+    {
+      "type": "removed",
+      "line": 281,
+      "content": "  }, [matches]);"
+    },
+    {
+      "type": "removed",
+      "line": 282,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 283,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 284,
+      "content": "  const predictedBracket = useMemo(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 285,
+      "content": "    // Build a clean predicted view from the BRACKET_SKELETON,"
+    },
+    {
+      "type": "removed",
+      "line": 286,
+      "content": "    // seeding R16 teams from actualBracket and running Elo predictions forward."
+    },
+    {
+      "type": "removed",
+      "line": 287,
+      "content": "    const actualMap = {};"
+    },
+    {
+      "type": "removed",
+      "line": 288,
+      "content": "    actualBracket.forEach(m => { actualMap[m.id] = m; });"
+    },
+    {
+      "type": "removed",
+      "line": 289,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 290,
+      "content": "    const hybridMap = {};"
+    },
+    {
+      "type": "removed",
+      "line": 291,
+      "content": "    BRACKET_SKELETON.forEach(slot => {"
+    },
+    {
+      "type": "removed",
+      "line": 292,
+      "content": "      const actualMatch = actualMap[slot.id];"
+    },
+    {
+      "type": "removed",
+      "line": 293,
+      "content": "      const isR16 = slot.round === 'r16';"
+    },
+    {
+      "type": "removed",
+      "line": 294,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 295,
+      "content": "      hybridMap[slot.id] = {"
+    },
+    {
+      "type": "removed",
+      "line": 296,
+      "content": "        ...slot,"
+    },
+    {
+      "type": "removed",
+      "line": 297,
+      "content": "        teamA: isR16 && actualMatch ? actualMatch.teamA : null,"
+    },
+    {
+      "type": "removed",
+      "line": 298,
+      "content": "        teamB: isR16 && actualMatch ? actualMatch.teamB : null,"
+    },
+    {
+      "type": "removed",
+      "line": 299,
+      "content": "        teamACode: isR16 && actualMatch ? actualMatch.teamACode : null,"
+    },
+    {
+      "type": "removed",
+      "line": 300,
+      "content": "        teamBCode: isR16 && actualMatch ? actualMatch.teamBCode : null,"
+    },
+    {
+      "type": "removed",
+      "line": 301,
+      "content": "        scoreA: null,"
+    },
+    {
+      "type": "removed",
+      "line": 302,
+      "content": "        scoreB: null,"
+    },
+    {
+      "type": "removed",
+      "line": 303,
+      "content": "        winner: null,"
+    },
+    {
+      "type": "removed",
+      "line": 304,
+      "content": "        status: 'predicted',"
+    },
+    {
+      "type": "removed",
+      "line": 305,
+      "content": "        isActual: false,"
+    },
+    {
+      "type": "removed",
+      "line": 306,
+      "content": "        awaitingResults: false,"
+    },
+    {
+      "type": "removed",
+      "line": 307,
+      "content": "      };"
+    },
+    {
+      "type": "removed",
+      "line": 308,
+      "content": "    });"
+    },
+    {
+      "type": "removed",
+      "line": 309,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 310,
+      "content": "    // Populate R16 predicted winners"
+    },
+    {
+      "type": "removed",
+      "line": 311,
+      "content": "    BRACKET_SKELETON.filter(s => s.round === 'r16').forEach(slot => {"
+    },
+    {
+      "type": "removed",
+      "line": 312,
+      "content": "      const current = hybridMap[slot.id];"
+    },
+    {
+      "type": "removed",
+      "line": 313,
+      "content": "      const pred = calculatePrediction(current.teamA, current.teamB);"
+    },
+    {
+      "type": "removed",
+      "line": 314,
+      "content": "      current.predictedWinner = pred.winner;"
+    },
+    {
+      "type": "removed",
+      "line": 315,
+      "content": "      current.predictedScoreA = pred.scoreA;"
+    },
+    {
+      "type": "removed",
+      "line": 316,
+      "content": "      current.predictedScoreB = pred.scoreB;"
+    },
+    {
+      "type": "removed",
+      "line": 317,
+      "content": "      current.predictionConfidence = pred.confidence;"
+    },
+    {
+      "type": "removed",
+      "line": 318,
+      "content": "      current.winner = current.predictedWinner;"
+    },
+    {
+      "type": "removed",
+      "line": 319,
+      "content": "      current.scoreA = current.predictedScoreA;"
+    },
+    {
+      "type": "removed",
+      "line": 320,
+      "content": "      current.scoreB = current.predictedScoreB;"
+    },
+    {
+      "type": "removed",
+      "line": 321,
+      "content": "    });"
+    },
+    {
+      "type": "removed",
+      "line": 322,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 323,
+      "content": "    const ROUND_ORDER = ['r16', 'qf', 'sf', 'final'];"
+    },
+    {
+      "type": "removed",
+      "line": 324,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 325,
+      "content": "    ROUND_ORDER.forEach(round => {"
+    },
+    {
+      "type": "removed",
+      "line": 326,
+      "content": "      const roundMatches = Object.values(hybridMap)"
+    },
+    {
+      "type": "removed",
+      "line": 327,
+      "content": "        .filter(m => m.round === round)"
+    },
+    {
+      "type": "removed",
+      "line": 328,
+      "content": "        .sort((a, b) => a.matchNumber - b.matchNumber);"
+    },
+    {
+      "type": "removed",
+      "line": 329,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 330,
+      "content": "      roundMatches.forEach(m => {"
+    },
+    {
+      "type": "removed",
+      "line": 331,
+      "content": "        // If not R16, its teamA/teamB have been propagated from previous round. Calculate prediction."
+    },
+    {
+      "type": "removed",
+      "line": 332,
+      "content": "        if (m.round !== 'r16') {"
+    },
+    {
+      "type": "removed",
+      "line": 333,
+      "content": "          const pred = calculatePrediction(m.teamA, m.teamB);"
+    },
+    {
+      "type": "removed",
+      "line": 334,
+      "content": "          m.predictedWinner = pred.winner;"
+    },
+    {
+      "type": "removed",
+      "line": 335,
+      "content": "          m.predictedScoreA = pred.scoreA;"
+    },
+    {
+      "type": "removed",
+      "line": 336,
+      "content": "          m.predictedScoreB = pred.scoreB;"
+    },
+    {
+      "type": "removed",
+      "line": 337,
+      "content": "          m.predictionConfidence = pred.confidence;"
+    },
+    {
+      "type": "removed",
+      "line": 338,
+      "content": "          m.winner = pred.winner;"
+    },
+    {
+      "type": "removed",
+      "line": 339,
+      "content": "          m.scoreA = pred.scoreA;"
+    },
+    {
+      "type": "removed",
+      "line": 340,
+      "content": "          m.scoreB = pred.scoreB;"
+    },
+    {
+      "type": "removed",
+      "line": 341,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 342,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 343,
+      "content": "        // Propagate winner to next match"
+    },
+    {
+      "type": "removed",
+      "line": 344,
+      "content": "        if (m.winner && m.nextMatchId) {"
+    },
+    {
+      "type": "removed",
+      "line": 345,
+      "content": "          const nextMatch = hybridMap[m.nextMatchId];"
+    },
+    {
+      "type": "removed",
+      "line": 346,
+      "content": "          if (nextMatch) {"
+    },
+    {
+      "type": "removed",
+      "line": 347,
+      "content": "            nextMatch[m.nextMatchSlot] = m.winner;"
+    },
+    {
+      "type": "removed",
+      "line": 348,
+      "content": "            nextMatch[m.nextMatchSlot + 'Code'] = getCC(m.winner);"
+    },
+    {
+      "type": "removed",
+      "line": 349,
+      "content": "          }"
+    },
+    {
+      "type": "removed",
+      "line": 350,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 351,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 352,
+      "content": "        // Propagate losers to 3rd place if Semi-Final"
+    },
+    {
+      "type": "removed",
+      "line": 353,
+      "content": "        if (m.winner && m.round === 'sf') {"
+    },
+    {
+      "type": "removed",
+      "line": 354,
+      "content": "          const thirdPlace = hybridMap['third_place'];"
+    },
+    {
+      "type": "removed",
+      "line": 355,
+      "content": "          if (thirdPlace) {"
+    },
+    {
+      "type": "removed",
+      "line": 356,
+      "content": "            const loser = m.winner === m.teamA ? m.teamB : m.teamA;"
+    },
+    {
+      "type": "removed",
+      "line": 357,
+      "content": "            const slot = m.matchNumber === 0 ? 'teamA' : 'teamB';"
+    },
+    {
+      "type": "removed",
+      "line": 358,
+      "content": "            thirdPlace[slot] = loser;"
+    },
+    {
+      "type": "removed",
+      "line": 359,
+      "content": "            thirdPlace[slot + 'Code'] = getCC(loser);"
+    },
+    {
+      "type": "removed",
+      "line": 360,
+      "content": "          }"
+    },
+    {
+      "type": "removed",
+      "line": 361,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 362,
+      "content": "      });"
+    },
+    {
+      "type": "removed",
+      "line": 363,
+      "content": "    });"
+    },
+    {
+      "type": "removed",
+      "line": 364,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 365,
+      "content": "    // Calculate prediction for 3rd place"
+    },
+    {
+      "type": "removed",
+      "line": 366,
+      "content": "    const thirdPlace = hybridMap['third_place'];"
+    },
+    {
+      "type": "removed",
+      "line": 367,
+      "content": "    if (thirdPlace && thirdPlace.teamA && thirdPlace.teamB) {"
+    },
+    {
+      "type": "removed",
+      "line": 368,
+      "content": "      const pred = calculatePrediction(thirdPlace.teamA, thirdPlace.teamB);"
+    },
+    {
+      "type": "removed",
+      "line": 369,
+      "content": "      thirdPlace.predictedWinner = pred.winner;"
+    },
+    {
+      "type": "removed",
+      "line": 370,
+      "content": "      thirdPlace.predictedScoreA = pred.scoreA;"
+    },
+    {
+      "type": "removed",
+      "line": 371,
+      "content": "      thirdPlace.predictedScoreB = pred.scoreB;"
+    },
+    {
+      "type": "removed",
+      "line": 372,
+      "content": "      thirdPlace.predictionConfidence = pred.confidence;"
+    },
+    {
+      "type": "removed",
+      "line": 373,
+      "content": "      thirdPlace.winner = pred.winner;"
+    },
+    {
+      "type": "removed",
+      "line": 374,
+      "content": "      thirdPlace.scoreA = pred.scoreA;"
+    },
+    {
+      "type": "removed",
+      "line": 375,
+      "content": "      thirdPlace.scoreB = pred.scoreB;"
+    },
+    {
+      "type": "removed",
+      "line": 376,
+      "content": "      thirdPlace.status = 'predicted';"
+    },
+    {
+      "type": "removed",
+      "line": 377,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 378,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 379,
+      "content": "    return Object.values(hybridMap);"
+    },
+    {
+      "type": "removed",
+      "line": 380,
+      "content": "  }, [actualBracket]);"
+    },
+    {
+      "type": "removed",
+      "line": 381,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 382,
+      "content": "  // Derive meta counts directly from the actual bracket"
+    },
+    {
+      "type": "removed",
+      "line": 383,
+      "content": "  const completedMatches = actualBracket.filter(m => m.status === 'finished').length;"
+    },
+    {
+      "type": "removed",
+      "line": 384,
+      "content": "  const totalMatches = actualBracket.length;"
+    },
+    {
+      "type": "removed",
+      "line": 385,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 386,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 387,
+      "content": "    <div style={{ background: 'var(--bg-secondary)', minHeight: '100vh' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 388,
+      "content": "      {/* Page header */}"
+    },
+    {
+      "type": "removed",
+      "line": 389,
+      "content": "      <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 390,
+      "content": "        background: 'linear-gradient(135deg, #040d1a, #003366)',"
+    },
+    {
+      "type": "removed",
+      "line": 391,
+      "content": "        padding: '36px 24px 28px',"
+    },
+    {
+      "type": "removed",
+      "line": 392,
+      "content": "        borderBottom: '1px solid rgba(255,215,0,0.15)',"
+    },
+    {
+      "type": "removed",
+      "line": 393,
+      "content": "      }}>"
+    },
+    {
+      "type": "removed",
+      "line": 394,
+      "content": "        <div style={{ maxWidth: '1400px', margin: '0 auto' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 395,
+      "content": "          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 396,
+      "content": "            <h1 style={{ fontSize: '32px', fontWeight: 900, color: 'white', letterSpacing: '-0.02em', margin: 0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 397,
+      "content": "              <span className=\"text-gradient-gold\">Tournament Bracket</span>"
+    },
+    {
+      "type": "removed",
+      "line": 398,
+      "content": "            </h1>"
+    },
+    {
+      "type": "removed",
+      "line": 399,
+      "content": "            {hasLiveMatches && ("
+    },
+    {
+      "type": "removed",
+      "line": 400,
+      "content": "              <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 401,
+      "content": "                display: 'inline-flex', alignItems: 'center', gap: '4px',"
+    },
+    {
+      "type": "removed",
+      "line": 402,
+      "content": "                fontSize: '10px', fontWeight: 800, color: '#FF4444',"
+    },
+    {
+      "type": "removed",
+      "line": 403,
+      "content": "                background: 'rgba(255,68,68,0.12)', border: '1px solid rgba(255,68,68,0.3)',"
+    },
+    {
+      "type": "removed",
+      "line": 404,
+      "content": "                padding: '3px 10px', borderRadius: '20px',"
+    },
+    {
+      "type": "removed",
+      "line": 405,
+      "content": "              }}>"
+    },
+    {
+      "type": "removed",
+      "line": 406,
+      "content": "                <span className=\"animate-live\" style={{"
+    },
+    {
+      "type": "removed",
+      "line": 407,
+      "content": "                  width: '6px', height: '6px', borderRadius: '50%', background: '#FF4444',"
+    },
+    {
+      "type": "removed",
+      "line": 408,
+      "content": "                }} />"
+    },
+    {
+      "type": "removed",
+      "line": 409,
+      "content": "                LIVE MATCHES"
+    },
+    {
+      "type": "removed",
+      "line": 410,
+      "content": "              </span>"
+    },
+    {
+      "type": "removed",
+      "line": 411,
+      "content": "            )}"
+    },
+    {
+      "type": "removed",
+      "line": 412,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 413,
+      "content": "          <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '14px', margin: 0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 414,
+      "content": "            {completedMatches} of {totalMatches} matches completed"
+    },
+    {
+      "type": "removed",
+      "line": 415,
+      "content": "          </p>"
+    },
+    {
+      "type": "removed",
+      "line": 416,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 417,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 418,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 419,
+      "content": "      <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '24px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 420,
+      "content": "        {/* Main content: Bracket Only */}"
+    },
+    {
+      "type": "removed",
+      "line": 421,
+      "content": "        <div style={{ display: 'flex', flexDirection: 'column', gap: '48px', minWidth: 0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 422,
+      "content": "          <TournamentBracket"
+    },
+    {
+      "type": "removed",
+      "line": 423,
+      "content": "            bracket={actualBracket}"
+    },
+    {
+      "type": "removed",
+      "line": 424,
+      "content": "            isActual={true}"
+    },
+    {
+      "type": "removed",
+      "line": 425,
+      "content": "            title=\"Actual Tournament Results\""
+    },
+    {
+      "type": "removed",
+      "line": 426,
+      "content": "            isAIProjections={false}"
+    },
+    {
+      "type": "removed",
+      "line": 427,
+      "content": "          />"
+    },
+    {
+      "type": "removed",
+      "line": 428,
+      "content": "          <TournamentBracket"
+    },
+    {
+      "type": "removed",
+      "line": 429,
+      "content": "            bracket={predictedBracket}"
+    },
+    {
+      "type": "removed",
+      "line": 430,
+      "content": "            isActual={false}"
+    },
+    {
+      "type": "removed",
+      "line": 431,
+      "content": "            title=\"AI Future Predictions\""
+    },
+    {
+      "type": "removed",
+      "line": 432,
+      "content": "            isAIProjections={true}"
+    },
+    {
+      "type": "removed",
+      "line": 433,
+      "content": "          />"
+    },
+    {
+      "type": "removed",
+      "line": 434,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 435,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 436,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 437,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 438,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 438,
+    "added": 0,
+    "removed": 436,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

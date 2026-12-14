@@ -1,0 +1,668 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\MatchdayChat.jsx",
+  "timestamp": 1795008715.4100726,
+  "summary": "Migrated `MatchdayChat.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 12,
+    "module": "fifa_2026_wc_prediction.frontend.src.MatchdayChat",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\MatchdayChat.jsx",
+    "lines_of_code": 110,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "MatchdayChat\n------------\nReal-time group chat for everyone watching, powered by CometChat's\nembeddable widget in guest mode \u2014 nobody has to sign up to chat.\n\nONE-TIME SETUP (do this before using the component):\n1. Create a free account at https://app.cometchat.com\n2. Create an App -> copy the App ID, Region, and Auth Key.\n3. In the dashboard, go to Groups -> Create Group:\n- GUID: wc2026-matchday   (must match GROUP_ID below)\n- Type: Public\n4. Add to your Vite project's .env (not committed to git):\nVITE_COMETCHAT_APP_ID=xxxxx\nVITE_COMETCHAT_REGION=us        // or eu / in, whatever your app uses\nVITE_COMETCHAT_AUTH_KEY=xxxxx",
+      "comments": [
+        "/**",
+        "* MatchdayChat",
+        "* ------------",
+        "* Real-time group chat for everyone watching, powered by CometChat's",
+        "* embeddable widget in guest mode \u2014 nobody has to sign up to chat.",
+        "*",
+        "* ONE-TIME SETUP (do this before using the component):",
+        "* 1. Create a free account at https://app.cometchat.com",
+        "* 2. Create an App -> copy the App ID, Region, and Auth Key.",
+        "* 3. In the dashboard, go to Groups -> Create Group:",
+        "*      - GUID: wc2026-matchday   (must match GROUP_ID below)",
+        "*      - Type: Public",
+        "* 4. Add to your Vite project's .env (not committed to git):",
+        "*      VITE_COMETCHAT_APP_ID=xxxxx",
+        "*      VITE_COMETCHAT_REGION=us        // or eu / in, whatever your app uses",
+        "*      VITE_COMETCHAT_AUTH_KEY=xxxxx",
+        "*/"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\MatchdayChat.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\MatchdayChat.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\MatchdayChat.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 114.66,
+      "new_time_ms": 53.34,
+      "change_pct": -53.48,
+      "regression": false,
+      "details": "Performance within acceptable range (-53.5%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import React, { useEffect, useRef, useState } from \"react\";",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": " * MatchdayChat"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": " * ------------"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": " * Real-time group chat for everyone watching, powered by CometChat's"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": " * embeddable widget in guest mode \u2014 nobody has to sign up to chat."
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": " *"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": " * ONE-TIME SETUP (do this before using the component):"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": " * 1. Create a free account at https://app.cometchat.com"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": " * 2. Create an App -> copy the App ID, Region, and Auth Key."
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": " * 3. In the dashboard, go to Groups -> Create Group:"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": " *      - GUID: wc2026-matchday   (must match GROUP_ID below)"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": " *      - Type: Public"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": " * 4. Add to your Vite project's .env (not committed to git):"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": " *      VITE_COMETCHAT_APP_ID=xxxxx"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": " *      VITE_COMETCHAT_REGION=us        // or eu / in, whatever your app uses"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": " *      VITE_COMETCHAT_AUTH_KEY=xxxxx"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "const GROUP_ID = \"wc2026-matchday\";"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "const SCRIPT_SRC = \"https://cdn.jsdelivr.net/npm/@cometchat/chat-embed@1.x.x/dist/main.js\";"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "let scriptPromise = null;"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "function loadCometChatScript() {"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "  if (scriptPromise) return scriptPromise;"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "  scriptPromise = new Promise((resolve, reject) => {"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "    if (window.CometChatApp) return resolve();"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "    const script = document.createElement(\"script\");"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "    script.src = SCRIPT_SRC;"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "    script.defer = true;"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "    script.onload = () => resolve();"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "    script.onerror = reject;"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "    document.head.appendChild(script);"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "  });"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "  return scriptPromise;"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "export default function MatchdayChat() {"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "  const bootedRef = useRef(false);"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "  const [hasCredentials, setHasCredentials] = useState(true);"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "  useEffect(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "    const appID = import.meta.env.VITE_COMETCHAT_APP_ID;"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "    const region = import.meta.env.VITE_COMETCHAT_REGION;"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "    const authKey = import.meta.env.VITE_COMETCHAT_AUTH_KEY;"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "    if (!appID || !region || !authKey) {"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "      setHasCredentials(false);"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "      return;"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "    if (bootedRef.current) return; // guard against double-mount in dev/StrictMode"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "    bootedRef.current = true;"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "    loadCometChatScript().then(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "      window.CometChatApp.CometChatAuth.start({"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "        appID,"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "        region,"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "        authKey,"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "        mode: \"guest\","
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "        user: { name: `Fan${Math.floor(Math.random() * 10000)}` },"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "        mount: \"#cometChatMount\","
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "        width: \"100%\","
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "        height: \"480px\","
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "        isDocked: false, // embedded inline, not a floating launcher icon"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "        chatType: \"group\","
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "        defaultChatID: GROUP_ID,"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "        autoOpenFirstItem: true,"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "      });"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "    }).catch((err) => {"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "      console.error(\"CometChat failed to load\", err);"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "    });"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "  }, []);"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "  if (!hasCredentials) {"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "    return ("
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "      <div className=\"rounded-xl overflow-hidden border border-stone-850 bg-[#151619] p-6 text-center space-y-4 shadow-lg\">"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "        <div className=\"w-12 h-12 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-400 mx-auto font-bold text-lg\">"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "          \ud83d\udcac"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "        <div>"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "          <h4 className=\"font-semibold text-stone-200 text-sm\">Real-time CometChat Lobby</h4>"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "          <p className=\"text-xs text-stone-500 max-w-xs mx-auto mt-1 leading-normal\">"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "            To enable the live embeddable guest chat, configure your CometChat credentials in your Vite environment variables."
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "          </p>"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "        <div className=\"bg-[#0c0d0e] p-3 rounded-lg text-left font-mono text-[10px] text-stone-400 space-y-1 max-w-xs mx-auto border border-stone-850\">"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "          <div># Set in .env file:</div>"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "          <div>VITE_COMETCHAT_APP_ID=your_id</div>"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "          <div>VITE_COMETCHAT_REGION=your_region</div>"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "          <div>VITE_COMETCHAT_AUTH_KEY=your_key</div>"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "    <div className=\"rounded-xl overflow-hidden border border-stone-850 bg-[#151619] shadow-lg\">"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "      <div className=\"px-3 py-2 border-b border-stone-850 bg-[#18191c]/60\">"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "        <span className=\"text-xs font-semibold uppercase tracking-wider text-stone-300\">"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "          Matchday chat"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "        </span>"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "      <div id=\"cometChatMount\" />"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 110,
+    "added": 0,
+    "removed": 108,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

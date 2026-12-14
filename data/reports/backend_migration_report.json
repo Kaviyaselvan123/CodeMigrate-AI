@@ -1,11 +1,11 @@
 {
-  "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
-  "timestamp": 1788771587.0460467,
+  "filepath": "C:\\Users\\Karunakaran\\AppData\\Local\\Temp\\pytest-of-Karunakaran\\pytest-0\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+  "timestamp": 1797223894.65942,
   "summary": "Migrated `backend.py`: 1 transforms via rule engine (high confidence); tests \u2717 failed; 0 security finding(s) \u2014 confidence: high",
   "plan": {
     "order": 2,
     "module": "backend",
-    "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+    "filepath": "C:\\Users\\Karunakaran\\AppData\\Local\\Temp\\pytest-of-Karunakaran\\pytest-0\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
     "lines_of_code": 1,
     "depends_on": [],
     "depended_by": [],
@@ -46,7 +46,7 @@
     "doc_updated": false
   },
   "test_results": {
-    "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+    "filepath": "C:\\Users\\Karunakaran\\AppData\\Local\\Temp\\pytest-of-Karunakaran\\pytest-0\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
     "all_passed": false,
     "failures": [
       "DIFFERENTIAL: Old and new code produce different outputs",
@@ -62,7 +62,7 @@
       "execution_error": ""
     },
     "security": {
-      "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-29\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
+      "filepath": "C:\\Users\\Karunakaran\\AppData\\Local\\Temp\\pytest-of-Karunakaran\\pytest-0\\test_per_file_adapter_selectio0\\mixed_src\\backend.py",
       "passed": true,
       "summary": {
         "critical": 0,
@@ -74,11 +74,11 @@
       "findings": []
     },
     "benchmark": {
-      "old_time_ms": 1513.48,
-      "new_time_ms": 1523.45,
-      "change_pct": 0.66,
+      "old_time_ms": 147.88,
+      "new_time_ms": 74.61,
+      "change_pct": -49.55,
       "regression": false,
-      "details": "Performance within acceptable range (+0.7%)"
+      "details": "Performance within acceptable range (-49.5%)"
     },
     "test_suite": {
       "passed": false,
@@ -102,7 +102,7 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 7,
+      "times_applied": 8,
       "timestamp": 1788541125.8574073
     },
     {
@@ -114,44 +114,44 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 7,
+      "times_applied": 8,
       "timestamp": 1788540525.5068958
     },
     {
-      "record_id": "kr_0_1788257549",
+      "record_id": "kr_16_1795008690",
       "error_type": "migration_failure",
-      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs']",
-      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, basestring):\n        raise TypeError, \"Expected a string\"\n",
-      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, str):\n        raise TypeError(\"Expected a string\")\n    pri",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "import React, { useState, useEffect, useMemo, useCallback } from \"react\";\nimport { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, CartesianGrid, Tooltip } from \"recharts\";\nimport { Radio, Check, X, Clock, Trophy } from \"lucide-react\";\n\n/**\n * LiveScoresDashboard\n * --------------------\n * Drop th",
+      "fix_applied": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration\n# Original code has been updated to modern syntax",
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 1,
-      "timestamp": 1788257549.529678
+      "times_applied": 42,
+      "timestamp": 1795008690.669412
     },
     {
-      "record_id": "kr_1_1788257593",
+      "record_id": "kr_4_1788332753",
       "error_type": "migration_failure",
-      "error_pattern": "['SECURITY: 0 critical, 3 high severity findings']",
-      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
-      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Calculator Module (Python 2 style)\nDemonstrates various Python 2 patterns that need migration.\n\"\"\"\n\nimport string\nimport sys\n\n\nclass Calculator:\n    \"\"\"A simple calculator with Python 2 patterns.\"\"\"\n    \n    def __init__(self, name=\"Calculator\"):\n        self.name ",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Calculator Module (Python 2 style)\nDemonstrates various Python 2 patterns that need migration.\n\"\"\"\n\nimport string\nimport sys\n\n\nclass Calculator:\n    \"\"\"A simple calculator with Python 2 patterns.\"\"\"\n    \n    def __init__(self, name=\"Calculator\"):\n        self.name ",
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 1,
-      "timestamp": 1788257593.1919627
+      "times_applied": 6,
+      "timestamp": 1788332753.2524288
     },
     {
-      "record_id": "kr_2_1788315107",
+      "record_id": "kr_5_1788332816",
       "error_type": "migration_failure",
-      "error_pattern": "['PERFORMANCE: 1210.6% regression detected', 'TEST_SUITE: Generated tests failed']",
-      "context": "/**\n * main.js\n * A standard template demonstrating essential JavaScript fundamentals.\n */\n\n// 1. Variables and Data Types\nconst applicationName = \"JS Starter Kit\";\nlet userCount = 0;\nlet isActive = true;\n\n// 2. Objects and Arrays\nconst defaultUser = {\n    username: \"GuestPlayer\",\n    score: 100,\n  ",
-      "fix_applied": "import React, { useState, useEffect, useCallback } from 'react';\n\nfunction AppStarterKit() {\n    // 1. Variables and Data Types\n    // applicationName, defaultUser, and colors are constants and do not change,\n    // so they are defined directly or as constants within the component.\n    const applica",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Data Processor (Python 2 style)\nProcesses CSV-like data using Python 2 patterns.\nImports from calculator and string_utils to demonstrate dependencies.\n\"\"\"\n\nimport csv\nimport sys\nfrom calculator import Calculator\nfrom string_utils import truncate_string, capitalize_",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Data Processor (Python 2 style)\nProcesses CSV-like data using Python 2 patterns.\nImports from calculator and string_utils to demonstrate dependencies.\n\"\"\"\n\nimport csv\nimport sys\nfrom calculator import Calculator\nfrom string_utils import truncate_string, capitalize_",
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 1,
-      "timestamp": 1788315107.297841
+      "times_applied": 6,
+      "timestamp": 1788332816.1376936
     }
   ],
   "diff": [

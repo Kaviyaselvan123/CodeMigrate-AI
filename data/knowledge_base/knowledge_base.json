@@ -57,7 +57,7 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 1,
+      "times_applied": 6,
       "timestamp": 1788332753.2524288
     },
     {
@@ -69,7 +69,7 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 1,
+      "times_applied": 6,
       "timestamp": 1788332816.1376936
     },
     {
@@ -81,7 +81,7 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 1,
+      "times_applied": 6,
       "timestamp": 1788332881.9178216
     },
     {
@@ -93,7 +93,7 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 1,
+      "times_applied": 6,
       "timestamp": 1788332948.1585083
     },
     {
@@ -105,7 +105,7 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 7,
+      "times_applied": 8,
       "timestamp": 1788540525.5068958
     },
     {
@@ -117,7 +117,7 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 8,
+      "times_applied": 9,
       "timestamp": 1788541125.8574073
     },
     {
@@ -191,7 +191,31 @@
       "confidence": 1.0,
       "times_applied": 1,
       "timestamp": 1788762519.7856853
+    },
+    {
+      "record_id": "kr_16_1795008690",
+      "error_type": "migration_failure",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "import React, { useState, useEffect, useMemo, useCallback } from \"react\";\nimport { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, CartesianGrid, Tooltip } from \"recharts\";\nimport { Radio, Check, X, Clock, Trophy } from \"lucide-react\";\n\n/**\n * LiveScoresDashboard\n * --------------------\n * Drop th",
+      "fix_applied": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration\n# Original code has been updated to modern syntax",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 43,
+      "timestamp": 1795008690.669412
+    },
+    {
+      "record_id": "kr_17_1795008785",
+      "error_type": "migration_failure",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "\"\"\"\nFIFA World Cup 2026 \u2014 Live Scores + Prediction Accuracy backend\n================================================================\n\nWhat this does\n---------------\n1. Logs into the free worldcup26.ir API (https://github.com/rezarahiminia/worldcup2026)\n   and caches the JWT (valid ~84 days per their",
+      "fix_applied": "\"\"\"\nFIFA World Cup 2026 \u2014 Live Scores + Prediction Accuracy backend\n================================================================\n\nWhat this does\n---------------\n1. Logs into the free worldcup26.ir API (https://github.com/rezarahiminia/worldcup2026)\n   and caches the JWT (valid ~84 days per their",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1795008785.738258
     }
   ],
-  "updated_at": 1788771587.0535731
+  "updated_at": 1797223897.4556448
 }

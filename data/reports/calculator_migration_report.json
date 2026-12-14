@@ -1,11 +1,11 @@
 {
-  "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-27\\test_single_file_folder_migrat0\\single_src\\calculator.py",
-  "timestamp": 1788761202.1902997,
+  "filepath": "C:\\Users\\Karunakaran\\AppData\\Local\\Temp\\pytest-of-Karunakaran\\pytest-0\\test_single_file_folder_migrat0\\single_src\\calculator.py",
+  "timestamp": 1797223891.8367734,
   "summary": "Migrated `calculator.py`: 1 transforms via rule engine (high confidence); tests \u2717 failed; 0 security finding(s) \u2014 confidence: high",
   "plan": {
     "order": 1,
     "module": "calculator",
-    "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-27\\test_single_file_folder_migrat0\\single_src\\calculator.py",
+    "filepath": "C:\\Users\\Karunakaran\\AppData\\Local\\Temp\\pytest-of-Karunakaran\\pytest-0\\test_single_file_folder_migrat0\\single_src\\calculator.py",
     "lines_of_code": 4,
     "depends_on": [],
     "depended_by": [],
@@ -48,7 +48,7 @@
     "doc_updated": false
   },
   "test_results": {
-    "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-27\\test_single_file_folder_migrat0\\single_src\\calculator.py",
+    "filepath": "C:\\Users\\Karunakaran\\AppData\\Local\\Temp\\pytest-of-Karunakaran\\pytest-0\\test_single_file_folder_migrat0\\single_src\\calculator.py",
     "all_passed": false,
     "failures": [
       "TEST_SUITE: Generated tests failed"
@@ -61,7 +61,7 @@
       "execution_error": ""
     },
     "security": {
-      "filepath": "C:\\Users\\kaviy\\AppData\\Local\\Temp\\pytest-of-kaviy\\pytest-27\\test_single_file_folder_migrat0\\single_src\\calculator.py",
+      "filepath": "C:\\Users\\Karunakaran\\AppData\\Local\\Temp\\pytest-of-Karunakaran\\pytest-0\\test_single_file_folder_migrat0\\single_src\\calculator.py",
       "passed": true,
       "summary": {
         "critical": 0,
@@ -73,11 +73,11 @@
       "findings": []
     },
     "benchmark": {
-      "old_time_ms": 1591.21,
-      "new_time_ms": 1598.45,
-      "change_pct": 0.46,
+      "old_time_ms": 150.29,
+      "new_time_ms": 72.48,
+      "change_pct": -51.77,
       "regression": false,
-      "details": "Performance within acceptable range (+0.5%)"
+      "details": "Performance within acceptable range (-51.8%)"
     },
     "test_suite": {
       "passed": false,
@@ -101,7 +101,7 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 6,
+      "times_applied": 7,
       "timestamp": 1788540525.5068958
     },
     {
@@ -113,20 +113,8 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 1,
+      "times_applied": 6,
       "timestamp": 1788332753.2524288
-    },
-    {
-      "record_id": "kr_0_1788257549",
-      "error_type": "migration_failure",
-      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs']",
-      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, basestring):\n        raise TypeError, \"Expected a string\"\n",
-      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, str):\n        raise TypeError(\"Expected a string\")\n    pri",
-      "rule_or_agent": "llm",
-      "migration_type": "python2to3",
-      "confidence": 1.0,
-      "times_applied": 1,
-      "timestamp": 1788257549.529678
     },
     {
       "record_id": "kr_6_1788332881",
@@ -137,20 +125,32 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 1,
+      "times_applied": 6,
       "timestamp": 1788332881.9178216
     },
     {
-      "record_id": "kr_9_1788541125",
+      "record_id": "kr_5_1788332816",
       "error_type": "migration_failure",
-      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs', 'TEST_SUITE: Generated tests failed']",
-      "context": "print 'Server running'\n",
-      "fix_applied": "print('Server running')\n",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Data Processor (Python 2 style)\nProcesses CSV-like data using Python 2 patterns.\nImports from calculator and string_utils to demonstrate dependencies.\n\"\"\"\n\nimport csv\nimport sys\nfrom calculator import Calculator\nfrom string_utils import truncate_string, capitalize_",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Data Processor (Python 2 style)\nProcesses CSV-like data using Python 2 patterns.\nImports from calculator and string_utils to demonstrate dependencies.\n\"\"\"\n\nimport csv\nimport sys\nfrom calculator import Calculator\nfrom string_utils import truncate_string, capitalize_",
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 5,
-      "timestamp": 1788541125.8574073
+      "times_applied": 6,
+      "timestamp": 1788332816.1376936
+    },
+    {
+      "record_id": "kr_7_1788332948",
+      "error_type": "migration_failure",
+      "error_pattern": "['SECURITY: 0 critical, 3 high severity findings', 'TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 6,
+      "timestamp": 1788332948.1585083
     }
   ],
   "diff": [

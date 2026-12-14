@@ -1,0 +1,2475 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\TournamentBracket.jsx",
+  "timestamp": 1795008733.4764178,
+  "summary": "Migrated `TournamentBracket.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 21,
+    "module": "fifa_2026_wc_prediction.frontend.src.components.TournamentBracket",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\TournamentBracket.jsx",
+    "lines_of_code": 469,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "TournamentBracket \u2014 Interactive 48-team knockout bracket\n==========================================================\n\nRenders a horizontally scrollable bracket:\nR32 (16 matches) \u2192 R16 (8) \u2192 QF (4) \u2192 SF (2) \u2192 Final (1)\n+ 3rd Place Play-off below the SF column\n\nConnecting lines are drawn via CSS pseudo-elements and are\ncomputed dynamically based on match positions in each round.",
+      "comments": [
+        "/**",
+        "* TournamentBracket \u2014 Interactive 48-team knockout bracket",
+        "* ==========================================================",
+        "*",
+        "* Renders a horizontally scrollable bracket:",
+        "*   R32 (16 matches) \u2192 R16 (8) \u2192 QF (4) \u2192 SF (2) \u2192 Final (1)",
+        "*   + 3rd Place Play-off below the SF column",
+        "*",
+        "* Connecting lines are drawn via CSS pseudo-elements and are",
+        "* computed dynamically based on match positions in each round.",
+        "*/",
+        "/**",
+        "* Compute the vertical spacing and padding for each round",
+        "*/",
+        "// Group matches by round",
+        "// Compute the 3rd Place match dynamically based on Semi-Final results",
+        "// For the SF losers label when they're not yet determined",
+        "/**",
+        "* BracketConnectors \u2014 CSS-generated lines connecting adjacent rounds.",
+        "*/"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\components\\TournamentBracket.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "top",
+          "is_definition": false
+        },
+        {
+          "table": "bottom",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\TournamentBracket.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\TournamentBracket.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 82.9,
+      "new_time_ms": 59.61,
+      "change_pct": -28.1,
+      "regression": false,
+      "details": "Performance within acceptable range (-28.1%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "/**",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": " * TournamentBracket \u2014 Interactive 48-team knockout bracket",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": " * =========================================================="
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": " * "
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": " * Renders a horizontally scrollable bracket:"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": " *   R32 (16 matches) \u2192 R16 (8) \u2192 QF (4) \u2192 SF (2) \u2192 Final (1)"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": " *   + 3rd Place Play-off below the SF column"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": " * "
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": " * Connecting lines are drawn via CSS pseudo-elements and are"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": " * computed dynamically based on match positions in each round."
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "import React, { useMemo } from 'react';"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "import MatchNode from './MatchNode.jsx';"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "const ROUND_LABELS = {"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "  r32: 'Round of 32',"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "  r16: 'Round of 16',"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "  qf: 'Quarter-Finals',"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "  sf: 'Semi-Finals',"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "  final: 'Final',"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "  third_place: '3rd Place',"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "const ROUND_ORDER = ['r16', 'qf', 'sf', 'final'];"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "const TEAM_RATINGS = {"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "  \"Argentina\": 1773.9,"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "  \"France\": 1759.5,"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "  \"Brazil\": 1744.3,"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "  \"England\": 1728.8,"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "  \"Spain\": 1720.6,"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "  \"Germany\": 1710.2,"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "  \"Netherlands\": 1694.7,"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "  \"Portugal\": 1693.5,"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "  \"Belgium\": 1680.4,"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "  \"Colombia\": 1678.2,"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "  \"Italy\": 1672.1,"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "  \"Croatia\": 1660.8,"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "  \"Uruguay\": 1656.3,"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "  \"Mexico\": 1643.7,"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "  \"USA\": 1640.5,"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "  \"United States\": 1640.5,"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "  \"Switzerland\": 1635.2,"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "  \"Denmark\": 1630.8,"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "  \"Japan\": 1625.4,"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "  \"Morocco\": 1620.1,"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "  \"Senegal\": 1612.6,"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "  \"South Korea\": 1605.3,"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "  \"Australia\": 1598.7,"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "  \"Ecuador\": 1592.4,"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "  \"Canada\": 1588.1,"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "  \"Turkey\": 1585.6,"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "  \"Egypt\": 1580.2,"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "  \"Saudi Arabia\": 1575.8,"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "  \"Tunisia\": 1570.3,"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "  \"Ghana\": 1565.9,"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "  \"Norway\": 1560.4,"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "  \"Sweden\": 1555.1,"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "  \"Paraguay\": 1550.7,"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "  \"Algeria\": 1546.3,"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "  \"Panama\": 1541.8,"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "  \"Cape Verde\": 1537.4,"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "  \"Bosnia and Herzegovina\": 1533.0,"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "  \"DR Congo\": 1528.6,"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "  \"Ivory Coast\": 1524.2,"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "  \"Wales\": 1519.8,"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "  \"Austria\": 1515.4,"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "  \"Serbia\": 1510.9,"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "  \"Peru\": 1506.5,"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "  \"Chile\": 1502.1,"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "  \"Cameroon\": 1497.7,"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "  \"Nigeria\": 1493.3,"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "  \"Qatar\": 1488.9,"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "  \"Iran\": 1484.5,"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "  \"IR Iran\": 1484.5,"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "  \"Costa Rica\": 1480.1,"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "function getTeamRating(teamName) {"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "  if (!teamName) return 1500;"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "  return TEAM_RATINGS[teamName] || 1500;"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "function predictMatch(teamA, teamB) {"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "  if (!teamA || !teamB) return { predictedWinner: null, predictionConfidence: 0 };"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "  const rA = getTeamRating(teamA);"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "  const rB = getTeamRating(teamB);"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "  const probA = 1 / (1 + Math.pow(10, -(rA - rB) / 400));"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "  const predictedWinner = probA >= 0.5 ? teamA : teamB;"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "  const confidence = Math.round((probA >= 0.5 ? probA : (1 - probA)) * 100);"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "  return { predictedWinner, predictionConfidence: confidence };"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": " * Compute the vertical spacing and padding for each round"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "function getRoundSpacing(round, matchCount) {"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "  switch (round) {"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "    case 'r16': return { gap: 8, topPad: 0 };"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "    case 'qf': return { gap: 136, topPad: 64 };"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "    case 'sf': return { gap: 392, topPad: 192 };"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "    case 'final': return { gap: 0, topPad: 448 };"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "    default: return { gap: 8, topPad: 0 };"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "export default function TournamentBracket({"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "  bracket = [],"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "  isActual = false,"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "  title = \"\ud83c\udfc6 Tournament Bracket\","
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "  isAIProjections = false,"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "}) {"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "  // Group matches by round"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "  const roundGroups = useMemo(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "    const groups = {};"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "    for (const round of ROUND_ORDER) {"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "      groups[round] = bracket"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "        .filter(m => m.round === round)"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "        .sort((a, b) => a.matchNumber - b.matchNumber);"
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "    return groups;"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "  }, [bracket]);"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "  // Compute the 3rd Place match dynamically based on Semi-Final results"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "  const thirdPlaceMatch = useMemo(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "    const sfMatches = roundGroups.sf || [];"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "    const sf0 = sfMatches[0];"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "    const sf1 = sfMatches[1];"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "    let teamA = null;"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "    let teamACode = null;"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "    let teamB = null;"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "    let teamBCode = null;"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "    if (isActual) {"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "      if (sf0) {"
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "        if (sf0.winner) {"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "          teamA = sf0.winner === sf0.teamA ? sf0.teamB : sf0.teamA;"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "          teamACode = sf0.winner === sf0.teamA ? sf0.teamBCode : sf0.teamACode;"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "        } else if (sf0.status === 'finished' && sf0.scoreA !== null && sf0.scoreB !== null) {"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "          teamA = sf0.scoreA < sf0.scoreB ? sf0.teamA : sf0.teamB;"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": "          teamACode = sf0.scoreA < sf0.scoreB ? sf0.teamACode : sf0.teamBCode;"
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "      if (sf1) {"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "        if (sf1.winner) {"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "          teamB = sf1.winner === sf1.teamA ? sf1.teamB : sf1.teamA;"
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "          teamBCode = sf1.winner === sf1.teamA ? sf1.teamBCode : sf1.teamACode;"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "        } else if (sf1.status === 'finished' && sf1.scoreA !== null && sf1.scoreB !== null) {"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "          teamB = sf1.scoreA < sf1.scoreB ? sf1.teamA : sf1.teamB;"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "          teamBCode = sf1.scoreA < sf1.scoreB ? sf1.teamACode : sf1.teamBCode;"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "    } else {"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "      if (sf0) {"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "        if (sf0.predictedWinner) {"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "          teamA = sf0.predictedWinner === sf0.teamA ? sf0.teamB : sf0.teamA;"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "          teamACode = sf0.predictedWinner === sf0.teamA ? sf0.teamBCode : sf0.teamACode;"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "        } else if (sf0.winner) {"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "          teamA = sf0.winner === sf0.teamA ? sf0.teamB : sf0.teamA;"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "          teamACode = sf0.winner === sf0.teamA ? sf0.teamBCode : sf0.teamACode;"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "      if (sf1) {"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "        if (sf1.predictedWinner) {"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "          teamB = sf1.predictedWinner === sf1.teamA ? sf1.teamB : sf1.teamA;"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "          teamBCode = sf1.predictedWinner === sf1.teamA ? sf1.teamBCode : sf1.teamACode;"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "        } else if (sf1.winner) {"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "          teamB = sf1.winner === sf1.teamA ? sf1.teamB : sf1.teamA;"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "          teamBCode = sf1.winner === sf1.teamA ? sf1.teamBCode : sf1.teamACode;"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "    const existing = bracket.find(m => m.id === 'third_place' || m.round === 'third_place' || m.id === (isActual ? '3rd-place-actual' : '3rd-place-prediction'));"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "    let predictedWinner = existing?.predictedWinner ?? null;"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "    let predictionConfidence = existing?.predictionConfidence ?? 0;"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "    let scoreA = existing?.scoreA ?? null;"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "    let scoreB = existing?.scoreB ?? null;"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": "    if (!isActual && teamA && teamB) {"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": "      const pred = predictMatch(teamA, teamB);"
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "      predictedWinner = pred.predictedWinner;"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "      predictionConfidence = pred.predictionConfidence;"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "      if (scoreA === null || scoreB === null) {"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": "        scoreA = predictedWinner === teamA ? 2 : 1;"
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "        scoreB = predictedWinner === teamB ? 2 : 1;"
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": "    return {"
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": "      id: isActual ? '3rd-place-actual' : '3rd-place-prediction',"
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": "      round: '3rd Place Play-off',"
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": "      teamA,"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": "      teamACode,"
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": "      teamB,"
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": "      teamBCode,"
+    },
+    {
+      "type": "removed",
+      "line": 203,
+      "content": "      status: existing?.status || 'scheduled',"
+    },
+    {
+      "type": "removed",
+      "line": 204,
+      "content": "      scoreA: existing?.scoreA ?? null,"
+    },
+    {
+      "type": "removed",
+      "line": 205,
+      "content": "      scoreB: existing?.scoreB ?? null,"
+    },
+    {
+      "type": "removed",
+      "line": 206,
+      "content": "      winner: existing?.winner ?? null,"
+    },
+    {
+      "type": "removed",
+      "line": 207,
+      "content": "      predictedWinner,"
+    },
+    {
+      "type": "removed",
+      "line": 208,
+      "content": "      predictionConfidence,"
+    },
+    {
+      "type": "removed",
+      "line": 209,
+      "content": "      isThirdPlace: true,"
+    },
+    {
+      "type": "removed",
+      "line": 210,
+      "content": "      isActual,"
+    },
+    {
+      "type": "removed",
+      "line": 211,
+      "content": "      awaitingResults: existing?.awaitingResults ?? (isActual ? true : false),"
+    },
+    {
+      "type": "removed",
+      "line": 212,
+      "content": "      penaltiesA: existing?.penaltiesA ?? null,"
+    },
+    {
+      "type": "removed",
+      "line": 213,
+      "content": "      penaltiesB: existing?.penaltiesB ?? null,"
+    },
+    {
+      "type": "removed",
+      "line": 214,
+      "content": "    };"
+    },
+    {
+      "type": "removed",
+      "line": 215,
+      "content": "  }, [bracket, roundGroups.sf, isActual]);"
+    },
+    {
+      "type": "removed",
+      "line": 216,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 217,
+      "content": "  // For the SF losers label when they're not yet determined"
+    },
+    {
+      "type": "removed",
+      "line": 218,
+      "content": "  const sf0 = roundGroups.sf?.[0];"
+    },
+    {
+      "type": "removed",
+      "line": 219,
+      "content": "  const sf1 = roundGroups.sf?.[1];"
+    },
+    {
+      "type": "removed",
+      "line": 220,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 221,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 222,
+      "content": "    <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 223,
+      "content": "      width: '100%',"
+    },
+    {
+      "type": "removed",
+      "line": 224,
+      "content": "      padding: isAIProjections ? '24px' : '0',"
+    },
+    {
+      "type": "removed",
+      "line": 225,
+      "content": "      borderRadius: isAIProjections ? '16px' : '0',"
+    },
+    {
+      "type": "removed",
+      "line": 226,
+      "content": "      border: isAIProjections ? '1.5px solid rgba(255, 215, 0, 0.3)' : 'none',"
+    },
+    {
+      "type": "removed",
+      "line": 227,
+      "content": "      background: isAIProjections ? 'rgba(255, 215, 0, 0.015)' : 'transparent',"
+    },
+    {
+      "type": "removed",
+      "line": 228,
+      "content": "      boxShadow: isAIProjections ? '0 0 20px rgba(255, 215, 0, 0.05), var(--shadow-sm)' : 'none',"
+    },
+    {
+      "type": "removed",
+      "line": 229,
+      "content": "      boxSizing: 'border-box',"
+    },
+    {
+      "type": "removed",
+      "line": 230,
+      "content": "    }}>"
+    },
+    {
+      "type": "removed",
+      "line": 231,
+      "content": "      {/* Header */}"
+    },
+    {
+      "type": "removed",
+      "line": 232,
+      "content": "      <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 233,
+      "content": "        display: 'flex', alignItems: 'center', gap: '10px',"
+    },
+    {
+      "type": "removed",
+      "line": 234,
+      "content": "        marginBottom: '20px',"
+    },
+    {
+      "type": "removed",
+      "line": 235,
+      "content": "      }}>"
+    },
+    {
+      "type": "removed",
+      "line": 236,
+      "content": "        <h2 className=\"section-title\" style={{ margin: 0, color: isAIProjections ? '#FFD700' : 'inherit' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 237,
+      "content": "          {title}"
+    },
+    {
+      "type": "removed",
+      "line": 238,
+      "content": "        </h2>"
+    },
+    {
+      "type": "removed",
+      "line": 239,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 240,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 241,
+      "content": "      {/* Scrollable bracket container */}"
+    },
+    {
+      "type": "removed",
+      "line": 242,
+      "content": "      <div"
+    },
+    {
+      "type": "removed",
+      "line": 243,
+      "content": "        className=\"bracket-container\""
+    },
+    {
+      "type": "removed",
+      "line": 244,
+      "content": "        style={{"
+    },
+    {
+      "type": "removed",
+      "line": 245,
+      "content": "          overflowX: 'auto',"
+    },
+    {
+      "type": "removed",
+      "line": 246,
+      "content": "          overflowY: 'hidden',"
+    },
+    {
+      "type": "removed",
+      "line": 247,
+      "content": "          WebkitOverflowScrolling: 'touch',"
+    },
+    {
+      "type": "removed",
+      "line": 248,
+      "content": "          paddingBottom: '20px',"
+    },
+    {
+      "type": "removed",
+      "line": 249,
+      "content": "        }}"
+    },
+    {
+      "type": "removed",
+      "line": 250,
+      "content": "      >"
+    },
+    {
+      "type": "removed",
+      "line": 251,
+      "content": "        <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 252,
+      "content": "          display: 'flex',"
+    },
+    {
+      "type": "removed",
+      "line": 253,
+      "content": "          alignItems: 'flex-start',"
+    },
+    {
+      "type": "removed",
+      "line": 254,
+      "content": "          gap: '0',"
+    },
+    {
+      "type": "removed",
+      "line": 255,
+      "content": "          minWidth: 'max-content',"
+    },
+    {
+      "type": "removed",
+      "line": 256,
+      "content": "          position: 'relative',"
+    },
+    {
+      "type": "removed",
+      "line": 257,
+      "content": "        }}>"
+    },
+    {
+      "type": "removed",
+      "line": 258,
+      "content": "          {ROUND_ORDER.map((round) => {"
+    },
+    {
+      "type": "removed",
+      "line": 259,
+      "content": "            const matches = roundGroups[round] || [];"
+    },
+    {
+      "type": "removed",
+      "line": 260,
+      "content": "            const spacing = getRoundSpacing(round, matches.length);"
+    },
+    {
+      "type": "removed",
+      "line": 261,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 262,
+      "content": "            return ("
+    },
+    {
+      "type": "removed",
+      "line": 263,
+      "content": "              <div key={round} className=\"bracket-round\" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 264,
+      "content": "                {/* Sticky round header */}"
+    },
+    {
+      "type": "removed",
+      "line": 265,
+      "content": "                <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 266,
+      "content": "                  position: 'sticky',"
+    },
+    {
+      "type": "removed",
+      "line": 267,
+      "content": "                  top: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 268,
+      "content": "                  zIndex: 10,"
+    },
+    {
+      "type": "removed",
+      "line": 269,
+      "content": "                  background: 'var(--bg-secondary)',"
+    },
+    {
+      "type": "removed",
+      "line": 270,
+      "content": "                  padding: '6px 16px',"
+    },
+    {
+      "type": "removed",
+      "line": 271,
+      "content": "                  borderRadius: '8px',"
+    },
+    {
+      "type": "removed",
+      "line": 272,
+      "content": "                  marginBottom: '16px',"
+    },
+    {
+      "type": "removed",
+      "line": 273,
+      "content": "                  border: '1px solid var(--border)',"
+    },
+    {
+      "type": "removed",
+      "line": 274,
+      "content": "                  whiteSpace: 'nowrap',"
+    },
+    {
+      "type": "removed",
+      "line": 275,
+      "content": "                }}>"
+    },
+    {
+      "type": "removed",
+      "line": 276,
+      "content": "                  <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 277,
+      "content": "                    fontSize: '11px',"
+    },
+    {
+      "type": "removed",
+      "line": 278,
+      "content": "                    fontWeight: 700,"
+    },
+    {
+      "type": "removed",
+      "line": 279,
+      "content": "                    color: round === 'final' ? '#FFD700' : 'var(--text-muted)',"
+    },
+    {
+      "type": "removed",
+      "line": 280,
+      "content": "                    letterSpacing: '0.06em',"
+    },
+    {
+      "type": "removed",
+      "line": 281,
+      "content": "                    textTransform: 'uppercase',"
+    },
+    {
+      "type": "removed",
+      "line": 282,
+      "content": "                  }}>"
+    },
+    {
+      "type": "removed",
+      "line": 283,
+      "content": "                    {ROUND_LABELS[round]}"
+    },
+    {
+      "type": "removed",
+      "line": 284,
+      "content": "                  </span>"
+    },
+    {
+      "type": "removed",
+      "line": 285,
+      "content": "                </div>"
+    },
+    {
+      "type": "removed",
+      "line": 286,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 287,
+      "content": "                {/* Matches column */}"
+    },
+    {
+      "type": "removed",
+      "line": 288,
+      "content": "                <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 289,
+      "content": "                  display: 'flex',"
+    },
+    {
+      "type": "removed",
+      "line": 290,
+      "content": "                  flexDirection: 'column',"
+    },
+    {
+      "type": "removed",
+      "line": 291,
+      "content": "                  gap: `${spacing.gap}px`,"
+    },
+    {
+      "type": "removed",
+      "line": 292,
+      "content": "                  paddingTop: `${spacing.topPad}px`,"
+    },
+    {
+      "type": "removed",
+      "line": 293,
+      "content": "                  position: 'relative',"
+    },
+    {
+      "type": "removed",
+      "line": 294,
+      "content": "                }}>"
+    },
+    {
+      "type": "removed",
+      "line": 295,
+      "content": "                  {matches.map((match, idx) => ("
+    },
+    {
+      "type": "removed",
+      "line": 296,
+      "content": "                    <div"
+    },
+    {
+      "type": "removed",
+      "line": 297,
+      "content": "                      key={match.id}"
+    },
+    {
+      "type": "removed",
+      "line": 298,
+      "content": "                      className=\"bracket-match-wrapper\""
+    },
+    {
+      "type": "removed",
+      "line": 299,
+      "content": "                      data-round={round}"
+    },
+    {
+      "type": "removed",
+      "line": 300,
+      "content": "                      data-index={idx}"
+    },
+    {
+      "type": "removed",
+      "line": 301,
+      "content": "                      style={{ position: 'relative' }}"
+    },
+    {
+      "type": "removed",
+      "line": 302,
+      "content": "                    >"
+    },
+    {
+      "type": "removed",
+      "line": 303,
+      "content": "                      <MatchNode"
+    },
+    {
+      "type": "removed",
+      "line": 304,
+      "content": "                        {...match}"
+    },
+    {
+      "type": "removed",
+      "line": 305,
+      "content": "                        isFinal={round === 'final'}"
+    },
+    {
+      "type": "removed",
+      "line": 306,
+      "content": "                        isActual={isActual}"
+    },
+    {
+      "type": "removed",
+      "line": 307,
+      "content": "                      />"
+    },
+    {
+      "type": "removed",
+      "line": 308,
+      "content": "                    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 309,
+      "content": "                  ))}"
+    },
+    {
+      "type": "removed",
+      "line": 310,
+      "content": "                </div>"
+    },
+    {
+      "type": "removed",
+      "line": 311,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 312,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 313,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 314,
+      "content": "                {/* Connector lines between rounds */}"
+    },
+    {
+      "type": "removed",
+      "line": 315,
+      "content": "                {round !== 'final' && ("
+    },
+    {
+      "type": "removed",
+      "line": 316,
+      "content": "                  <BracketConnectors round={round} matchCount={matches.length} />"
+    },
+    {
+      "type": "removed",
+      "line": 317,
+      "content": "                )}"
+    },
+    {
+      "type": "removed",
+      "line": 318,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 319,
+      "content": "            );"
+    },
+    {
+      "type": "removed",
+      "line": 320,
+      "content": "          })}"
+    },
+    {
+      "type": "removed",
+      "line": 321,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 322,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 323,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 324,
+      "content": "      {/* 3rd Place Play-off Match */}"
+    },
+    {
+      "type": "removed",
+      "line": 325,
+      "content": "      {thirdPlaceMatch && ("
+    },
+    {
+      "type": "removed",
+      "line": 326,
+      "content": "        <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 327,
+      "content": "          position: 'sticky',"
+    },
+    {
+      "type": "removed",
+      "line": 328,
+      "content": "          left: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 329,
+      "content": "          width: '100%',"
+    },
+    {
+      "type": "removed",
+      "line": 330,
+      "content": "          display: 'flex',"
+    },
+    {
+      "type": "removed",
+      "line": 331,
+      "content": "          flexDirection: 'column',"
+    },
+    {
+      "type": "removed",
+      "line": 332,
+      "content": "          alignItems: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 333,
+      "content": "          marginTop: '24px',"
+    },
+    {
+      "type": "removed",
+      "line": 334,
+      "content": "        }}>"
+    },
+    {
+      "type": "removed",
+      "line": 335,
+      "content": "          <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 336,
+      "content": "            width: '100%',"
+    },
+    {
+      "type": "removed",
+      "line": 337,
+      "content": "            height: '1px',"
+    },
+    {
+      "type": "removed",
+      "line": 338,
+      "content": "            background: 'var(--border)',"
+    },
+    {
+      "type": "removed",
+      "line": 339,
+      "content": "            opacity: 0.3,"
+    },
+    {
+      "type": "removed",
+      "line": 340,
+      "content": "            marginBottom: '24px',"
+    },
+    {
+      "type": "removed",
+      "line": 341,
+      "content": "          }} />"
+    },
+    {
+      "type": "removed",
+      "line": 342,
+      "content": "          <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 343,
+      "content": "            display: 'flex',"
+    },
+    {
+      "type": "removed",
+      "line": 344,
+      "content": "            flexDirection: 'column',"
+    },
+    {
+      "type": "removed",
+      "line": 345,
+      "content": "            alignItems: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 346,
+      "content": "            gap: '12px',"
+    },
+    {
+      "type": "removed",
+      "line": 347,
+      "content": "          }}>"
+    },
+    {
+      "type": "removed",
+      "line": 348,
+      "content": "            <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 349,
+      "content": "              padding: '6px 16px',"
+    },
+    {
+      "type": "removed",
+      "line": 350,
+      "content": "              borderRadius: '8px',"
+    },
+    {
+      "type": "removed",
+      "line": 351,
+      "content": "              border: '1px solid rgba(205, 127, 50, 0.3)',"
+    },
+    {
+      "type": "removed",
+      "line": 352,
+      "content": "              background: 'rgba(205, 127, 50, 0.04)',"
+    },
+    {
+      "type": "removed",
+      "line": 353,
+      "content": "              textAlign: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 354,
+      "content": "            }}>"
+    },
+    {
+      "type": "removed",
+      "line": 355,
+      "content": "              <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 356,
+      "content": "                fontSize: '11px',"
+    },
+    {
+      "type": "removed",
+      "line": 357,
+      "content": "                fontWeight: 700,"
+    },
+    {
+      "type": "removed",
+      "line": 358,
+      "content": "                color: '#CD7F32',"
+    },
+    {
+      "type": "removed",
+      "line": 359,
+      "content": "                letterSpacing: '0.06em',"
+    },
+    {
+      "type": "removed",
+      "line": 360,
+      "content": "                textTransform: 'uppercase',"
+    },
+    {
+      "type": "removed",
+      "line": 361,
+      "content": "              }}>"
+    },
+    {
+      "type": "removed",
+      "line": 362,
+      "content": "                3rd Place Play-off"
+    },
+    {
+      "type": "removed",
+      "line": 363,
+      "content": "              </span>"
+    },
+    {
+      "type": "removed",
+      "line": 364,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 365,
+      "content": "            <MatchNode"
+    },
+    {
+      "type": "removed",
+      "line": 366,
+      "content": "              teamA={thirdPlaceMatch.teamA}"
+    },
+    {
+      "type": "removed",
+      "line": 367,
+      "content": "              teamB={thirdPlaceMatch.teamB}"
+    },
+    {
+      "type": "removed",
+      "line": 368,
+      "content": "              teamACode={thirdPlaceMatch.teamACode}"
+    },
+    {
+      "type": "removed",
+      "line": 369,
+      "content": "              teamBCode={thirdPlaceMatch.teamBCode}"
+    },
+    {
+      "type": "removed",
+      "line": 370,
+      "content": "              scoreA={thirdPlaceMatch.scoreA}"
+    },
+    {
+      "type": "removed",
+      "line": 371,
+      "content": "              scoreB={thirdPlaceMatch.scoreB}"
+    },
+    {
+      "type": "removed",
+      "line": 372,
+      "content": "              winner={thirdPlaceMatch.winner}"
+    },
+    {
+      "type": "removed",
+      "line": 373,
+      "content": "              status={thirdPlaceMatch.status}"
+    },
+    {
+      "type": "removed",
+      "line": 374,
+      "content": "              predictedWinner={thirdPlaceMatch.predictedWinner}"
+    },
+    {
+      "type": "removed",
+      "line": 375,
+      "content": "              predictionConfidence={thirdPlaceMatch.predictionConfidence}"
+    },
+    {
+      "type": "removed",
+      "line": 376,
+      "content": "              awaitingResults={thirdPlaceMatch.awaitingResults ?? false}"
+    },
+    {
+      "type": "removed",
+      "line": 377,
+      "content": "              penaltiesA={thirdPlaceMatch.penaltiesA ?? null}"
+    },
+    {
+      "type": "removed",
+      "line": 378,
+      "content": "              penaltiesB={thirdPlaceMatch.penaltiesB ?? null}"
+    },
+    {
+      "type": "removed",
+      "line": 379,
+      "content": "              isThirdPlace={true}"
+    },
+    {
+      "type": "removed",
+      "line": 380,
+      "content": "              isFinal={false}"
+    },
+    {
+      "type": "removed",
+      "line": 381,
+      "content": "              isActual={isActual}"
+    },
+    {
+      "type": "removed",
+      "line": 382,
+      "content": "            />"
+    },
+    {
+      "type": "removed",
+      "line": 383,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 384,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 385,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 386,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 387,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 388,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 389,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 390,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 391,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 392,
+      "content": " * BracketConnectors \u2014 CSS-generated lines connecting adjacent rounds."
+    },
+    {
+      "type": "removed",
+      "line": 393,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 394,
+      "content": "function BracketConnectors({ round, matchCount }) {"
+    },
+    {
+      "type": "removed",
+      "line": 395,
+      "content": "  if (matchCount < 2) return null;"
+    },
+    {
+      "type": "removed",
+      "line": 396,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 397,
+      "content": "  const pairCount = Math.floor(matchCount / 2);"
+    },
+    {
+      "type": "removed",
+      "line": 398,
+      "content": "  const baseNodeHeight = 120; // approx height of a MatchNode"
+    },
+    {
+      "type": "removed",
+      "line": 399,
+      "content": "  const spacing = getRoundSpacing(round, matchCount);"
+    },
+    {
+      "type": "removed",
+      "line": 400,
+      "content": "  const gapBetweenNodes = spacing.gap;"
+    },
+    {
+      "type": "removed",
+      "line": 401,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 402,
+      "content": "  const lines = [];"
+    },
+    {
+      "type": "removed",
+      "line": 403,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 404,
+      "content": "  for (let pair = 0; pair < pairCount; pair++) {"
+    },
+    {
+      "type": "removed",
+      "line": 405,
+      "content": "    const topMatchIdx = pair * 2;"
+    },
+    {
+      "type": "removed",
+      "line": 406,
+      "content": "    const bottomMatchIdx = pair * 2 + 1;"
+    },
+    {
+      "type": "removed",
+      "line": 407,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 408,
+      "content": "    // Y positions relative to the column top (accounting for topPad)"
+    },
+    {
+      "type": "removed",
+      "line": 409,
+      "content": "    const topMatchCenter = spacing.topPad + topMatchIdx * (baseNodeHeight + gapBetweenNodes) + baseNodeHeight / 2;"
+    },
+    {
+      "type": "removed",
+      "line": 410,
+      "content": "    const bottomMatchCenter = spacing.topPad + bottomMatchIdx * (baseNodeHeight + gapBetweenNodes) + baseNodeHeight / 2;"
+    },
+    {
+      "type": "removed",
+      "line": 411,
+      "content": "    const midY = (topMatchCenter + bottomMatchCenter) / 2;"
+    },
+    {
+      "type": "removed",
+      "line": 412,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 413,
+      "content": "    const connectorWidth = 28;"
+    },
+    {
+      "type": "removed",
+      "line": 414,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 415,
+      "content": "    lines.push("
+    },
+    {
+      "type": "removed",
+      "line": 416,
+      "content": "      <g key={`pair-${pair}`}>"
+    },
+    {
+      "type": "removed",
+      "line": 417,
+      "content": "        {/* Horizontal from top match */}"
+    },
+    {
+      "type": "removed",
+      "line": 418,
+      "content": "        <line"
+    },
+    {
+      "type": "removed",
+      "line": 419,
+      "content": "          x1={0} y1={topMatchCenter}"
+    },
+    {
+      "type": "removed",
+      "line": 420,
+      "content": "          x2={connectorWidth / 2} y2={topMatchCenter}"
+    },
+    {
+      "type": "removed",
+      "line": 421,
+      "content": "          stroke=\"var(--border-strong)\""
+    },
+    {
+      "type": "removed",
+      "line": 422,
+      "content": "          strokeWidth={1.5}"
+    },
+    {
+      "type": "removed",
+      "line": 423,
+      "content": "        />"
+    },
+    {
+      "type": "removed",
+      "line": 424,
+      "content": "        {/* Horizontal from bottom match */}"
+    },
+    {
+      "type": "removed",
+      "line": 425,
+      "content": "        <line"
+    },
+    {
+      "type": "removed",
+      "line": 426,
+      "content": "          x1={0} y1={bottomMatchCenter}"
+    },
+    {
+      "type": "removed",
+      "line": 427,
+      "content": "          x2={connectorWidth / 2} y2={bottomMatchCenter}"
+    },
+    {
+      "type": "removed",
+      "line": 428,
+      "content": "          stroke=\"var(--border-strong)\""
+    },
+    {
+      "type": "removed",
+      "line": 429,
+      "content": "          strokeWidth={1.5}"
+    },
+    {
+      "type": "removed",
+      "line": 430,
+      "content": "        />"
+    },
+    {
+      "type": "removed",
+      "line": 431,
+      "content": "        {/* Vertical connecting pair */}"
+    },
+    {
+      "type": "removed",
+      "line": 432,
+      "content": "        <line"
+    },
+    {
+      "type": "removed",
+      "line": 433,
+      "content": "          x1={connectorWidth / 2} y1={topMatchCenter}"
+    },
+    {
+      "type": "removed",
+      "line": 434,
+      "content": "          x2={connectorWidth / 2} y2={bottomMatchCenter}"
+    },
+    {
+      "type": "removed",
+      "line": 435,
+      "content": "          stroke=\"var(--border-strong)\""
+    },
+    {
+      "type": "removed",
+      "line": 436,
+      "content": "          strokeWidth={1.5}"
+    },
+    {
+      "type": "removed",
+      "line": 437,
+      "content": "        />"
+    },
+    {
+      "type": "removed",
+      "line": 438,
+      "content": "        {/* Horizontal to next round */}"
+    },
+    {
+      "type": "removed",
+      "line": 439,
+      "content": "        <line"
+    },
+    {
+      "type": "removed",
+      "line": 440,
+      "content": "          x1={connectorWidth / 2} y1={midY}"
+    },
+    {
+      "type": "removed",
+      "line": 441,
+      "content": "          x2={connectorWidth} y2={midY}"
+    },
+    {
+      "type": "removed",
+      "line": 442,
+      "content": "          stroke=\"var(--border-strong)\""
+    },
+    {
+      "type": "removed",
+      "line": 443,
+      "content": "          strokeWidth={1.5}"
+    },
+    {
+      "type": "removed",
+      "line": 444,
+      "content": "        />"
+    },
+    {
+      "type": "removed",
+      "line": 445,
+      "content": "      </g>"
+    },
+    {
+      "type": "removed",
+      "line": 446,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 447,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 448,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 449,
+      "content": "  // Total height needed"
+    },
+    {
+      "type": "removed",
+      "line": 450,
+      "content": "  const lastMatchBottom = spacing.topPad + (matchCount - 1) * (baseNodeHeight + gapBetweenNodes) + baseNodeHeight;"
+    },
+    {
+      "type": "removed",
+      "line": 451,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 452,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 453,
+      "content": "    <svg"
+    },
+    {
+      "type": "removed",
+      "line": 454,
+      "content": "      className=\"bracket-connectors-svg\""
+    },
+    {
+      "type": "removed",
+      "line": 455,
+      "content": "      style={{"
+    },
+    {
+      "type": "removed",
+      "line": 456,
+      "content": "        position: 'absolute',"
+    },
+    {
+      "type": "removed",
+      "line": 457,
+      "content": "        right: '-28px',"
+    },
+    {
+      "type": "removed",
+      "line": 458,
+      "content": "        top: '36px', // offset for the header"
+    },
+    {
+      "type": "removed",
+      "line": 459,
+      "content": "        width: '28px',"
+    },
+    {
+      "type": "removed",
+      "line": 460,
+      "content": "        height: `${lastMatchBottom}px`,"
+    },
+    {
+      "type": "removed",
+      "line": 461,
+      "content": "        overflow: 'visible',"
+    },
+    {
+      "type": "removed",
+      "line": 462,
+      "content": "        pointerEvents: 'none',"
+    },
+    {
+      "type": "removed",
+      "line": 463,
+      "content": "        zIndex: 1,"
+    },
+    {
+      "type": "removed",
+      "line": 464,
+      "content": "      }}"
+    },
+    {
+      "type": "removed",
+      "line": 465,
+      "content": "    >"
+    },
+    {
+      "type": "removed",
+      "line": 466,
+      "content": "      {lines}"
+    },
+    {
+      "type": "removed",
+      "line": 467,
+      "content": "    </svg>"
+    },
+    {
+      "type": "removed",
+      "line": 468,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 469,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 469,
+    "added": 0,
+    "removed": 467,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

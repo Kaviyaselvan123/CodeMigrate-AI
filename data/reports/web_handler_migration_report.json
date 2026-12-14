@@ -1,11 +1,11 @@
 {
-  "filepath": "D:\\final\\tests\\sample_legacy_code\\web_handler.py",
-  "timestamp": 1788332948.1508367,
+  "filepath": "tests\\sample_legacy_code\\web_handler.py",
+  "timestamp": 1794997065.079628,
   "summary": "Migrated `web_handler.py`: 20 transforms via rule engine (high confidence); tests \u2717 failed; 3 security finding(s) \u2014 confidence: high",
   "plan": {
     "order": 4,
     "module": "web_handler",
-    "filepath": "D:\\final\\tests\\sample_legacy_code\\web_handler.py",
+    "filepath": "tests\\sample_legacy_code\\web_handler.py",
     "lines_of_code": 154,
     "depends_on": [],
     "depended_by": [],
@@ -23,11 +23,22 @@
         "# Try a 404"
       ],
       "function_docs": {},
-      "class_docs": {},
-      "previous_failures": [
-        "SECURITY: 0 critical, 3 high severity findings",
-        "TEST_SUITE: Generated tests failed"
-      ]
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "web_handler.py",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "users",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
     }
   },
   "transformations": {
@@ -180,7 +191,7 @@
     "doc_updated": false
   },
   "test_results": {
-    "filepath": "D:\\final\\tests\\sample_legacy_code\\web_handler.py",
+    "filepath": "tests\\sample_legacy_code\\web_handler.py",
     "all_passed": false,
     "failures": [
       "SECURITY: 0 critical, 3 high severity findings",
@@ -194,7 +205,7 @@
       "execution_error": ""
     },
     "security": {
-      "filepath": "D:\\final\\tests\\sample_legacy_code\\web_handler.py",
+      "filepath": "tests\\sample_legacy_code\\web_handler.py",
       "passed": false,
       "summary": {
         "critical": 0,
@@ -237,17 +248,17 @@
       ]
     },
     "benchmark": {
-      "old_time_ms": 1415.58,
-      "new_time_ms": 1411.88,
-      "change_pct": -0.26,
+      "old_time_ms": 122.2,
+      "new_time_ms": 122.01,
+      "change_pct": -0.16,
       "regression": false,
-      "details": "Performance within acceptable range (-0.3%)"
+      "details": "Performance within acceptable range (-0.2%)"
     },
     "test_suite": {
       "passed": false,
-      "output": "============================= test session starts =============================\nplatform win32 -- Python 3.12.2, pytest-9.1.1, pluggy-1.6.0 -- D:\\final\\venv\\Scripts\\python.exe\ncachedir: .pytest_cache\nrootdir: C:\\Users\\kaviy\\AppData\\Local\\Temp\\tmpo07ar93v\nplugins: anyio-4.14.2, asyncio-1.4.0\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollecting ... collected 0 items / 1 error\n\n=================================== ERRORS ====================================\n_______________________ ERROR collecting test_module.py _______________________\nD:\\final\\venv\\Lib\\site-packages\\_pytest\\python.py:508: in importtestmodule\n    mod = import_path(\nD:\\final\\venv\\Lib\\site-packages\\_pytest\\pathlib.py:596: in import_path\n    importlib.import_module(module_name)\n..\\..\\Programs\\Python\\Python312\\Lib\\importlib\\__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1387: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1360: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1331: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:935: in _load_unlocked\n    ???\nD:\\final\\venv\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:179: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nD:\\final\\venv\\Lib\\site-packages\\_pytest\\assertion\\rewrite.py:348: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n..\\..\\Programs\\Python\\Python312\\Lib\\ast.py:52: in parse\n    return compile(source, filename, mode, flags,\nE     File \"C:\\Users\\kaviy\\AppData\\Local\\Temp\\tmpo07ar93v\\test_module.py\", line 1\nE       ```python\nE       ^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ===========================\nERROR test_module.py\n!!!",
-      "errors": "",
-      "returncode": 2
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
     }
   },
   "critic_evaluation": {
@@ -256,6 +267,18 @@
     "needs_human_review": false
   },
   "knowledge_applied": [
+    {
+      "record_id": "kr_7_1788332948",
+      "error_type": "migration_failure",
+      "error_pattern": "['SECURITY: 0 critical, 3 high severity findings', 'TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 5,
+      "timestamp": 1788332948.1585083
+    },
     {
       "record_id": "kr_1_1788257593",
       "error_type": "migration_failure",
@@ -277,20 +300,8 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 1,
+      "times_applied": 6,
       "timestamp": 1788332753.2524288
-    },
-    {
-      "record_id": "kr_0_1788257549",
-      "error_type": "migration_failure",
-      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs']",
-      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, basestring):\n        raise TypeError, \"Expected a string\"\n",
-      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, str):\n        raise TypeError(\"Expected a string\")\n    pri",
-      "rule_or_agent": "llm",
-      "migration_type": "python2to3",
-      "confidence": 1.0,
-      "times_applied": 1,
-      "timestamp": 1788257549.529678
     },
     {
       "record_id": "kr_6_1788332881",
@@ -301,7 +312,7 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 1,
+      "times_applied": 6,
       "timestamp": 1788332881.9178216
     },
     {
@@ -313,7 +324,7 @@
       "rule_or_agent": "llm",
       "migration_type": "python2to3",
       "confidence": 1.0,
-      "times_applied": 1,
+      "times_applied": 6,
       "timestamp": 1788332816.1376936
     }
   ],

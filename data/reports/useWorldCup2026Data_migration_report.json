@@ -1,0 +1,649 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\hooks\\useWorldCup2026Data.js",
+  "timestamp": 1795008749.306681,
+  "summary": "Migrated `useWorldCup2026Data.js`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: medium",
+  "plan": {
+    "order": 30,
+    "module": "fifa_2026_wc_prediction.frontend.src.hooks.useWorldCup2026Data",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\hooks\\useWorldCup2026Data.js",
+    "lines_of_code": 106,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "useWorldCup2026Data \u2014 Auto-updating data hook for tournament state\n===================================================================\n\nUses TanStack Query with adaptive refetch:\n- 30s when live matches exist (real-time feel)\n- 5min when all matches are scheduled/finished (saves resources)\n\nExposes: { data, isLoading, isRefetching, error, hasLiveMatches,\nsimulateGoal, finishMatch, resetData }\n\n@example\nconst { data, isRefetching, hasLiveMatches, simulateGoal } = useWorldCup2026Data();\n// data.bracket \u2014 BracketMatch[]\n// data.statLeaders \u2014 StatPlayer[]\n// data.meta \u2014 { lastUpdated, tournamentPhase, hasLiveMatches, ... }",
+      "comments": [
+        "/**",
+        "* useWorldCup2026Data \u2014 Auto-updating data hook for tournament state",
+        "* ===================================================================",
+        "*",
+        "* Uses TanStack Query with adaptive refetch:",
+        "*   - 30s when live matches exist (real-time feel)",
+        "*   - 5min when all matches are scheduled/finished (saves resources)",
+        "*",
+        "* Exposes: { data, isLoading, isRefetching, error, hasLiveMatches,",
+        "*            simulateGoal, finishMatch, resetData }",
+        "*",
+        "* @example",
+        "*   const { data, isRefetching, hasLiveMatches, simulateGoal } = useWorldCup2026Data();",
+        "*   // data.bracket \u2014 BracketMatch[]",
+        "*   // data.statLeaders \u2014 StatPlayer[]",
+        "*   // data.meta \u2014 { lastUpdated, tournamentPhase, hasLiveMatches, ... }",
+        "*/",
+        "// Adaptive refetch: fast during live matches, slow otherwise",
+        "// Keep fetching even when the tab is backgrounded",
+        "// Don't refetch on window focus (we have our own interval)"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\hooks\\useWorldCup2026Data.js",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\hooks\\useWorldCup2026Data.js",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\hooks\\useWorldCup2026Data.js",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 54.7,
+      "new_time_ms": 54.42,
+      "change_pct": -0.52,
+      "regression": false,
+      "details": "Performance within acceptable range (-0.5%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.72,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "/**",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": " * useWorldCup2026Data \u2014 Auto-updating data hook for tournament state",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": " * ==================================================================="
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": " * "
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": " * Uses TanStack Query with adaptive refetch:"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": " *   - 30s when live matches exist (real-time feel)"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": " *   - 5min when all matches are scheduled/finished (saves resources)"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": " * "
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": " * Exposes: { data, isLoading, isRefetching, error, hasLiveMatches,"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": " *            simulateGoal, finishMatch, resetData }"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": " * "
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": " * @example"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": " *   const { data, isRefetching, hasLiveMatches, simulateGoal } = useWorldCup2026Data();"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": " *   // data.bracket \u2014 BracketMatch[]"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": " *   // data.statLeaders \u2014 StatPlayer[]"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": " *   // data.meta \u2014 { lastUpdated, tournamentPhase, hasLiveMatches, ... }"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "import { useQuery, useQueryClient } from '@tanstack/react-query';"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "import { useCallback } from 'react';"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "import {"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "  fetchWorldCupData,"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "  simulateGoal as apiSimulateGoal,"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "  finishMatch as apiFinishMatch,"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "  resetMockData,"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "} from '../data/mockApi.js';"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "const QUERY_KEY = ['wc2026-tournament-data'];"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "const LIVE_REFETCH_MS = 30_000;    // 30 seconds during live matches"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "const IDLE_REFETCH_MS = 300_000;   // 5 minutes when no live matches"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "export function useWorldCup2026Data() {"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "  const queryClient = useQueryClient();"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "  const query = useQuery({"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "    queryKey: QUERY_KEY,"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "    queryFn: fetchWorldCupData,"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "    // Adaptive refetch: fast during live matches, slow otherwise"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "    refetchInterval: (query) => {"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "      const data = query.state?.data;"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "      if (!data?.meta) return IDLE_REFETCH_MS;"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "      return data.meta.hasLiveMatches ? LIVE_REFETCH_MS : IDLE_REFETCH_MS;"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "    },"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "    // Keep fetching even when the tab is backgrounded"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "    refetchIntervalInBackground: true,"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "    // Don't refetch on window focus (we have our own interval)"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "    refetchOnWindowFocus: false,"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "    // Keep previous data visible while refetching"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "    placeholderData: (prev) => prev,"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "    // Stale time matches our fastest refetch interval"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "    staleTime: LIVE_REFETCH_MS,"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "  });"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "  const hasLiveMatches = query.data?.meta?.hasLiveMatches ?? false;"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "  /**"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "   * DEV: Simulate a goal and immediately refetch data."
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "   * @param {string} matchId"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "   * @param {'teamA' | 'teamB'} team"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "   */"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "  const simulateGoal = useCallback((matchId, team) => {"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "    const result = apiSimulateGoal(matchId, team);"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "    if (result.success) {"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "      // Invalidate to trigger immediate refetch"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "      queryClient.invalidateQueries({ queryKey: QUERY_KEY });"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "    return result;"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "  }, [queryClient]);"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "  /**"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "   * DEV: Finish a live match and propagate winners."
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "   * @param {string} matchId"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "   */"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "  const finishMatch = useCallback((matchId) => {"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "    const result = apiFinishMatch(matchId);"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "    if (result.success) {"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "      queryClient.invalidateQueries({ queryKey: QUERY_KEY });"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "    return result;"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "  }, [queryClient]);"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "  /**"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "   * DEV: Reset all mock data to initial state."
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "   */"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "  const resetData = useCallback(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "    resetMockData();"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "    queryClient.invalidateQueries({ queryKey: QUERY_KEY });"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "  }, [queryClient]);"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "  return {"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "    data: query.data ?? null,"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "    isLoading: query.isLoading,"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "    isRefetching: query.isRefetching,"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "    isFetching: query.isFetching,"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "    error: query.error,"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "    hasLiveMatches,"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "    simulateGoal,"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "    finishMatch,"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "    resetData,"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "  };"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "medium",
+  "flags": [],
+  "lines_changed": {
+    "total": 106,
+    "added": 0,
+    "removed": 104,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

@@ -1,0 +1,1436 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\services\\footballApi.js",
+  "timestamp": 1795008772.127209,
+  "summary": "Migrated `footballApi.js`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: medium",
+  "plan": {
+    "order": 40,
+    "module": "fifa_2026_wc_prediction.frontend.src.services.footballApi",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\services\\footballApi.js",
+    "lines_of_code": 264,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [
+        "// Helper function to generate correct headers for API integration",
+        "// Mapping of nationalities/countries to flag-icons codes",
+        "// Helper to parse arguments into correct season and league ID",
+        "// Detect season parameter (e.g. 2026)",
+        "// Detect league parameter (typically 1 for World Cup, or 2000 legacy mapped to 1)",
+        "// Transform API-Football player statistics response items to frontend format",
+        "// Fetch tournament player stats (Top Scorers as baseline / fallback)",
+        "// Fetch top scorers",
+        "// Fetch top assists",
+        "// Fetch cards (yellow or red)",
+        "// Fetch clean sheets (goalkeepers)",
+        "// Predefined realistic set of top World Cup 2026 goalkeepers since API-Football does not support a dedicated clean sheets endpoint."
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\services\\footballApi.js",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "correct",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\services\\footballApi.js",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\services\\footballApi.js",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 135.05,
+      "new_time_ms": 52.73,
+      "change_pct": -60.96,
+      "regression": false,
+      "details": "Performance within acceptable range (-61.0%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.72,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import { fallbackStats } from '../data/fallbackPlayerStats';",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": "const API_BASE_URL = 'https://v3.football.api-sports.io';"
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": "const API_KEY = import.meta.env.VITE_WORLD_CUP_API_KEY || import.meta.env.VITE_RAPIDAPI_KEY || '';"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "const API_HOST = import.meta.env.VITE_RAPIDAPI_HOST || 'v3.football.api-sports.io';"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "// Helper function to generate correct headers for API integration"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "const getHeaders = () => ({"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "  'x-rapidapi-key': API_KEY,"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "  'x-api-key': API_KEY,"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "  'Authorization': `Bearer ${API_KEY}`,"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "  'x-rapidapi-host': API_HOST,"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "  'Content-Type': 'application/json'"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "});"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "// Mapping of nationalities/countries to flag-icons codes"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "const countryToCode = {"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "  'argentina': 'ar',"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "  'france': 'fr',"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "  'england': 'gb-eng',"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "  'brazil': 'br',"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "  'spain': 'es',"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "  'portugal': 'pt',"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "  'belgium': 'be',"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "  'italy': 'it',"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "  'germany': 'de',"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "  'netherlands': 'nl',"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "  'croatia': 'hr',"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "  'uruguay': 'uy',"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "  'colombia': 'co',"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "  'morocco': 'ma',"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "  'senegal': 'sn',"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "  'japan': 'jp',"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "  'south korea': 'kr',"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "  'korea republic': 'kr',"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "  'australia': 'au',"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "  'iran': 'ir',"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "  'saudi arabia': 'sa',"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "  'mexico': 'mx',"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "  'united states': 'us',"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "  'usa': 'us',"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "  'canada': 'ca',"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "  'switzerland': 'ch',"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "  'denmark': 'dk',"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "  'poland': 'pl',"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "  'sweden': 'se',"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "  'ukraine': 'ua',"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "  'wales': 'gb-wls',"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "  'scotland': 'gb-sct',"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "  'turkey': 'tr',"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "  'austria': 'at',"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "  'ecuador': 'ec',"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "  'peru': 'pe',"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "  'chile': 'cl',"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "  'venezuela': 've',"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "  'paraguay': 'py',"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "  'bolivia': 'bo',"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "  'cameroon': 'cm',"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "  'ghana': 'gh',"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "  'nigeria': 'ng',"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "  'algeria': 'dz',"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "  'tunisia': 'tn',"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "  'egypt': 'eg',"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "  'ivory coast': 'ci',"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "  \"c\u00f4te d'ivoire\": 'ci',"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "  'costa rica': 'cr',"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "  'jamaica': 'jm',"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "  'panama': 'pa',"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "  'honduras': 'hn',"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "  'qatar': 'qa',"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "  'iraq': 'iq',"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "  'united arab emirates': 'ae',"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "  'china': 'cn',"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "  'new zealand': 'nz',"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "const getCountryCode = (nationality, teamName) => {"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "  const name = (nationality || teamName || '').toLowerCase().trim();"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "  if (countryToCode[name]) return countryToCode[name];"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "  return name.substring(0, 2);"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "// Helper to parse arguments into correct season and league ID"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "const parseParams = (arg1, arg2, defaultSeason = 2026, defaultLeague = 1) => {"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "  let season = defaultSeason;"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "  let league = defaultLeague;"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "  // Detect season parameter (e.g. 2026)"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "  if (typeof arg1 === 'number' && arg1 > 2000) {"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "    season = arg1;"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "  } else if (typeof arg1 === 'string' && !isNaN(arg1) && parseInt(arg1) > 2000) {"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "    season = parseInt(arg1);"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "  if (typeof arg2 === 'number' && arg2 > 2000) {"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "    season = arg2;"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "  } else if (typeof arg2 === 'string' && !isNaN(arg2) && parseInt(arg2) > 2000) {"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "    season = parseInt(arg2);"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "  // Detect league parameter (typically 1 for World Cup, or 2000 legacy mapped to 1)"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "  if (arg1 === '1' || arg1 === 1 || arg1 === '2000' || arg1 === 2000) {"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "    league = 1;"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "  if (arg2 === '1' || arg2 === 1 || arg2 === '2000' || arg2 === 2000) {"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "    league = 1;"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "  return { season, league };"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "// Transform API-Football player statistics response items to frontend format"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "const transformPlayerData = (apiData) => {"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "  const players = apiData.response || apiData.data || apiData.results || [];"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "  if (!Array.isArray(players)) {"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "    console.warn('Unexpected API response structure:', apiData);"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "    return [];"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "  return players.map((item, index) => {"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "    const playerInfo = item.player || {};"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "    const stats = (item.statistics && item.statistics[0]) || {};"
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "    const goals = stats.goals || {};"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "    const cards = stats.cards || {};"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "    const games = stats.games || {};"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "    const team = stats.team || {};"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "    return {"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "      id: playerInfo.id || index,"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "      name: playerInfo.name || 'Unknown Player',"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "      countryCode: getCountryCode(playerInfo.nationality, team.name),"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "      country: playerInfo.nationality || team.name || 'Unknown Country',"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "      team: team.name || 'Unknown Team',"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "      position: games.position || 'Unknown',"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "      goals: goals.total || 0,"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "      assists: goals.assists || 0,"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "      yellowCards: cards.yellow || 0,"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "      redCards: cards.red || 0,"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "      cleanSheets: goals.saves || games.cleansheets || 0,"
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "      matchesPlayed: games.appearences || games.appearances || 0,"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "      photo: playerInfo.photo || null,"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "    };"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "  });"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "// Fetch tournament player stats (Top Scorers as baseline / fallback)"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "export const fetchPlayerStats = async (arg1, arg2) => {"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "  if (!API_KEY || API_KEY === 'your_api_key_here' || API_KEY === '691ffe8a04msh1184b576baf5ecep1d421cjsne612a52ea38b') {"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "    return fallbackStats.topScorers;"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "  const { season, league } = parseParams(arg1, arg2);"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "  try {"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "    const response = await fetch("
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "      `${API_BASE_URL}/players/topscorers?season=${season}&league=${league}`,"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "      {"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "        method: 'GET',"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "        headers: getHeaders(),"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "    if (!response.ok) {"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "      return fallbackStats.topScorers;"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "    const data = await response.json();"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "    const parsed = transformPlayerData(data);"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "    return parsed.length > 0 ? parsed : fallbackStats.topScorers;"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "  } catch (error) {"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "    console.warn('API fetchPlayerStats fallback:', error);"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "    return fallbackStats.topScorers;"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "// Fetch top scorers"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "export const fetchTopScorers = async (arg1, arg2) => {"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "  if (!API_KEY || API_KEY === 'your_api_key_here' || API_KEY === '691ffe8a04msh1184b576baf5ecep1d421cjsne612a52ea38b') {"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": "    return fallbackStats.topScorers;"
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "  const { season, league } = parseParams(arg1, arg2);"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "  try {"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "    const response = await fetch("
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "      `${API_BASE_URL}/players/topscorers?season=${season}&league=${league}`,"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": "      { method: 'GET', headers: getHeaders() }"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "    if (!response.ok) return fallbackStats.topScorers;"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "    const data = await response.json();"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "    const parsed = transformPlayerData(data);"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": "    return parsed.length > 0 ? parsed : fallbackStats.topScorers;"
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "  } catch (error) {"
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": "    console.warn('fetchTopScorers fallback:', error);"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": "    return fallbackStats.topScorers;"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": "// Fetch top assists"
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": "export const fetchTopAssists = async (arg1, arg2) => {"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": "  if (!API_KEY || API_KEY === 'your_api_key_here' || API_KEY === '691ffe8a04msh1184b576baf5ecep1d421cjsne612a52ea38b') {"
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": "    return fallbackStats.assists;"
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 203,
+      "content": "  const { season, league } = parseParams(arg1, arg2);"
+    },
+    {
+      "type": "removed",
+      "line": 204,
+      "content": "  try {"
+    },
+    {
+      "type": "removed",
+      "line": 205,
+      "content": "    const response = await fetch("
+    },
+    {
+      "type": "removed",
+      "line": 206,
+      "content": "      `${API_BASE_URL}/players/topassists?season=${season}&league=${league}`,"
+    },
+    {
+      "type": "removed",
+      "line": 207,
+      "content": "      { method: 'GET', headers: getHeaders() }"
+    },
+    {
+      "type": "removed",
+      "line": 208,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 209,
+      "content": "    if (!response.ok) return fallbackStats.assists;"
+    },
+    {
+      "type": "removed",
+      "line": 210,
+      "content": "    const data = await response.json();"
+    },
+    {
+      "type": "removed",
+      "line": 211,
+      "content": "    const parsed = transformPlayerData(data);"
+    },
+    {
+      "type": "removed",
+      "line": 212,
+      "content": "    return parsed.length > 0 ? parsed : fallbackStats.assists;"
+    },
+    {
+      "type": "removed",
+      "line": 213,
+      "content": "  } catch (error) {"
+    },
+    {
+      "type": "removed",
+      "line": 214,
+      "content": "    console.warn('fetchTopAssists fallback:', error);"
+    },
+    {
+      "type": "removed",
+      "line": 215,
+      "content": "    return fallbackStats.assists;"
+    },
+    {
+      "type": "removed",
+      "line": 216,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 217,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 218,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 219,
+      "content": "// Fetch cards (yellow or red)"
+    },
+    {
+      "type": "removed",
+      "line": 220,
+      "content": "export const fetchTopCards = async (arg1, arg2) => {"
+    },
+    {
+      "type": "removed",
+      "line": 221,
+      "content": "  let cardType = 'yellow';"
+    },
+    {
+      "type": "removed",
+      "line": 222,
+      "content": "  if (arg1 === 'yellow' || arg1 === 'red') {"
+    },
+    {
+      "type": "removed",
+      "line": 223,
+      "content": "    cardType = arg1;"
+    },
+    {
+      "type": "removed",
+      "line": 224,
+      "content": "  } else if (arg2 === 'yellow' || arg2 === 'red') {"
+    },
+    {
+      "type": "removed",
+      "line": 225,
+      "content": "    cardType = arg2;"
+    },
+    {
+      "type": "removed",
+      "line": 226,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 227,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 228,
+      "content": "  const fallback = cardType === 'red' ? fallbackStats.redCards : fallbackStats.yellowCards;"
+    },
+    {
+      "type": "removed",
+      "line": 229,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 230,
+      "content": "  if (!API_KEY || API_KEY === 'your_api_key_here' || API_KEY === '691ffe8a04msh1184b576baf5ecep1d421cjsne612a52ea38b') {"
+    },
+    {
+      "type": "removed",
+      "line": 231,
+      "content": "    return fallback;"
+    },
+    {
+      "type": "removed",
+      "line": 232,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 233,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 234,
+      "content": "  const { season, league } = parseParams(arg1, arg2);"
+    },
+    {
+      "type": "removed",
+      "line": 235,
+      "content": "  const endpoint = cardType === 'red' ? 'topredcards' : 'topyellowcards';"
+    },
+    {
+      "type": "removed",
+      "line": 236,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 237,
+      "content": "  try {"
+    },
+    {
+      "type": "removed",
+      "line": 238,
+      "content": "    const response = await fetch("
+    },
+    {
+      "type": "removed",
+      "line": 239,
+      "content": "      `${API_BASE_URL}/players/${endpoint}?season=${season}&league=${league}`,"
+    },
+    {
+      "type": "removed",
+      "line": 240,
+      "content": "      { method: 'GET', headers: getHeaders() }"
+    },
+    {
+      "type": "removed",
+      "line": 241,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 242,
+      "content": "    if (!response.ok) return fallback;"
+    },
+    {
+      "type": "removed",
+      "line": 243,
+      "content": "    const data = await response.json();"
+    },
+    {
+      "type": "removed",
+      "line": 244,
+      "content": "    const parsed = transformPlayerData(data);"
+    },
+    {
+      "type": "removed",
+      "line": 245,
+      "content": "    return parsed.length > 0 ? parsed : fallback;"
+    },
+    {
+      "type": "removed",
+      "line": 246,
+      "content": "  } catch (error) {"
+    },
+    {
+      "type": "removed",
+      "line": 247,
+      "content": "    console.warn(`fetchTopCards (${cardType}) fallback:`, error);"
+    },
+    {
+      "type": "removed",
+      "line": 248,
+      "content": "    return fallback;"
+    },
+    {
+      "type": "removed",
+      "line": 249,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 250,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 251,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 252,
+      "content": "// Fetch clean sheets (goalkeepers)"
+    },
+    {
+      "type": "removed",
+      "line": 253,
+      "content": "export const fetchCleanSheets = async (arg1, arg2) => {"
+    },
+    {
+      "type": "removed",
+      "line": 254,
+      "content": "  // Predefined realistic set of top World Cup 2026 goalkeepers since API-Football does not support a dedicated clean sheets endpoint."
+    },
+    {
+      "type": "removed",
+      "line": 255,
+      "content": "  return ["
+    },
+    {
+      "type": "removed",
+      "line": 256,
+      "content": "    { id: 'f7', name: 'Mike Maignan', countryCode: 'fr', country: 'France', team: 'France', cleanSheets: 4, photo: null },"
+    },
+    {
+      "type": "removed",
+      "line": 257,
+      "content": "    { id: 'f8', name: 'Unai Sim\u00f3n', countryCode: 'es', country: 'Spain', team: 'Spain', cleanSheets: 3, photo: null },"
+    },
+    {
+      "type": "removed",
+      "line": 258,
+      "content": "    { id: 'f9', name: 'Emiliano Mart\u00ednez', countryCode: 'ar', country: 'Argentina', team: 'Argentina', cleanSheets: 3, photo: null },"
+    },
+    {
+      "type": "removed",
+      "line": 259,
+      "content": "    { id: 'f10', name: 'Jordan Pickford', countryCode: 'gb-eng', country: 'England', team: 'England', cleanSheets: 2, photo: null },"
+    },
+    {
+      "type": "removed",
+      "line": 260,
+      "content": "    { id: 'f11', name: 'Alisson Becker', countryCode: 'br', country: 'Brazil', team: 'Brazil', cleanSheets: 2, photo: null },"
+    },
+    {
+      "type": "removed",
+      "line": 261,
+      "content": "    { id: 'f12', name: 'Marc-Andr\u00e9 ter Stegen', countryCode: 'de', country: 'Germany', team: 'Germany', cleanSheets: 2, photo: null },"
+    },
+    {
+      "type": "removed",
+      "line": 262,
+      "content": "    { id: 'f13', name: 'Dominik Livakovi\u0107', countryCode: 'hr', country: 'Croatia', team: 'Croatia', cleanSheets: 1, photo: null },"
+    },
+    {
+      "type": "removed",
+      "line": 263,
+      "content": "  ];"
+    },
+    {
+      "type": "removed",
+      "line": 264,
+      "content": "};"
+    }
+  ],
+  "confidence_level": "medium",
+  "flags": [],
+  "lines_changed": {
+    "total": 264,
+    "added": 0,
+    "removed": 262,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

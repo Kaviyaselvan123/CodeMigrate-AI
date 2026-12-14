@@ -1,0 +1,422 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\LiveIndicator.jsx",
+  "timestamp": 1795008725.5267792,
+  "summary": "Migrated `LiveIndicator.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: medium",
+  "plan": {
+    "order": 17,
+    "module": "fifa_2026_wc_prediction.frontend.src.components.LiveIndicator",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\LiveIndicator.jsx",
+    "lines_of_code": 63,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "LiveIndicator \u2014 Pulsing \"LIVE\" badge for the navbar\n=====================================================\nShows when data is actively refreshing during live matches.",
+      "comments": [
+        "/**",
+        "* LiveIndicator \u2014 Pulsing \"LIVE\" badge for the navbar",
+        "* =====================================================",
+        "* Shows when data is actively refreshing during live matches.",
+        "*/",
+        "/**",
+        "* @param {{ isRefetching: boolean, hasLiveMatches: boolean }} props",
+        "*/"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\components\\LiveIndicator.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\LiveIndicator.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\LiveIndicator.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 58.3,
+      "new_time_ms": 62.33,
+      "change_pct": 6.91,
+      "regression": false,
+      "details": "Performance within acceptable range (+6.9%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.72,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "/**",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": " * LiveIndicator \u2014 Pulsing \"LIVE\" badge for the navbar",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": " * ====================================================="
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": " * Shows when data is actively refreshing during live matches."
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "import React from 'react';"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "import { Radio } from 'lucide-react';"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": " * @param {{ isRefetching: boolean, hasLiveMatches: boolean }} props"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "export default function LiveIndicator({ isRefetching, hasLiveMatches }) {"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "  if (!hasLiveMatches) return null;"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "    <div"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "      className=\"animate-fade-in\""
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "      style={{"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "        display: 'inline-flex',"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "        alignItems: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "        gap: '6px',"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "        padding: '4px 10px',"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "        borderRadius: '9999px',"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "        background: isRefetching"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "          ? 'rgba(255, 68, 68, 0.15)'"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "          : 'rgba(255, 68, 68, 0.08)',"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "        border: '1px solid rgba(255, 68, 68, 0.3)',"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "        transition: 'all 0.3s ease',"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "      }}"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "    >"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "      <span"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "        style={{"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "          width: '8px',"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "          height: '8px',"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "          borderRadius: '50%',"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "          background: '#FF4444',"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "          boxShadow: '0 0 6px rgba(255, 68, 68, 0.6)',"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "        }}"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "        className=\"animate-live\""
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "      />"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "      <span"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "        style={{"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "          fontSize: '10px',"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "          fontWeight: 800,"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "          color: '#FF4444',"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "          letterSpacing: '0.08em',"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "          textTransform: 'uppercase',"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "        }}"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "      >"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "        LIVE"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "      </span>"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "      {isRefetching && ("
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "        <Radio"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "          size={10}"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "          color=\"#FF4444\""
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "          className=\"animate-pulse\""
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "          style={{ marginLeft: '-2px' }}"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "        />"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "medium",
+  "flags": [],
+  "lines_changed": {
+    "total": 63,
+    "added": 0,
+    "removed": 61,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

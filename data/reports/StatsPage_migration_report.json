@@ -1,0 +1,2045 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\StatsPage.jsx",
+  "timestamp": 1795008769.7711153,
+  "summary": "Migrated `StatsPage.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 39,
+    "module": "fifa_2026_wc_prediction.frontend.src.pages.StatsPage",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\StatsPage.jsx",
+    "lines_of_code": 380,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [
+        "// \u2500\u2500\u2500 Country code map \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 Player Avatar (Wikipedia lookup) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 Default Player Dataset for Instant High Quality Rendering \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 Tab config \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 Section header \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 Player stat card \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 Team stat row \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// \u2500\u2500\u2500 Main component \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "// Fetch updated player stats from backend if available",
+        "// Fallback to /api/wc2026/live-data if /api/player-stats is unavailable",
+        "// Keep INITIAL_PLAYERS on error",
+        "// Active player stat key",
+        "// Sorted + filtered player list",
+        "// Team stats derived from real matches",
+        "// Summary numbers"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\pages\\StatsPage.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [
+        {
+          "path": "/api/wc2026/live-data",
+          "method": "GET",
+          "defined_in": "fifa_2026_wc_prediction\\backend\\main.py"
+        },
+        {
+          "path": "/api/player-stats",
+          "method": "GET",
+          "defined_in": "fifa_2026_wc_prediction\\backend\\main.py"
+        },
+        {
+          "path": "/w/api.php",
+          "method": "GET",
+          "defined_in": "external"
+        }
+      ],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "backend",
+          "is_definition": false
+        },
+        {
+          "table": "real",
+          "is_definition": false
+        },
+        {
+          "table": "live",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\StatsPage.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\StatsPage.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 137.54,
+      "new_time_ms": 53.45,
+      "change_pct": -61.14,
+      "regression": false,
+      "details": "Performance within acceptable range (-61.1%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import React, { useState, useMemo, useEffect } from 'react';",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": "// \u2500\u2500\u2500 Country code map \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": "const CC = {"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "  \"Argentina\":\"ar\",\"Australia\":\"au\",\"Belgium\":\"be\",\"Brazil\":\"br\",\"Canada\":\"ca\","
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": "  \"Colombia\":\"co\",\"Croatia\":\"hr\",\"Denmark\":\"dk\",\"Ecuador\":\"ec\",\"Egypt\":\"eg\","
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "  \"England\":\"gb-eng\",\"France\":\"fr\",\"Germany\":\"de\",\"Ghana\":\"gh\",\"Italy\":\"it\","
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "  \"Japan\":\"jp\",\"Mexico\":\"mx\",\"Morocco\":\"ma\",\"Netherlands\":\"nl\",\"Norway\":\"no\","
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "  \"Paraguay\":\"py\",\"Portugal\":\"pt\",\"Saudi Arabia\":\"sa\",\"Senegal\":\"sn\","
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "  \"South Korea\":\"kr\",\"Spain\":\"es\",\"Sweden\":\"se\",\"Switzerland\":\"ch\",\"Tunisia\":\"tn\","
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "  \"USA\":\"us\",\"United States\":\"us\",\"Uruguay\":\"uy\",\"Wales\":\"gb-wls\",\"Algeria\":\"dz\","
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "  \"Turkey\":\"tr\",\"T\u00fcrkiye\":\"tr\",\"Panama\":\"pa\",\"Austria\":\"at\",\"Serbia\":\"rs\","
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "  \"Ukraine\":\"ua\",\"Poland\":\"pl\",\"Cameroon\":\"cm\",\"Nigeria\":\"ng\",\"Iran\":\"ir\","
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "  \"IR Iran\":\"ir\",\"Costa Rica\":\"cr\",\"Honduras\":\"hn\",\"Chile\":\"cl\","
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "function Flag({ name, size = 24 }) {"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "  const code = CC[name] || CC[name?.replace('T\u00fcrkiye','Turkey')];"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "  if (code) return ("
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "    <img src={`https://flagcdn.com/w40/${code}.png`} alt={name}"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "      style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(0,0,0,0.1)', flexShrink: 0 }}"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "      onError={e => { e.target.style.display='none'; }} />"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "  let h = 0;"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "  for (let i = 0; i < (name||'').length; i++) h = name.charCodeAt(i) + ((h<<5)-h);"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "  const hue = Math.abs(h) % 360;"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "  return <div style={{ width:size, height:size, borderRadius:'50%', flexShrink:0, background:`linear-gradient(135deg,hsl(${hue},70%,40%),hsl(${(hue+60)%360},80%,30%))`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'8px', fontWeight:800, color:'white' }}>{(name||'??').slice(0,2).toUpperCase()}</div>;"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "// \u2500\u2500\u2500 Player Avatar (Wikipedia lookup) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "const avatarCache = {};"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "function PlayerAvatar({ name, country, size = 44 }) {"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "  const [src, setSrc] = useState(null);"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "  useEffect(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "    if (avatarCache[name]) { setSrc(avatarCache[name]); return; }"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "    const q = encodeURIComponent(`${name} footballer`);"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "    fetch(`https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(name)}&prop=pageimages&format=json&pithumbsize=100&origin=*`)"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "      .then(r => r.json())"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "      .then(d => {"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "        const pages = d.query?.pages || {};"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "        const page = Object.values(pages)[0];"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "        const url = page?.thumbnail?.source || null;"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "        avatarCache[name] = url;"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "        setSrc(url);"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "      })"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "      .catch(() => {});"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "  }, [name]);"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "  if (src) return <img src={src} alt={name} style={{ width:size, height:size, borderRadius:'50%', objectFit:'cover', border:'2px solid rgba(255,255,255,0.1)', flexShrink:0 }} onError={() => setSrc(null)} />;"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "  let h = 0;"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "  for (let i = 0; i < (name||'').length; i++) h = name.charCodeAt(i) + ((h<<5)-h);"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "  const hue = Math.abs(h) % 360;"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "    <div style={{ width:size, height:size, borderRadius:'50%', flexShrink:0, background:`linear-gradient(135deg,hsl(${hue},65%,35%),hsl(${(hue+40)%360},75%,25%))`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'13px', fontWeight:800, color:'rgba(255,255,255,0.9)', border:'2px solid rgba(255,255,255,0.08)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "      {(name||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "// \u2500\u2500\u2500 Default Player Dataset for Instant High Quality Rendering \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "const INITIAL_PLAYERS = ["
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "  { id: \"p1\",  name: \"Kylian Mbapp\u00e9\",      countryCode: \"fr\",     country: \"France\",       team: \"Paris Saint-Germain\", stats: { goals: 10, assists: 4, yellowCards: 1, redCards: 0, cleanSheets: 0, matchesPlayed: 7 } },"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "  { id: \"p2\",  name: \"Lionel Messi\",       countryCode: \"ar\",     country: \"Argentina\",    team: \"Inter Miami\",         stats: { goals: 8,  assists: 4, yellowCards: 0, redCards: 0, cleanSheets: 0, matchesPlayed: 7 } },"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "  { id: \"p3\",  name: \"Erling Haaland\",     countryCode: \"no\",     country: \"Norway\",       team: \"Manchester City\",     stats: { goals: 7,  assists: 1, yellowCards: 1, redCards: 0, cleanSheets: 0, matchesPlayed: 5 } },"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "  { id: \"p4\",  name: \"Jude Bellingham\",    countryCode: \"gb-eng\", country: \"England\",      team: \"Real Madrid\",         stats: { goals: 7,  assists: 2, yellowCards: 1, redCards: 0, cleanSheets: 0, matchesPlayed: 6 } },"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "  { id: \"p5\",  name: \"Ousmane Demb\u00e9l\u00e9\",    countryCode: \"fr\",     country: \"France\",       team: \"Paris Saint-Germain\", stats: { goals: 6,  assists: 2, yellowCards: 1, redCards: 0, cleanSheets: 0, matchesPlayed: 7 } },"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "  { id: \"p6\",  name: \"Harry Kane\",         countryCode: \"gb-eng\", country: \"England\",      team: \"Bayern Munich\",       stats: { goals: 6,  assists: 1, yellowCards: 0, redCards: 0, cleanSheets: 0, matchesPlayed: 6 } },"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "  { id: \"p7\",  name: \"Michael Olise\",      countryCode: \"fr\",     country: \"France\",       team: \"Bayern Munich\",       stats: { goals: 3,  assists: 5, yellowCards: 0, redCards: 0, cleanSheets: 0, matchesPlayed: 7 } },"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "  { id: \"p8\",  name: \"Bruno Guimar\u00e3es\",    countryCode: \"br\",     country: \"Brazil\",       team: \"Newcastle United\",    stats: { goals: 2,  assists: 4, yellowCards: 2, redCards: 0, cleanSheets: 0, matchesPlayed: 5 } },"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "  { id: \"p9\",  name: \"Vin\u00edcius J\u00fanior\",    countryCode: \"br\",     country: \"Brazil\",       team: \"Real Madrid\",         stats: { goals: 5,  assists: 1, yellowCards: 2, redCards: 0, cleanSheets: 0, matchesPlayed: 5 } },"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "  { id: \"p10\", name: \"Jamal Musiala\",      countryCode: \"de\",     country: \"Germany\",      team: \"Bayern Munich\",       stats: { goals: 4,  assists: 2, yellowCards: 1, redCards: 0, cleanSheets: 0, matchesPlayed: 4 } },"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "  { id: \"p11\", name: \"Lamine Yamal\",       countryCode: \"es\",     country: \"Spain\",        team: \"Barcelona\",           stats: { goals: 3,  assists: 3, yellowCards: 0, redCards: 0, cleanSheets: 0, matchesPlayed: 8 } },"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "  { id: \"p12\", name: \"Leandro Paredes\",    countryCode: \"ar\",     country: \"Argentina\",    team: \"Roma\",                stats: { goals: 0,  assists: 1, yellowCards: 3, redCards: 0, cleanSheets: 0, matchesPlayed: 7 } },"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "  { id: \"p13\", name: \"Nicol\u00e1s Otamendi\",   countryCode: \"ar\",     country: \"Argentina\",    team: \"Benfica\",             stats: { goals: 0,  assists: 0, yellowCards: 3, redCards: 0, cleanSheets: 0, matchesPlayed: 7 } },"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "  { id: \"p14\", name: \"Cristian Romero\",    countryCode: \"ar\",     country: \"Argentina\",    team: \"Tottenham Hotspur\",   stats: { goals: 0,  assists: 0, yellowCards: 3, redCards: 0, cleanSheets: 0, matchesPlayed: 7 } },"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "  { id: \"p15\", name: \"Lisandro Mart\u00ednez\",  countryCode: \"ar\",     country: \"Argentina\",    team: \"Manchester United\",   stats: { goals: 0,  assists: 0, yellowCards: 3, redCards: 0, cleanSheets: 0, matchesPlayed: 7 } },"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "  { id: \"p16\", name: \"Sphephelo Sithole\",  countryCode: \"za\",     country: \"South Africa\", team: \"TS Galaxy\",           stats: { goals: 0,  assists: 0, yellowCards: 0, redCards: 1, cleanSheets: 0, matchesPlayed: 1 } },"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "  { id: \"p17\", name: \"Themba Zwane\",       countryCode: \"za\",     country: \"South Africa\", team: \"Mamelodi Sundowns\",   stats: { goals: 0,  assists: 0, yellowCards: 0, redCards: 1, cleanSheets: 0, matchesPlayed: 1 } },"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "  { id: \"p18\", name: \"C\u00e9sar Montes\",       countryCode: \"mx\",     country: \"Mexico\",       team: \"Monterrey\",           stats: { goals: 0,  assists: 0, yellowCards: 0, redCards: 1, cleanSheets: 0, matchesPlayed: 1 } },"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "  { id: \"p19\", name: \"Enzo Fern\u00e1ndez\",     countryCode: \"ar\",     country: \"Argentina\",    team: \"Chelsea\",             stats: { goals: 0,  assists: 1, yellowCards: 1, redCards: 1, cleanSheets: 0, matchesPlayed: 8 } },"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "  { id: \"p20\", name: \"Unai Sim\u00f3n\",         countryCode: \"es\",     country: \"Spain\",        team: \"Athletic Club\",       stats: { goals: 0,  assists: 0, yellowCards: 0, redCards: 0, cleanSheets: 7, matchesPlayed: 8 } },"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "  { id: \"p21\", name: \"Emiliano Mart\u00ednez\",  countryCode: \"ar\",     country: \"Argentina\",    team: \"Aston Villa\",         stats: { goals: 0,  assists: 0, yellowCards: 1, redCards: 0, cleanSheets: 4, matchesPlayed: 8 } },"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "  { id: \"p22\", name: \"Mike Maignan\",       countryCode: \"fr\",     country: \"France\",       team: \"AC Milan\",            stats: { goals: 0,  assists: 0, yellowCards: 0, redCards: 0, cleanSheets: 4, matchesPlayed: 7 } },"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "  { id: \"p23\", name: \"Alisson Becker\",     countryCode: \"br\",     country: \"Brazil\",       team: \"Liverpool\",           stats: { goals: 0,  assists: 0, yellowCards: 0, redCards: 0, cleanSheets: 3, matchesPlayed: 5 } },"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "  { id: \"p24\", name: \"Jordan Pickford\",    countryCode: \"gb-eng\", country: \"England\",      team: \"Everton\",             stats: { goals: 0,  assists: 0, yellowCards: 0, redCards: 0, cleanSheets: 3, matchesPlayed: 6 } },"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "];"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "// \u2500\u2500\u2500 Tab config \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "const PLAYER_TABS = ["
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "  { key: 'goals',       label: '\u26bd Top Scorers',   stat: 'goals',       unit: 'Goals' },"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "  { key: 'assists',     label: '\ud83c\udfaf Assists',         stat: 'assists',     unit: 'Assists' },"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "  { key: 'yellowCards', label: '\ud83d\udfe8 Yellow Cards',   stat: 'yellowCards', unit: 'Cards' },"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "  { key: 'redCards',    label: '\ud83d\udfe5 Red Cards',       stat: 'redCards',    unit: 'Cards' },"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "  { key: 'cleanSheets', label: '\ud83e\udde4 Clean Sheets',   stat: 'cleanSheets', unit: 'Sheets' },"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "];"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "const TEAM_TABS = ["
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "  { key: 'goals',       label: 'Goals Scored' },"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "  { key: 'conceded',    label: 'Goals Conceded' },"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "  { key: 'wins',        label: 'Most Wins' },"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "  { key: 'cleanSheets', label: 'Clean Sheets' },"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "  { key: 'played',      label: 'Most Played' },"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "];"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "// \u2500\u2500\u2500 Section header \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "function SectionHeader({ title, subtitle }) {"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "    <div style={{ marginBottom: '16px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "      <h2 style={{ fontSize: '20px', fontWeight: 900, color: 'var(--text-primary)', margin: 0, letterSpacing: '-0.01em' }}>{title}</h2>"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "      {subtitle && <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '4px 0 0' }}>{subtitle}</p>}"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "// \u2500\u2500\u2500 Player stat card \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "function PlayerCard({ player, rank, statKey, unit }) {"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "  const val = player.stats?.[statKey] ?? player[statKey] ?? 0;"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "  const isTop3 = rank <= 3;"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "  const gold = ['#FFD700','#C0C0C0','#CD7F32'][rank-1];"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "    <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "      display:'flex', alignItems:'center', gap:'12px', padding:'14px 16px',"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "      background: isTop3 ? 'rgba(255,215,0,0.04)' : 'transparent',"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "      borderBottom: '1px solid var(--border)',"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "      transition:'background 0.15s', cursor:'default',"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "    }}"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "    onMouseEnter={e=>e.currentTarget.style.background='var(--bg-card-hover)'}"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "    onMouseLeave={e=>e.currentTarget.style.background=isTop3?'rgba(255,215,0,0.04)':'transparent'}"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "    >"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "      {/* Rank */}"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "      <div style={{ width:32, textAlign:'center', flexShrink:0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "        {isTop3"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "          ? <div style={{ width:28, height:28, borderRadius:'50%', background:`linear-gradient(135deg,${gold},${gold}88)`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:900, color:'white', margin:'0 auto' }}>{rank}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "          : <span style={{ fontSize:'13px', fontWeight:700, color:'var(--text-muted)' }}>#{rank}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "      {/* Avatar */}"
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "      <PlayerAvatar name={player.name} country={player.country} size={40} />"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "      {/* Info */}"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "      <div style={{ flex:1, minWidth:0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "        <div style={{ fontSize:'14px', fontWeight:700, color:'var(--text-primary)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{player.name}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": "        <div style={{ fontSize:'12px', color:'var(--text-muted)', display:'flex', alignItems:'center', gap:'5px', marginTop:'2px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "          <Flag name={player.country} size={14} />"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "          <span style={{ overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{player.country}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "          {player.team && player.team !== player.country && <><span style={{opacity:0.4}}>\u00b7</span><span style={{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{player.team}</span></>}"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "      {/* Stat */}"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "      <div style={{ textAlign:'right', flexShrink:0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "        <div style={{ fontSize:'22px', fontWeight:900, color: isTop3 ? '#0066CC' : 'var(--text-primary)', lineHeight:1 }}>{val}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "        <div style={{ fontSize:'9px', fontWeight:800, color:'var(--text-muted)', textTransform:'uppercase', letterSpacing:'0.06em', marginTop:'2px' }}>{unit}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "// \u2500\u2500\u2500 Team stat row \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "function TeamRow({ team, rank, activeKey }) {"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "  const isTop3 = rank <= 3;"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "    <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "      display:'grid', gridTemplateColumns:'36px 1fr 56px 56px 56px 56px 72px',"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "      gap:'8px', alignItems:'center', padding:'11px 16px',"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "      background: isTop3 ? 'rgba(255,215,0,0.03)' : 'transparent',"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "      borderBottom:'1px solid var(--border)', transition:'background 0.15s',"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "    }}"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "    onMouseEnter={e=>e.currentTarget.style.background='var(--bg-card-hover)'}"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "    onMouseLeave={e=>e.currentTarget.style.background=isTop3?'rgba(255,215,0,0.03)':'transparent'}"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "    >"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "      <div style={{textAlign:'center',fontSize:'13px',fontWeight:800,color:isTop3?'#FFD700':'var(--text-muted)'}}>{rank}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "      <div style={{display:'flex',alignItems:'center',gap:'8px',minWidth:0}}>"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "        <Flag name={team.name} size={22} />"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "        <span style={{fontSize:'13px',fontWeight:700,color:'var(--text-primary)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{team.name}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": "      {['played','wins','goals','conceded','cleanSheets'].map(k => ("
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "        <div key={k} style={{textAlign:'center'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "          <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "            fontSize: k===activeKey?'15px':'13px', fontWeight: k===activeKey?900:500,"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "            color: k===activeKey?'#0066CC':'var(--text-primary)',"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "            background: k===activeKey?'rgba(0,102,204,0.08)':'transparent',"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": "            padding: k===activeKey?'2px 6px':'0', borderRadius:'5px',"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": "          }}>{team[k]}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "      ))}"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": "// \u2500\u2500\u2500 Main component \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": "export default function StatsPage({ matches = [] }) {"
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": "  const [playerTab, setPlayerTab] = useState('goals');"
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": "  const [teamTab,   setTeamTab]   = useState('goals');"
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": "  const [players,   setPlayers]   = useState(INITIAL_PLAYERS);"
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": "  const [loading,   setLoading]   = useState(false);"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": "  // Fetch updated player stats from backend if available"
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": "  useEffect(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 203,
+      "content": "    const fetchPlayers = async () => {"
+    },
+    {
+      "type": "removed",
+      "line": 204,
+      "content": "      try {"
+    },
+    {
+      "type": "removed",
+      "line": 205,
+      "content": "        const res = await fetch('http://localhost:8000/api/player-stats');"
+    },
+    {
+      "type": "removed",
+      "line": 206,
+      "content": "        if (res.ok) {"
+    },
+    {
+      "type": "removed",
+      "line": 207,
+      "content": "          const data = await res.json();"
+    },
+    {
+      "type": "removed",
+      "line": 208,
+      "content": "          if (Array.isArray(data) && data.length > 0) {"
+    },
+    {
+      "type": "removed",
+      "line": 209,
+      "content": "            setPlayers(data);"
+    },
+    {
+      "type": "removed",
+      "line": 210,
+      "content": "          }"
+    },
+    {
+      "type": "removed",
+      "line": 211,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 212,
+      "content": "      } catch (err) {"
+    },
+    {
+      "type": "removed",
+      "line": 213,
+      "content": "        // Fallback to /api/wc2026/live-data if /api/player-stats is unavailable"
+    },
+    {
+      "type": "removed",
+      "line": 214,
+      "content": "        try {"
+    },
+    {
+      "type": "removed",
+      "line": 215,
+      "content": "          const res2 = await fetch('http://localhost:8000/api/wc2026/live-data');"
+    },
+    {
+      "type": "removed",
+      "line": 216,
+      "content": "          if (res2.ok) {"
+    },
+    {
+      "type": "removed",
+      "line": 217,
+      "content": "            const data2 = await res2.json();"
+    },
+    {
+      "type": "removed",
+      "line": 218,
+      "content": "            if (data2.players && data2.players.length > 0) {"
+    },
+    {
+      "type": "removed",
+      "line": 219,
+      "content": "              setPlayers(data2.players);"
+    },
+    {
+      "type": "removed",
+      "line": 220,
+      "content": "            }"
+    },
+    {
+      "type": "removed",
+      "line": 221,
+      "content": "          }"
+    },
+    {
+      "type": "removed",
+      "line": 222,
+      "content": "        } catch (e) {"
+    },
+    {
+      "type": "removed",
+      "line": 223,
+      "content": "          // Keep INITIAL_PLAYERS on error"
+    },
+    {
+      "type": "removed",
+      "line": 224,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 225,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 226,
+      "content": "    };"
+    },
+    {
+      "type": "removed",
+      "line": 227,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 228,
+      "content": "    fetchPlayers();"
+    },
+    {
+      "type": "removed",
+      "line": 229,
+      "content": "  }, []);"
+    },
+    {
+      "type": "removed",
+      "line": 230,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 231,
+      "content": "  // Active player stat key"
+    },
+    {
+      "type": "removed",
+      "line": 232,
+      "content": "  const activeStat = PLAYER_TABS.find(t => t.key === playerTab)?.stat || 'goals';"
+    },
+    {
+      "type": "removed",
+      "line": 233,
+      "content": "  const activeUnit = PLAYER_TABS.find(t => t.key === playerTab)?.unit || '';"
+    },
+    {
+      "type": "removed",
+      "line": 234,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 235,
+      "content": "  // Sorted + filtered player list"
+    },
+    {
+      "type": "removed",
+      "line": 236,
+      "content": "  const rankedPlayers = useMemo(() =>"
+    },
+    {
+      "type": "removed",
+      "line": 237,
+      "content": "    [...players]"
+    },
+    {
+      "type": "removed",
+      "line": 238,
+      "content": "      .filter(p => (p.stats?.[activeStat] ?? p[activeStat] ?? 0) > 0)"
+    },
+    {
+      "type": "removed",
+      "line": 239,
+      "content": "      .sort((a, b) => (b.stats?.[activeStat] ?? b[activeStat] ?? 0) - (a.stats?.[activeStat] ?? a[activeStat] ?? 0)),"
+    },
+    {
+      "type": "removed",
+      "line": 240,
+      "content": "    [players, activeStat]"
+    },
+    {
+      "type": "removed",
+      "line": 241,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 242,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 243,
+      "content": "  // Team stats derived from real matches"
+    },
+    {
+      "type": "removed",
+      "line": 244,
+      "content": "  const teamStats = useMemo(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 245,
+      "content": "    const s = {};"
+    },
+    {
+      "type": "removed",
+      "line": 246,
+      "content": "    matches.filter(m => m.status==='finished' && m.home_score!=null && m.away_score!=null).forEach(m => {"
+    },
+    {
+      "type": "removed",
+      "line": 247,
+      "content": "      const home=m.home, away=m.away, hs=Number(m.home_score), as_=Number(m.away_score);"
+    },
+    {
+      "type": "removed",
+      "line": 248,
+      "content": "      if (!home||!away||isNaN(hs)||isNaN(as_)) return;"
+    },
+    {
+      "type": "removed",
+      "line": 249,
+      "content": "      [home, away].forEach(t => { if (!s[t]) s[t]={name:t,goals:0,conceded:0,played:0,wins:0,draws:0,losses:0,cleanSheets:0}; });"
+    },
+    {
+      "type": "removed",
+      "line": 250,
+      "content": "      s[home].goals+=hs; s[home].conceded+=as_; s[home].played+=1;"
+    },
+    {
+      "type": "removed",
+      "line": 251,
+      "content": "      s[away].goals+=as_; s[away].conceded+=hs; s[away].played+=1;"
+    },
+    {
+      "type": "removed",
+      "line": 252,
+      "content": "      if (hs>as_){s[home].wins++;s[away].losses++;}"
+    },
+    {
+      "type": "removed",
+      "line": 253,
+      "content": "      else if(as_>hs){s[away].wins++;s[home].losses++;}"
+    },
+    {
+      "type": "removed",
+      "line": 254,
+      "content": "      else{s[home].draws++;s[away].draws++;}"
+    },
+    {
+      "type": "removed",
+      "line": 255,
+      "content": "      if (as_===0) s[home].cleanSheets++;"
+    },
+    {
+      "type": "removed",
+      "line": 256,
+      "content": "      if (hs===0)  s[away].cleanSheets++;"
+    },
+    {
+      "type": "removed",
+      "line": 257,
+      "content": "    });"
+    },
+    {
+      "type": "removed",
+      "line": 258,
+      "content": "    return Object.values(s);"
+    },
+    {
+      "type": "removed",
+      "line": 259,
+      "content": "  }, [matches]);"
+    },
+    {
+      "type": "removed",
+      "line": 260,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 261,
+      "content": "  const rankedTeams = useMemo(() =>"
+    },
+    {
+      "type": "removed",
+      "line": 262,
+      "content": "    [...teamStats].sort((a,b)=>b[teamTab]-a[teamTab]).filter(t=>t[teamTab]>0),"
+    },
+    {
+      "type": "removed",
+      "line": 263,
+      "content": "    [teamStats, teamTab]"
+    },
+    {
+      "type": "removed",
+      "line": 264,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 265,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 266,
+      "content": "  // Summary numbers"
+    },
+    {
+      "type": "removed",
+      "line": 267,
+      "content": "  const finishedCount = matches.filter(m=>m.status==='finished').length;"
+    },
+    {
+      "type": "removed",
+      "line": 268,
+      "content": "  const totalGoals = teamStats.reduce((s,t)=>s+t.goals,0)/2;"
+    },
+    {
+      "type": "removed",
+      "line": 269,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 270,
+      "content": "  function TabBar({ tabs, active, onChange, small }) {"
+    },
+    {
+      "type": "removed",
+      "line": 271,
+      "content": "    return ("
+    },
+    {
+      "type": "removed",
+      "line": 272,
+      "content": "      <div style={{display:'flex',gap:'6px',flexWrap:'wrap',marginBottom:'16px'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 273,
+      "content": "        {tabs.map(t=>("
+    },
+    {
+      "type": "removed",
+      "line": 274,
+      "content": "          <button key={t.key} onClick={()=>onChange(t.key)} style={{"
+    },
+    {
+      "type": "removed",
+      "line": 275,
+      "content": "            padding: small?'6px 14px':'8px 18px', borderRadius:'24px',"
+    },
+    {
+      "type": "removed",
+      "line": 276,
+      "content": "            fontWeight:700, fontSize: small?'12px':'13px', whiteSpace:'nowrap',"
+    },
+    {
+      "type": "removed",
+      "line": 277,
+      "content": "            cursor:'pointer', transition:'all 0.15s', border:'none',"
+    },
+    {
+      "type": "removed",
+      "line": 278,
+      "content": "            background: active===t.key?'linear-gradient(135deg,#003366,#0055AA)':'var(--bg-card)',"
+    },
+    {
+      "type": "removed",
+      "line": 279,
+      "content": "            color: active===t.key?'white':'var(--text-muted)',"
+    },
+    {
+      "type": "removed",
+      "line": 280,
+      "content": "            boxShadow: active===t.key?'0 4px 12px rgba(0,51,102,0.3)':'var(--shadow-card)',"
+    },
+    {
+      "type": "removed",
+      "line": 281,
+      "content": "          }}>{t.label}</button>"
+    },
+    {
+      "type": "removed",
+      "line": 282,
+      "content": "        ))}"
+    },
+    {
+      "type": "removed",
+      "line": 283,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 284,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 285,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 286,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 287,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 288,
+      "content": "    <div style={{fontFamily:'Inter,sans-serif',background:'var(--bg-secondary)',minHeight:'100vh'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 289,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 290,
+      "content": "      {/* Header */}"
+    },
+    {
+      "type": "removed",
+      "line": 291,
+      "content": "      <div style={{background:'linear-gradient(135deg,#040d1a,#003366)',padding:'36px 24px 28px',borderBottom:'1px solid rgba(255,215,0,0.15)'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 292,
+      "content": "        <div style={{maxWidth:'1280px',margin:'0 auto'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 293,
+      "content": "          <h1 style={{fontSize:'32px',fontWeight:900,color:'white',margin:0,letterSpacing:'-0.02em'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 294,
+      "content": "            <span className=\"text-gradient-gold\">Tournament Statistics</span>"
+    },
+    {
+      "type": "removed",
+      "line": 295,
+      "content": "          </h1>"
+    },
+    {
+      "type": "removed",
+      "line": 296,
+      "content": "          <p style={{color:'rgba(255,255,255,0.5)',fontSize:'14px',marginTop:'8px',marginBottom:0}}>"
+    },
+    {
+      "type": "removed",
+      "line": 297,
+      "content": "            FIFA World Cup 2026 \u00b7 Individual players & team performance"
+    },
+    {
+      "type": "removed",
+      "line": 298,
+      "content": "          </p>"
+    },
+    {
+      "type": "removed",
+      "line": 299,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 300,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 301,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 302,
+      "content": "      {/* Summary bar */}"
+    },
+    {
+      "type": "removed",
+      "line": 303,
+      "content": "      <div style={{background:'var(--navy-600)',padding:'14px 24px',borderBottom:'1px solid rgba(255,255,255,0.06)'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 304,
+      "content": "        <div style={{maxWidth:'1280px',margin:'0 auto',display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(140px,1fr))',gap:'1px',background:'rgba(255,255,255,0.08)',borderRadius:'10px',overflow:'hidden'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 305,
+      "content": "          {["
+    },
+    {
+      "type": "removed",
+      "line": 306,
+      "content": "            {label:'Matches Played',  value: finishedCount},"
+    },
+    {
+      "type": "removed",
+      "line": 307,
+      "content": "            {label:'Total Goals',     value: Math.round(totalGoals)},"
+    },
+    {
+      "type": "removed",
+      "line": 308,
+      "content": "            {label:'Teams Tracked',   value: teamStats.length},"
+    },
+    {
+      "type": "removed",
+      "line": 309,
+      "content": "            {label:'Players Tracked', value: players.length},"
+    },
+    {
+      "type": "removed",
+      "line": 310,
+      "content": "          ].map((s,i)=>("
+    },
+    {
+      "type": "removed",
+      "line": 311,
+      "content": "            <div key={i} style={{background:'rgba(0,51,102,0.95)',padding:'12px 16px'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 312,
+      "content": "              <div style={{fontSize:'20px',fontWeight:900,color:'white'}}>{s.value}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 313,
+      "content": "              <div style={{fontSize:'10px',color:'rgba(255,255,255,0.4)',marginTop:'2px'}}>{s.label}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 314,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 315,
+      "content": "          ))}"
+    },
+    {
+      "type": "removed",
+      "line": 316,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 317,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 318,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 319,
+      "content": "      <div style={{maxWidth:'1280px',margin:'0 auto',padding:'28px 24px',display:'grid',gridTemplateColumns:'repeat(auto-fit, minmax(420px, 1fr))',gap:'32px'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 320,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 321,
+      "content": "        {/* \u2500\u2500 LEFT: Individual Player Stats \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */}"
+    },
+    {
+      "type": "removed",
+      "line": 322,
+      "content": "        <div>"
+    },
+    {
+      "type": "removed",
+      "line": 323,
+      "content": "          <SectionHeader"
+    },
+    {
+      "type": "removed",
+      "line": 324,
+      "content": "            title=\"Player Stats\""
+    },
+    {
+      "type": "removed",
+      "line": 325,
+      "content": "            subtitle=\"Individual tournament performance\""
+    },
+    {
+      "type": "removed",
+      "line": 326,
+      "content": "          />"
+    },
+    {
+      "type": "removed",
+      "line": 327,
+      "content": "          <TabBar tabs={PLAYER_TABS} active={playerTab} onChange={setPlayerTab} />"
+    },
+    {
+      "type": "removed",
+      "line": 328,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 329,
+      "content": "          <div style={{background:'var(--bg-card)',borderRadius:'16px',border:'1px solid var(--border)',overflow:'hidden',boxShadow:'var(--shadow-card)'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 330,
+      "content": "            {rankedPlayers.length === 0 ? ("
+    },
+    {
+      "type": "removed",
+      "line": 331,
+      "content": "              <div style={{padding:'48px',textAlign:'center',color:'var(--text-muted)'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 332,
+      "content": "                <p style={{margin:0,fontSize:'16px',fontWeight:600}}>No data for this category</p>"
+    },
+    {
+      "type": "removed",
+      "line": 333,
+      "content": "                <p style={{margin:'6px 0 0',fontSize:'13px',opacity:0.6}}>Try another tab</p>"
+    },
+    {
+      "type": "removed",
+      "line": 334,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 335,
+      "content": "            ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 336,
+      "content": "              rankedPlayers.map((p,i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 337,
+      "content": "                <PlayerCard key={p.id||i} player={p} rank={i+1} statKey={activeStat} unit={activeUnit} />"
+    },
+    {
+      "type": "removed",
+      "line": 338,
+      "content": "              ))"
+    },
+    {
+      "type": "removed",
+      "line": 339,
+      "content": "            )}"
+    },
+    {
+      "type": "removed",
+      "line": 340,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 341,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 342,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 343,
+      "content": "        {/* \u2500\u2500 RIGHT: Team Stats \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */}"
+    },
+    {
+      "type": "removed",
+      "line": 344,
+      "content": "        <div>"
+    },
+    {
+      "type": "removed",
+      "line": 345,
+      "content": "          <SectionHeader"
+    },
+    {
+      "type": "removed",
+      "line": 346,
+      "content": "            title=\"Team Stats\""
+    },
+    {
+      "type": "removed",
+      "line": 347,
+      "content": "            subtitle=\"Computed from live match results\""
+    },
+    {
+      "type": "removed",
+      "line": 348,
+      "content": "          />"
+    },
+    {
+      "type": "removed",
+      "line": 349,
+      "content": "          <TabBar tabs={TEAM_TABS} active={teamTab} onChange={setTeamTab} small />"
+    },
+    {
+      "type": "removed",
+      "line": 350,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 351,
+      "content": "          <div style={{background:'var(--bg-card)',borderRadius:'16px',border:'1px solid var(--border)',overflow:'hidden',boxShadow:'var(--shadow-card)'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 352,
+      "content": "            {/* Column header */}"
+    },
+    {
+      "type": "removed",
+      "line": 353,
+      "content": "            <div style={{display:'grid',gridTemplateColumns:'36px 1fr 56px 56px 56px 56px 72px',gap:'8px',alignItems:'center',padding:'10px 16px',background:'rgba(0,51,102,0.06)',borderBottom:'1px solid var(--border)'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 354,
+      "content": "              {['#','Team','P','W','GF','GA','CS'].map((h,i)=>("
+    },
+    {
+      "type": "removed",
+      "line": 355,
+      "content": "                <div key={i} style={{fontSize:'10px',fontWeight:800,color:'var(--text-muted)',textTransform:'uppercase',letterSpacing:'0.05em',textAlign:i>1?'center':'left'}}>{h}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 356,
+      "content": "              ))}"
+    },
+    {
+      "type": "removed",
+      "line": 357,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 358,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 359,
+      "content": "            {rankedTeams.length === 0 ? ("
+    },
+    {
+      "type": "removed",
+      "line": 360,
+      "content": "              <div style={{padding:'40px',textAlign:'center',color:'var(--text-muted)'}}>"
+    },
+    {
+      "type": "removed",
+      "line": 361,
+      "content": "                <p style={{margin:0,fontSize:'14px'}}>Stats appear once matches are finished</p>"
+    },
+    {
+      "type": "removed",
+      "line": 362,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 363,
+      "content": "            ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 364,
+      "content": "              rankedTeams.map((t,i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 365,
+      "content": "                <TeamRow key={t.name} team={t} rank={i+1} activeKey={teamTab} />"
+    },
+    {
+      "type": "removed",
+      "line": 366,
+      "content": "              ))"
+    },
+    {
+      "type": "removed",
+      "line": 367,
+      "content": "            )}"
+    },
+    {
+      "type": "removed",
+      "line": 368,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 369,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 370,
+      "content": "          <p style={{fontSize:'11px',color:'var(--text-muted)',margin:'10px 0 0',opacity:0.6}}>"
+    },
+    {
+      "type": "removed",
+      "line": 371,
+      "content": "            P=Played \u00b7 W=Wins \u00b7 GF=Goals For \u00b7 GA=Goals Against \u00b7 CS=Clean Sheets"
+    },
+    {
+      "type": "removed",
+      "line": 372,
+      "content": "          </p>"
+    },
+    {
+      "type": "removed",
+      "line": 373,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 374,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 375,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 376,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 377,
+      "content": "      <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>"
+    },
+    {
+      "type": "removed",
+      "line": 378,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 379,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 380,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 380,
+    "added": 0,
+    "removed": 378,
+    "modified": 2,
+    "unchanged": 0
+  }
+}
