@@ -1,0 +1,698 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\SplashScreen.jsx",
+  "timestamp": 1795008719.6031036,
+  "summary": "Migrated `SplashScreen.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: medium",
+  "plan": {
+    "order": 14,
+    "module": "fifa_2026_wc_prediction.frontend.src.SplashScreen",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\SplashScreen.jsx",
+    "lines_of_code": 120,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\SplashScreen.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\SplashScreen.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\SplashScreen.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 122.47,
+      "new_time_ms": 51.94,
+      "change_pct": -57.59,
+      "regression": false,
+      "details": "Performance within acceptable range (-57.6%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.72,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import React, { useState, useEffect } from 'react';",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "import { Trophy } from 'lucide-react';",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": "export default function SplashScreen({ onEnter }) {"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "  const [phase, setPhase] = useState(0); // 0=logo, 1=title, 2=btn"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "  useEffect(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "    const t1 = setTimeout(() => setPhase(1), 400);"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "    const t2 = setTimeout(() => setPhase(2), 900);"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "    return () => { clearTimeout(t1); clearTimeout(t2); };"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "  }, []);"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "    <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "      position: 'fixed', inset: 0, zIndex: 9999,"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "      background: 'linear-gradient(135deg, #020c1b 0%, #003366 50%, #040d1a 100%)',"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "      display: 'flex', alignItems: 'center', justifyContent: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "      flexDirection: 'column',"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "      fontFamily: 'Inter, sans-serif',"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "    }}>"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "      {/* Background pattern */}"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "      <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "        position: 'absolute', inset: 0, opacity: 0.04,"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "        backgroundImage: 'radial-gradient(circle, #FFD700 1px, transparent 1px)',"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "        backgroundSize: '32px 32px',"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "      }} />"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "      {/* Gold top glow */}"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "      <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "        position: 'absolute', top: '-100px', left: '50%', transform: 'translateX(-50%)',"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "        width: '500px', height: '300px',"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "        background: 'radial-gradient(ellipse, rgba(255,215,0,0.12) 0%, transparent 70%)',"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "        pointerEvents: 'none',"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "      }} />"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "      {/* Card */}"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "      <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "        background: 'rgba(7, 20, 40, 0.9)',"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "        border: '1px solid rgba(255,215,0,0.15)',"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "        borderRadius: '24px',"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "        padding: '48px 40px',"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "        width: '100%', maxWidth: '400px',"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "        margin: '16px',"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "        boxShadow: '0 32px 80px rgba(0,0,0,0.6)',"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "        backdropFilter: 'blur(20px)',"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "        textAlign: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "        position: 'relative', overflow: 'hidden',"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "      }}>"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "        {/* Gold top bar */}"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '3px', background: 'linear-gradient(90deg, transparent, #FFD700 30%, #0066CC 70%, transparent)' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "        {/* Trophy Icon */}"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "        <div"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "          className=\"animate-float\""
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "          style={{"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "            width: '96px', height: '96px', margin: '0 auto 24px',"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "            background: 'linear-gradient(135deg, #FFD700 0%, #B8860B 100%)',"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "            borderRadius: '50%',"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "            display: 'flex', alignItems: 'center', justifyContent: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "            boxShadow: '0 0 60px rgba(255,215,0,0.3), 0 8px 32px rgba(0,0,0,0.4)',"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "            opacity: phase >= 0 ? 1 : 0,"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "            transition: 'opacity 0.5s',"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "          }}"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "        >"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "          <Trophy size={48} color=\"#003366\" strokeWidth={2} />"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "        {/* Title */}"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "        <div style={{ opacity: phase >= 1 ? 1 : 0, transform: phase >= 1 ? 'none' : 'translateY(12px)', transition: 'all 0.5s' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "          <h1 style={{ fontSize: '28px', fontWeight: 900, color: '#FFD700', letterSpacing: '-0.02em', marginBottom: '6px', textTransform: 'uppercase' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "            WORLD CUP 2026\u2122"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "          </h1>"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "          <p style={{ fontSize: '12px', color: 'rgba(255,215,0,0.55)', letterSpacing: '0.15em', textTransform: 'uppercase', fontFamily: 'monospace', marginBottom: '8px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "            Predictions & Analytics"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "          </p>"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "          <p style={{ fontSize: '13px', color: 'rgba(255,255,255,0.45)', lineHeight: 1.6 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "            AI-powered forecasts \u2022 Live scores \u2022 Bracket projection"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "          </p>"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "        {/* Stats strip */}"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "        <div style={{ display: 'flex', justifyContent: 'center', gap: '24px', margin: '24px 0', opacity: phase >= 1 ? 1 : 0, transition: 'all 0.6s 0.1s' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "          {[['48', 'Teams'], ['2026', 'Edition'], ['AI', 'Powered']].map(([val, lbl]) => ("
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "            <div key={lbl} style={{ textAlign: 'center' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "              <div style={{ fontSize: '20px', fontWeight: 900, color: '#FFD700' }}>{val}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "              <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{lbl}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "          ))}"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "        {/* CTA */}"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "        <div style={{ opacity: phase >= 2 ? 1 : 0, transform: phase >= 2 ? 'none' : 'translateY(8px)', transition: 'all 0.5s' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "          <button"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "            id=\"splash-enter-btn\""
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "            onClick={onEnter}"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "            style={{"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "              width: '100%', padding: '14px',"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "              background: 'linear-gradient(135deg, #FFD700, #B8860B)',"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "              color: '#020c1b', border: 'none', borderRadius: '12px',"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "              fontSize: '14px', fontWeight: 900, cursor: 'pointer',"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "              letterSpacing: '0.05em', textTransform: 'uppercase',"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "              fontFamily: 'Inter, sans-serif',"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "              boxShadow: '0 4px 24px rgba(255,215,0,0.3)',"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "              transition: 'all 0.2s',"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "            }}"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "            onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 32px rgba(255,215,0,0.45)'; }}"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "            onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = '0 4px 24px rgba(255,215,0,0.3)'; }}"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "          >"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "            Enter Dashboard \u2192"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "          </button>"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "      {/* Bottom note */}"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "      <p style={{ marginTop: '20px', fontSize: '11px', color: 'rgba(255,255,255,0.2)', position: 'relative' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "        Not affiliated with FIFA \u2022 For entertainment purposes only"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "      </p>"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "medium",
+  "flags": [],
+  "lines_changed": {
+    "total": 120,
+    "added": 0,
+    "removed": 118,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

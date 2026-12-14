@@ -1,0 +1,1310 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\backend\\bracket_projection.py",
+  "timestamp": 1795008693.1409605,
+  "summary": "Migrated `bracket_projection.py`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 2,
+    "module": "fifa_2026_wc_prediction.backend.bracket_projection",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\backend\\bracket_projection.py",
+    "lines_of_code": 222,
+    "depends_on": [],
+    "depended_by": [
+      "fifa_2026_wc_prediction.backend.main"
+    ],
+    "criticality": 2.41,
+    "complexity": 2.82,
+    "flags": [],
+    "context": {
+      "module_docstring": "bracket_projection.py \u2014 forward projection of matches that haven't been paired yet\n====================================================================================\n\nThis is deliberately a SEPARATE concern from main.py's /api/matches:\n\n  /api/matches              -> real fixtures: upcoming (already scheduled),\n                                live, finished. Ground truth, no simulation.\n  /api/bracket-projection    -> THIS module. For rounds where the actual\n                                matchup isn't determined yet (e.g. the real\n                                World Cup semifinal/final pairings don't\n                                exist until the quarterfinals finish), this\n                                runs your notebook's Elo+Poisson model forward\n                                thousands of times to estimate: who's likely\n                                to reach the semis, who reaches the final,\n                                and \u2014 for the most probable finalists \u2014 a\n                                predicted scoreline.\n\nHow \"alive\" teams are determined\n---------------------------------\nA team is eliminated the moment they lose a real knockout match, or finish\noutside their group's qualifying spots. Everyone else is \"alive\" and gets\ncarried forward into the simulation. This is computed directly from the\nlive match feed \u2014 no manual bookkeeping needed.\n\nKnown limitation, stated plainly\n---------------------------------\nFIFA's actual bracket is a fixed tree (Quarterfinal 1's winner plays\nQuarterfinal 2's winner \u2014 not a random draw among all remaining teams).\nOnce real fixtures for a round exist in the live feed, we use those exact\npairings. For rounds that don't have real fixtures yet, we approximate the\nremaining bracket the same way your notebook's Section 10 does: seed by\nadjusted-rating tier rather than trying to guess FIFA's exact future\nplaceholder slots. This is an approximation, not a leak of real bracket\ndata \u2014 treat \"projected semifinalists\" as \"who the model rates likely to\nget there\", not \"confirmed bracket slot.\"\n\nRequires (see notebook_export_snippet.txt):\n  team_ratings.csv     \u2014 team, elo_adjusted\n  poisson_coeffs.json  \u2014 {\"b0\": ..., \"b1\": ...}",
+      "comments": [
+        "# Knuth's algorithm \u2014 no numpy/scipy dependency needed for this module.",
+        "# Most likely scoreline = round each expected-goals figure.",
+        "# Resolve any already-real fixtures first, so their winners correctly",
+        "# feed into whatever later round we're projecting.",
+        "# Seed the remaining bracket by rating strength \u2014 strongest vs",
+        "# weakest, next-strongest vs next-weakest \u2014 same tier-seeding",
+        "# approximation as your notebook's Section 10."
+      ],
+      "function_docs": {
+        "predict_single_match": "Deterministic prediction (most likely scoreline) for a KNOWN matchup.",
+        "determine_alive_teams": "all_teams: every team still in scope at the START of the round you're\n           projecting from (pass in e.g. the R16 field once group stage\n           is done \u2014 main.py derives this from group standings).\nfinished_ko_matches: [{home, away, home_score, away_score}, ...] for\n           knockout matches that have actually been played.",
+        "project_remaining_bracket": "known_future_fixtures: real, already-paired-but-unplayed matches from the\n    live feed, e.g. [{\"stage\": \"QF\", \"home\": \"France\", \"away\": \"Brazil\"}].\n    These are predicted directly (no simulation needed \u2014 the matchup is real).\n\nFor teams alive but NOT in a known fixture yet (their next opponent isn't\ndetermined), we Monte Carlo the rest of the bracket by rating-tier seeding,\nsame approach as your notebook's Section 10."
+      },
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\backend\\bracket_projection.py",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "main",
+          "is_definition": false
+        },
+        {
+          "table": "the",
+          "is_definition": false
+        },
+        {
+          "table": "collections",
+          "is_definition": false
+        },
+        {
+          "table": "group",
+          "is_definition": false
+        },
+        {
+          "table": "whatever",
+          "is_definition": false
+        }
+      ],
+      "configs_used": [
+        "TEAM_RATINGS_CSV",
+        "POISSON_COEFFS_JSON",
+        "PROJECTION_SIMS"
+      ]
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\backend\\bracket_projection.py",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\backend\\bracket_projection.py",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 141.88,
+      "new_time_ms": 56.5,
+      "change_pct": -60.18,
+      "regression": false,
+      "details": "Performance within acceptable range (-60.2%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [
+    {
+      "record_id": "kr_4_1788332753",
+      "error_type": "migration_failure",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Calculator Module (Python 2 style)\nDemonstrates various Python 2 patterns that need migration.\n\"\"\"\n\nimport string\nimport sys\n\n\nclass Calculator:\n    \"\"\"A simple calculator with Python 2 patterns.\"\"\"\n    \n    def __init__(self, name=\"Calculator\"):\n        self.name ",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Calculator Module (Python 2 style)\nDemonstrates various Python 2 patterns that need migration.\n\"\"\"\n\nimport string\nimport sys\n\n\nclass Calculator:\n    \"\"\"A simple calculator with Python 2 patterns.\"\"\"\n    \n    def __init__(self, name=\"Calculator\"):\n        self.name ",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 6,
+      "timestamp": 1788332753.2524288
+    },
+    {
+      "record_id": "kr_5_1788332816",
+      "error_type": "migration_failure",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Data Processor (Python 2 style)\nProcesses CSV-like data using Python 2 patterns.\nImports from calculator and string_utils to demonstrate dependencies.\n\"\"\"\n\nimport csv\nimport sys\nfrom calculator import Calculator\nfrom string_utils import truncate_string, capitalize_",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Data Processor (Python 2 style)\nProcesses CSV-like data using Python 2 patterns.\nImports from calculator and string_utils to demonstrate dependencies.\n\"\"\"\n\nimport csv\nimport sys\nfrom calculator import Calculator\nfrom string_utils import truncate_string, capitalize_",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 6,
+      "timestamp": 1788332816.1376936
+    },
+    {
+      "record_id": "kr_6_1788332881",
+      "error_type": "migration_failure",
+      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs', 'TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, basestring):\n        raise TypeError, \"Expected a string\"\n",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, str):\n        raise TypeError(\"Expected a string\")\n    pri",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 6,
+      "timestamp": 1788332881.9178216
+    },
+    {
+      "record_id": "kr_7_1788332948",
+      "error_type": "migration_failure",
+      "error_pattern": "['SECURITY: 0 critical, 3 high severity findings', 'TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Web Handler (Python 2 style)\nSimulates a basic web request handler with ORM-like models.\nDemonstrates database/schema awareness (Feature 14).\n\"\"\"\n\nimport sys\nimport json\n\n# Simulated ORM base (Feature 14 detection)\nclass Model:\n    \"\"\"Base ORM model class (simulate",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 6,
+      "timestamp": 1788332948.1585083
+    },
+    {
+      "record_id": "kr_8_1788540525",
+      "error_type": "migration_failure",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "# Calculator module\ndef add(a, b):\n    print \"Adding numbers\"\n    return a + b\n",
+      "fix_applied": "# Calculator module\ndef add(a, b):\n    print(\"Adding numbers\")\n    return a + b\n",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 7,
+      "timestamp": 1788540525.5068958
+    }
+  ],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "\"\"\"",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "bracket_projection.py \u2014 forward projection of matches that haven't been paired yet",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": "===================================================================================="
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "This is deliberately a SEPARATE concern from main.py's /api/matches:"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "  /api/matches              -> real fixtures: upcoming (already scheduled),"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "                                live, finished. Ground truth, no simulation."
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "  /api/bracket-projection    -> THIS module. For rounds where the actual"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "                                matchup isn't determined yet (e.g. the real"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "                                World Cup semifinal/final pairings don't"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "                                exist until the quarterfinals finish), this"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "                                runs your notebook's Elo+Poisson model forward"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "                                thousands of times to estimate: who's likely"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "                                to reach the semis, who reaches the final,"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "                                and \u2014 for the most probable finalists \u2014 a"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "                                predicted scoreline."
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "How \"alive\" teams are determined"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "---------------------------------"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "A team is eliminated the moment they lose a real knockout match, or finish"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "outside their group's qualifying spots. Everyone else is \"alive\" and gets"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "carried forward into the simulation. This is computed directly from the"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "live match feed \u2014 no manual bookkeeping needed."
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "Known limitation, stated plainly"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "---------------------------------"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "FIFA's actual bracket is a fixed tree (Quarterfinal 1's winner plays"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "Quarterfinal 2's winner \u2014 not a random draw among all remaining teams)."
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "Once real fixtures for a round exist in the live feed, we use those exact"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "pairings. For rounds that don't have real fixtures yet, we approximate the"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "remaining bracket the same way your notebook's Section 10 does: seed by"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "adjusted-rating tier rather than trying to guess FIFA's exact future"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "placeholder slots. This is an approximation, not a leak of real bracket"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "data \u2014 treat \"projected semifinalists\" as \"who the model rates likely to"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "get there\", not \"confirmed bracket slot.\""
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "Requires (see notebook_export_snippet.txt):"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "  team_ratings.csv     \u2014 team, elo_adjusted"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "  poisson_coeffs.json  \u2014 {\"b0\": ..., \"b1\": ...}"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "\"\"\""
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "import json"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "import math"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "import os"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "import random"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "from collections import defaultdict"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "import pandas as pd"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "TEAM_RATINGS_CSV = os.environ.get(\"TEAM_RATINGS_CSV\", \"./team_ratings.csv\")"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "POISSON_COEFFS_JSON = os.environ.get(\"POISSON_COEFFS_JSON\", \"./poisson_coeffs.json\")"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "N_SIMS = int(os.environ.get(\"PROJECTION_SIMS\", \"5000\"))"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "_ratings: dict[str, float] = {}"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "_b0, _b1 = None, None"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "def load_model():"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "    global _ratings, _b0, _b1"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "    if not os.path.exists(TEAM_RATINGS_CSV) or not os.path.exists(POISSON_COEFFS_JSON):"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "        print(\"[warn] team_ratings.csv / poisson_coeffs.json not found \u2014 \""
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "              \"run the export snippet in your notebook. Projection endpoint will 503 until then.\")"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "        return"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "    df = pd.read_csv(TEAM_RATINGS_CSV)"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "    _ratings = dict(zip(df.team, df.elo_adjusted))"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "    with open(POISSON_COEFFS_JSON) as f:"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "        coeffs = json.load(f)"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "    _b0, _b1 = coeffs[\"b0\"], coeffs[\"b1\"]"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "def model_ready() -> bool:"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "    return bool(_ratings) and _b0 is not None"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "def rating(team: str) -> float:"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "    return _ratings.get(team, 1500.0)  # unseen team -> neutral default"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "def exp_goals(delta: float) -> float:"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "    return max(0.15, math.exp(_b0 + _b1 * delta / 100.0))"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "def win_prob(a: str, b: str, neutral=True) -> float:"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "    ha = 0 if neutral else 100"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "    return 1 / (1 + 10 ** (-((rating(a) - rating(b)) + ha) / 400))"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "def sim_score(a: str, b: str, neutral=True):"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "    ha = 0 if neutral else 100"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "    mh = exp_goals((rating(a) - rating(b)) + ha)"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "    ma = exp_goals((rating(b) - rating(a)) - ha)"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "    return _poisson_sample(mh), _poisson_sample(ma)"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "def _poisson_sample(mu: float) -> int:"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "    # Knuth's algorithm \u2014 no numpy/scipy dependency needed for this module."
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "    L, k, p = math.exp(-mu), 0, 1.0"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "    while True:"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "        k += 1"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "        p *= random.random()"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "        if p <= L:"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "            return k - 1"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "def predict_single_match(a: str, b: str, neutral=True):"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "    \"\"\"Deterministic prediction (most likely scoreline) for a KNOWN matchup.\"\"\""
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "    p_a = win_prob(a, b, neutral)"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "    ha = 0 if neutral else 100"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "    mh = exp_goals((rating(a) - rating(b)) + ha)"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "    ma = exp_goals((rating(b) - rating(a)) - ha)"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "    # Most likely scoreline = round each expected-goals figure."
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "    gh, ga = round(mh), round(ma)"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "    winner = a if p_a > 0.5 else b"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "    return {"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "        \"home\": a, \"away\": b,"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "        \"p_home\": round(p_a, 3), \"p_away\": round(1 - p_a, 3),"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "        \"predicted_score\": f\"{gh}-{ga}\","
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "        \"predicted_winner\": winner,"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "def determine_alive_teams(all_teams: list[str], finished_ko_matches: list[dict]) -> set[str]:"
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "    \"\"\""
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "    all_teams: every team still in scope at the START of the round you're"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "               projecting from (pass in e.g. the R16 field once group stage"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "               is done \u2014 main.py derives this from group standings)."
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "    finished_ko_matches: [{home, away, home_score, away_score}, ...] for"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "               knockout matches that have actually been played."
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "    \"\"\""
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "    alive = set(all_teams)"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "    for m in finished_ko_matches:"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "        loser = m[\"home\"] if m[\"home_score\"] < m[\"away_score\"] else m[\"away\"]"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "        alive.discard(loser)"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "    return alive"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "def project_remaining_bracket(alive_teams: list[str], known_future_fixtures: list[dict]):"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "    \"\"\""
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "    known_future_fixtures: real, already-paired-but-unplayed matches from the"
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "        live feed, e.g. [{\"stage\": \"QF\", \"home\": \"France\", \"away\": \"Brazil\"}]."
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "        These are predicted directly (no simulation needed \u2014 the matchup is real)."
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "    For teams alive but NOT in a known fixture yet (their next opponent isn't"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "    determined), we Monte Carlo the rest of the bracket by rating-tier seeding,"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": "    same approach as your notebook's Section 10."
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "    \"\"\""
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "    if not model_ready():"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "        raise RuntimeError(\"Model not loaded \u2014 export team_ratings.csv and poisson_coeffs.json\")"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "    direct_predictions = [predict_single_match(f[\"home\"], f[\"away\"]) for f in known_future_fixtures]"
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "    paired_teams = {t for f in known_future_fixtures for t in (f[\"home\"], f[\"away\"])}"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "    unpaired = [t for t in alive_teams if t not in paired_teams]"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "    reach_sf = defaultdict(int)"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "    reach_final = defaultdict(int)"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "    win_it_all = defaultdict(int)"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "    for _ in range(N_SIMS):"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "        # Resolve any already-real fixtures first, so their winners correctly"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "        # feed into whatever later round we're projecting."
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "        pool = []"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "        for f in known_future_fixtures:"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "            p = win_prob(f[\"home\"], f[\"away\"])"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "            pool.append(f[\"home\"] if random.random() < p else f[\"away\"])"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "        pool.extend(unpaired)"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "        # Seed the remaining bracket by rating strength \u2014 strongest vs"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "        # weakest, next-strongest vs next-weakest \u2014 same tier-seeding"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "        # approximation as your notebook's Section 10."
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "        round_teams = sorted(pool, key=lambda t: -rating(t))"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "        if len(round_teams) % 2 == 1:"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "            round_teams = round_teams[:-1]  # drop the odd one out (edge case safeguard)"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "        n_rounds = _rounds_needed(len(round_teams))"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "        stage_names = [\"QF\", \"SF\", \"Final\"][-n_rounds:] if n_rounds else []"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "        for stage in stage_names:"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "            if len(round_teams) < 2:"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": "                break"
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "            half = len(round_teams) // 2"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "            top_half, bottom_half = round_teams[:half], list(reversed(round_teams[half:]))"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "            next_round = []"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "            for a, b in zip(top_half, bottom_half):"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "                p = win_prob(a, b)"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": "                next_round.append(a if random.random() < p else b)"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "            if stage == \"QF\":"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "                for t in next_round:"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "                    reach_sf[t] += 1"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": "            elif stage == \"SF\":"
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "                for t in next_round:"
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": "                    reach_final[t] += 1"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": "            elif stage == \"Final\":"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": "                win_it_all[next_round[0]] += 1"
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": "            round_teams = next_round"
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": "    total = N_SIMS"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": "    projection = {"
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": "        \"reach_semifinal_pct\": {t: round(100 * c / total, 1) for t, c in sorted(reach_sf.items(), key=lambda x: -x[1])[:8]},"
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": "        \"reach_final_pct\": {t: round(100 * c / total, 1) for t, c in sorted(reach_final.items(), key=lambda x: -x[1])[:8]},"
+    },
+    {
+      "type": "removed",
+      "line": 203,
+      "content": "        \"win_it_all_pct\": {t: round(100 * c / total, 1) for t, c in sorted(win_it_all.items(), key=lambda x: -x[1])[:8]},"
+    },
+    {
+      "type": "removed",
+      "line": 204,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 205,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 206,
+      "content": "    most_likely_final = None"
+    },
+    {
+      "type": "removed",
+      "line": 207,
+      "content": "    if projection[\"reach_final_pct\"]:"
+    },
+    {
+      "type": "removed",
+      "line": 208,
+      "content": "        top2 = list(projection[\"reach_final_pct\"].keys())[:2]"
+    },
+    {
+      "type": "removed",
+      "line": 209,
+      "content": "        if len(top2) == 2:"
+    },
+    {
+      "type": "removed",
+      "line": 210,
+      "content": "            most_likely_final = predict_single_match(top2[0], top2[1])"
+    },
+    {
+      "type": "removed",
+      "line": 211,
+      "content": "            most_likely_final[\"note\"] = \"Most probable finalists per simulation, not a confirmed bracket slot.\""
+    },
+    {
+      "type": "removed",
+      "line": 212,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 213,
+      "content": "    return {"
+    },
+    {
+      "type": "removed",
+      "line": 214,
+      "content": "        \"known_fixture_predictions\": direct_predictions,"
+    },
+    {
+      "type": "removed",
+      "line": 215,
+      "content": "        \"simulated_projection\": projection,"
+    },
+    {
+      "type": "removed",
+      "line": 216,
+      "content": "        \"most_likely_final\": most_likely_final,"
+    },
+    {
+      "type": "removed",
+      "line": 217,
+      "content": "        \"sims_run\": N_SIMS,"
+    },
+    {
+      "type": "removed",
+      "line": 218,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 219,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 220,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 221,
+      "content": "def _rounds_needed(n_teams: int) -> int:"
+    },
+    {
+      "type": "removed",
+      "line": 222,
+      "content": "    return max(1, math.ceil(math.log2(max(n_teams, 2))))"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 222,
+    "added": 0,
+    "removed": 220,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

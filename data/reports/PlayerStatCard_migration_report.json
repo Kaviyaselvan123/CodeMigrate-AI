@@ -1,0 +1,497 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\PlayerStatCard.jsx",
+  "timestamp": 1795008730.1535058,
+  "summary": "Migrated `PlayerStatCard.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 19,
+    "module": "fifa_2026_wc_prediction.frontend.src.components.PlayerStatCard",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\PlayerStatCard.jsx",
+    "lines_of_code": 78,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [
+        "// If the API provided a crest but it fails, or if it didn't provide one, fetch from wikimedia"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\components\\PlayerStatCard.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "wikimedia",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\PlayerStatCard.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\PlayerStatCard.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 117.81,
+      "new_time_ms": 55.91,
+      "change_pct": -52.54,
+      "regression": false,
+      "details": "Performance within acceptable range (-52.5%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import React, { useState, useEffect } from 'react';",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "import { getWikimediaPlayerImage } from '../utils/wikimediaApi';",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": "const PlayerStatCard = ({ player, statType, rank }) => {"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "  const [photoUrl, setPhotoUrl] = useState(player.photo);"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": "  const [imgError, setImgError] = useState(false);"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "  "
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "  const statKey = statType === 'topScorers' ? 'goals' :"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "                  statType === 'assists' ? 'assists' :"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "                  statType === 'yellowCards' ? 'yellowCards' :"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "                  statType === 'redCards' ? 'redCards' : 'cleanSheets';"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "                  "
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "  const statValue = player[statKey];"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "  const isTop3 = rank <= 3;"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "  useEffect(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "    let isMounted = true;"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "    const fetchPhoto = async () => {"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "      // If the API provided a crest but it fails, or if it didn't provide one, fetch from wikimedia"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "      if (!player.photo || imgError) {"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "        const url = await getWikimediaPlayerImage(player.name, player.country);"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "        if (isMounted) {"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "          setPhotoUrl(url);"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "    };"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "    fetchPhoto();"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "    return () => { isMounted = false; };"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "  }, [player.name, player.country, player.photo, imgError]);"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "  const handleImgError = () => {"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "    if (!imgError) {"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "      setImgError(true);"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "      setPhotoUrl('/default-player.svg');"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "  };"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "    <div className={`flex items-center bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow duration-200 border ${isTop3 ? 'border-yellow-400' : 'border-gray-100'}`}>"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "      "
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "      {/* Rank */}"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "      <div className={`w-8 font-bold text-lg text-center mr-3 ${isTop3 ? 'text-yellow-500' : 'text-gray-400'}`}>"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "        #{rank}"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "      {/* Avatar */}"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "      <img"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "        src={photoUrl || '/default-player.svg'}"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "        alt={player.name}"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "        onError={handleImgError}"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "        className=\"w-12 h-12 rounded-full object-cover border-2 border-gray-50 mr-4 flex-shrink-0 bg-gray-100\""
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "      />"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "      {/* Info */}"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "      <div className=\"flex-1 min-w-0 mr-4\">"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "        <h4 className=\"m-0 text-[15px] font-bold text-gray-800 truncate\">"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "          {player.name}"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "        </h4>"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "        <div className=\"flex items-center text-[13px] text-gray-500 mt-0.5 truncate\">"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "          <span className={`fi fi-${player.countryCode} mr-1.5 text-base rounded-[2px] overflow-hidden`}></span>"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "          <span className=\"truncate\">{player.team}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "      {/* Stat Value */}"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "      <div className=\"text-right flex-shrink-0\">"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "        <div className=\"text-2xl font-black text-gray-900 leading-none\">"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "          {statValue}"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "        <div className=\"text-[10px] uppercase font-bold text-gray-400 mt-1 tracking-wider\">"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "          Total"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "export default PlayerStatCard;"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 78,
+    "added": 0,
+    "removed": 76,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

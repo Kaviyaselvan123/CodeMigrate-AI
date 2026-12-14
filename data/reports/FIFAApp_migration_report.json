@@ -1,0 +1,1505 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\FIFAApp.jsx",
+  "timestamp": 1795008704.561093,
+  "summary": "Migrated `FIFAApp.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 7,
+    "module": "fifa_2026_wc_prediction.frontend.src.FIFAApp",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\FIFAApp.jsx",
+    "lines_of_code": 272,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "Convert the mockData bracket format into the same shape that /api/matches\nreturns so all downstream pages work without any changes.",
+      "comments": [
+        "// Local fallback data \u2014 used when the backend is offline",
+        "/**",
+        "* Convert the mockData bracket format into the same shape that /api/matches",
+        "* returns so all downstream pages work without any changes.",
+        "*/",
+        "// Pre-built fallback matches from local mock data",
+        "// UI State",
+        "// Data State \u2014 initialised with local fallback so pages render immediately",
+        "// Projection State",
+        "// Derive live match state",
+        "// Dark mode",
+        "// Close mobile menu on resize",
+        "// Data fetching \u2014 falls back to mock data when backend is unreachable",
+        "// Backend is offline \u2014 keep using the fallback data already set",
+        "// Don't clear matches; keep the FALLBACK_MATCHES that were set at init"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\FIFAApp.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [
+        {
+          "path": "/${API_BASE}/api/matches",
+          "method": "GET",
+          "defined_in": "external"
+        },
+        {
+          "path": "/${API_BASE}/api/accuracy",
+          "method": "GET",
+          "defined_in": "external"
+        },
+        {
+          "path": "/${API_BASE}/api/bracket-projection",
+          "method": "GET",
+          "defined_in": "external"
+        }
+      ],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "the",
+          "is_definition": false
+        },
+        {
+          "table": "local",
+          "is_definition": false
+        },
+        {
+          "table": "backend",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\FIFAApp.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\FIFAApp.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 134.39,
+      "new_time_ms": 54.11,
+      "change_pct": -59.74,
+      "regression": false,
+      "details": "Performance within acceptable range (-59.7%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import React, { useState, useEffect, useCallback, useMemo } from 'react';",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "import Navbar from './Navbar';",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": "import Footer from './Footer';"
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": "import SplashScreen from './SplashScreen';"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": "import HomePage from './pages/HomePage';"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "import PredictionsPage from './pages/PredictionsPage';"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "import ResultsPage from './pages/ResultsPage';"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "import StandingsPage from './pages/StandingsPage';"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "import StatsPage from './pages/StatsPage';"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "import AboutPage from './pages/AboutPage';"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "import FixturesContent from './LiveScoresDashboard';"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "import BracketPage from './pages/BracketPage';"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "// Local fallback data \u2014 used when the backend is offline"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "import { generateMockData } from './data/mockData.js';"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": " * Convert the mockData bracket format into the same shape that /api/matches"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": " * returns so all downstream pages work without any changes."
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "function bracketMatchesToApiShape(bracketMatches) {"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "  const ROUND_MAP = {"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "    r16: 'round_of_16',"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "    qf: 'quarter_finals',"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "    sf: 'semi_finals',"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "    third_place: 'third_place',"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "    final: 'final',"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "  };"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "  return bracketMatches.map((m, idx) => ({"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "    id: m.id || idx,"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "    group: m.round === 'r16' ? 'Knockout' : null,"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "    stage: ROUND_MAP[m.round] || m.round,"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "    matchday: null,"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "    date: m.datetime || null,"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "    home: m.teamA || 'TBD',"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "    away: m.teamB || 'TBD',"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "    home_score: m.scoreA ?? null,"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "    away_score: m.scoreB ?? null,"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "    status: m.status,   // 'finished' | 'live' | 'scheduled'"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "    prediction: m.predictedWinner"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "      ? {"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "          predicted_winner: m.predictedWinner,"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "          p_home: m.predictionConfidence ? m.predictionConfidence / 100 : null,"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "          p_draw: null,"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "          p_away: m.predictionConfidence ? (1 - m.predictionConfidence / 100) / 2 : null,"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "          scoreline: m.predictedScoreA != null"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "            ? `${m.predictedScoreA}-${m.predictedScoreB}`"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "            : null,"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "          is_dynamic: true,"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "      : null,"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "    correct_winner: m.winner && m.predictedWinner"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "      ? m.winner === m.predictedWinner"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "      : undefined,"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "    is_simulated: false,"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "  }));"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "const API_BASE = 'http://localhost:8000';"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "const POLL_MS = 10000;"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "const PROJECTION_POLL_MS = 30000;"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "// Pre-built fallback matches from local mock data"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "const FALLBACK_MOCK = generateMockData();"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "const FALLBACK_MATCHES = bracketMatchesToApiShape(FALLBACK_MOCK.bracket);"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "export default function FIFAApp() {"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "  // UI State"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "  const [currentPage, setCurrentPage] = useState('home');"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "  const [darkMode, setDarkMode] = useState(false);"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "  const [showSplash, setShowSplash] = useState(true);"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "  // Data State \u2014 initialised with local fallback so pages render immediately"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "  const [matches, setMatches] = useState(FALLBACK_MATCHES);"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "  const [accuracy, setAccuracy] = useState({"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "    finished_with_predictions: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "    winner_accuracy: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "    scoreline_accuracy: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "    brier_score: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "    by_group: {},"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "  });"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "  const [backendOnline, setBackendOnline] = useState(false);"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "  const [error, setError] = useState(null);"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "  // Projection State"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "  const [projectionData, setProjectionData] = useState(null);"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "  const [projectionLoading, setProjectionLoading] = useState(false);"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "  const [projectionError, setProjectionError] = useState(null);"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "  // Derive live match state"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "  const hasLiveMatches = useMemo("
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "    () => matches.some(m => m.status === 'live'),"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "    [matches]"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "  // Dark mode"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "  useEffect(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "    document.documentElement.classList.toggle('dark', darkMode);"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "  }, [darkMode]);"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "  // Close mobile menu on resize"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "  useEffect(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "    const handler = () => {"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "      if (window.innerWidth >= 768) setIsMobileMenuOpen(false);"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "    };"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "    window.addEventListener('resize', handler);"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "    return () => window.removeEventListener('resize', handler);"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "  }, []);"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "  // Data fetching \u2014 falls back to mock data when backend is unreachable"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "  const loadData = useCallback(async () => {"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "    try {"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "      const controller = new AbortController();"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "      const timeoutId = setTimeout(() => controller.abort(), 5000); // 5s timeout"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "      const [mRes, aRes] = await Promise.all(["
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "        fetch(`${API_BASE}/api/matches`, { signal: controller.signal }),"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "        fetch(`${API_BASE}/api/accuracy`, { signal: controller.signal }),"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "      ]);"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "      clearTimeout(timeoutId);"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "      if (!mRes.ok || !aRes.ok) throw new Error('Bad response from backend');"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "      const liveMatches = await mRes.json();"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "      const liveAccuracy = await aRes.json();"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "      setMatches(liveMatches.length > 0 ? liveMatches : FALLBACK_MATCHES);"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "      setAccuracy(liveAccuracy);"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "      setBackendOnline(true);"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "      setError(null);"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "    } catch {"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "      // Backend is offline \u2014 keep using the fallback data already set"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "      setBackendOnline(false);"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "      setError(\"Backend offline \u2014 showing cached tournament data.\");"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "      // Don't clear matches; keep the FALLBACK_MATCHES that were set at init"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "  }, []);"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "  const loadProjection = useCallback(async () => {"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "    setProjectionLoading(true);"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "    try {"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "      const controller = new AbortController();"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "      const timeoutId = setTimeout(() => controller.abort(), 5000);"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "      const res = await fetch(`${API_BASE}/api/bracket-projection`, {"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "        signal: controller.signal,"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "      });"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "      clearTimeout(timeoutId);"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "      if (res.status === 503) {"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "        setProjectionError("
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "          'Model not loaded \u2014 export team_ratings.csv and poisson_coeffs.json.'"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "        );"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "        setProjectionData(null);"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "      } else if (!res.ok) {"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "        throw new Error('Projection failed');"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "      } else {"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "        setProjectionData(await res.json());"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "        setProjectionError(null);"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "    } catch {"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "      setProjectionError(\"Couldn't reach projection endpoint.\");"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "    } finally {"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "      setProjectionLoading(false);"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "  }, []);"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "  useEffect(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "    loadData();"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "    loadProjection();"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "    const t1 = setInterval(loadData, POLL_MS);"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "    const t3 = setInterval(loadProjection, PROJECTION_POLL_MS);"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "    return () => {"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "      clearInterval(t1);"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "      clearInterval(t3);"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "    };"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "  }, [loadData, loadProjection]);"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "  const navigate = (page) => {"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "    setCurrentPage(page);"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "    setIsMobileMenuOpen(false);"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "    window.scrollTo({ top: 0, behavior: 'smooth' });"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "  };"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": "  const commonProps = { matches, accuracy, error, navigate };"
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "  const renderPage = () => {"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "    switch (currentPage) {"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": "      case 'home':"
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "        return <HomePage {...commonProps} />;"
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": "      case 'predictions':"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": "        return <PredictionsPage matches={matches} />;"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": "      case 'fixtures':"
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": "        return ("
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": "          <FixturesContent"
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": "            matches={matches}"
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": "            accuracy={accuracy}"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": "            projectionData={projectionData}"
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": "            projectionLoading={projectionLoading}"
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": "            projectionError={projectionError}"
+    },
+    {
+      "type": "removed",
+      "line": 203,
+      "content": "            loadProjection={loadProjection}"
+    },
+    {
+      "type": "removed",
+      "line": 204,
+      "content": "          />"
+    },
+    {
+      "type": "removed",
+      "line": 205,
+      "content": "        );"
+    },
+    {
+      "type": "removed",
+      "line": 206,
+      "content": "      case 'bracket':"
+    },
+    {
+      "type": "removed",
+      "line": 207,
+      "content": "        return <BracketPage matches={matches} hasLiveMatches={hasLiveMatches} />;"
+    },
+    {
+      "type": "removed",
+      "line": 208,
+      "content": "      case 'results':"
+    },
+    {
+      "type": "removed",
+      "line": 209,
+      "content": "        return <ResultsPage matches={matches} accuracy={accuracy} />;"
+    },
+    {
+      "type": "removed",
+      "line": 210,
+      "content": "      case 'standings':"
+    },
+    {
+      "type": "removed",
+      "line": 211,
+      "content": "        return <StandingsPage matches={matches} />;"
+    },
+    {
+      "type": "removed",
+      "line": 212,
+      "content": "      case 'stats':"
+    },
+    {
+      "type": "removed",
+      "line": 213,
+      "content": "        return <StatsPage matches={matches} />;"
+    },
+    {
+      "type": "removed",
+      "line": 214,
+      "content": "      case 'about':"
+    },
+    {
+      "type": "removed",
+      "line": 215,
+      "content": "        return <AboutPage />;"
+    },
+    {
+      "type": "removed",
+      "line": 216,
+      "content": "      default:"
+    },
+    {
+      "type": "removed",
+      "line": 217,
+      "content": "        return <HomePage {...commonProps} />;"
+    },
+    {
+      "type": "removed",
+      "line": 218,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 219,
+      "content": "  };"
+    },
+    {
+      "type": "removed",
+      "line": 220,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 221,
+      "content": "  if (showSplash) {"
+    },
+    {
+      "type": "removed",
+      "line": 222,
+      "content": "    return <SplashScreen onEnter={() => setShowSplash(false)} />;"
+    },
+    {
+      "type": "removed",
+      "line": 223,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 224,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 225,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 226,
+      "content": "    <div style={{ fontFamily: 'Inter, system-ui, sans-serif' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 227,
+      "content": "      {/* Offline banner */}"
+    },
+    {
+      "type": "removed",
+      "line": 228,
+      "content": "      {!backendOnline && ("
+    },
+    {
+      "type": "removed",
+      "line": 229,
+      "content": "        <div"
+    },
+    {
+      "type": "removed",
+      "line": 230,
+      "content": "          style={{"
+    },
+    {
+      "type": "removed",
+      "line": 231,
+      "content": "            position: 'fixed',"
+    },
+    {
+      "type": "removed",
+      "line": 232,
+      "content": "            bottom: '16px',"
+    },
+    {
+      "type": "removed",
+      "line": 233,
+      "content": "            right: '16px',"
+    },
+    {
+      "type": "removed",
+      "line": 234,
+      "content": "            zIndex: 9999,"
+    },
+    {
+      "type": "removed",
+      "line": 235,
+      "content": "            background: 'rgba(255, 140, 0, 0.95)',"
+    },
+    {
+      "type": "removed",
+      "line": 236,
+      "content": "            color: 'white',"
+    },
+    {
+      "type": "removed",
+      "line": 237,
+      "content": "            padding: '10px 16px',"
+    },
+    {
+      "type": "removed",
+      "line": 238,
+      "content": "            borderRadius: '10px',"
+    },
+    {
+      "type": "removed",
+      "line": 239,
+      "content": "            fontSize: '13px',"
+    },
+    {
+      "type": "removed",
+      "line": 240,
+      "content": "            fontWeight: 600,"
+    },
+    {
+      "type": "removed",
+      "line": 241,
+      "content": "            boxShadow: '0 4px 20px rgba(0,0,0,0.3)',"
+    },
+    {
+      "type": "removed",
+      "line": 242,
+      "content": "            display: 'flex',"
+    },
+    {
+      "type": "removed",
+      "line": 243,
+      "content": "            alignItems: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 244,
+      "content": "            gap: '8px',"
+    },
+    {
+      "type": "removed",
+      "line": 245,
+      "content": "            backdropFilter: 'blur(8px)',"
+    },
+    {
+      "type": "removed",
+      "line": 246,
+      "content": "            maxWidth: '320px',"
+    },
+    {
+      "type": "removed",
+      "line": 247,
+      "content": "          }}"
+    },
+    {
+      "type": "removed",
+      "line": 248,
+      "content": "        >"
+    },
+    {
+      "type": "removed",
+      "line": 249,
+      "content": "          <span style={{ fontSize: '16px' }}>\u26a1</span>"
+    },
+    {
+      "type": "removed",
+      "line": 250,
+      "content": "          <span>"
+    },
+    {
+      "type": "removed",
+      "line": 251,
+      "content": "            Backend offline \u2014 showing demo data.{' '}"
+    },
+    {
+      "type": "removed",
+      "line": 252,
+      "content": "            <strong>Start the backend</strong> for live scores."
+    },
+    {
+      "type": "removed",
+      "line": 253,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 254,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 255,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 256,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 257,
+      "content": "      <Navbar"
+    },
+    {
+      "type": "removed",
+      "line": 258,
+      "content": "        currentPage={currentPage}"
+    },
+    {
+      "type": "removed",
+      "line": 259,
+      "content": "        navigate={navigate}"
+    },
+    {
+      "type": "removed",
+      "line": 260,
+      "content": "        darkMode={darkMode}"
+    },
+    {
+      "type": "removed",
+      "line": 261,
+      "content": "        setDarkMode={setDarkMode}"
+    },
+    {
+      "type": "removed",
+      "line": 262,
+      "content": "        isMobileMenuOpen={isMobileMenuOpen}"
+    },
+    {
+      "type": "removed",
+      "line": 263,
+      "content": "        setIsMobileMenuOpen={setIsMobileMenuOpen}"
+    },
+    {
+      "type": "removed",
+      "line": 264,
+      "content": "      />"
+    },
+    {
+      "type": "removed",
+      "line": 265,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 266,
+      "content": "      <main style={{ paddingTop: '64px', minHeight: 'calc(100vh - 64px)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 267,
+      "content": "        {renderPage()}"
+    },
+    {
+      "type": "removed",
+      "line": 268,
+      "content": "      </main>"
+    },
+    {
+      "type": "removed",
+      "line": 269,
+      "content": "      <Footer navigate={navigate} />"
+    },
+    {
+      "type": "removed",
+      "line": 270,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 271,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 272,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 272,
+    "added": 0,
+    "removed": 270,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

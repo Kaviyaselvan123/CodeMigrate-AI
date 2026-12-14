@@ -1,0 +1,1286 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\StandingsPage.jsx",
+  "timestamp": 1795008765.0705664,
+  "summary": "Migrated `StandingsPage.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 37,
+    "module": "fifa_2026_wc_prediction.frontend.src.pages.StandingsPage",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\StandingsPage.jsx",
+    "lines_of_code": 235,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [
+        "// Sort each group by points, GD, GF"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\pages\\StandingsPage.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "finished",
+          "is_definition": false
+        },
+        {
+          "table": "classname",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\StandingsPage.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\StandingsPage.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 132.89,
+      "new_time_ms": 52.08,
+      "change_pct": -60.81,
+      "regression": false,
+      "details": "Performance within acceptable range (-60.8%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import React, { useState, useMemo } from 'react';",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "import { Trophy, ArrowUp, ArrowDown, Minus } from 'lucide-react';",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": "const COUNTRY_CODES = {"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "  \"Argentina\":\"ar\",\"Australia\":\"au\",\"Belgium\":\"be\",\"Brazil\":\"br\",\"Canada\":\"ca\","
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": "  \"Colombia\":\"co\",\"Croatia\":\"hr\",\"Denmark\":\"dk\",\"Ecuador\":\"ec\",\"Egypt\":\"eg\","
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "  \"England\":\"gb-eng\",\"France\":\"fr\",\"Germany\":\"de\",\"Ghana\":\"gh\",\"Italy\":\"it\","
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "  \"Japan\":\"jp\",\"Mexico\":\"mx\",\"Morocco\":\"ma\",\"Netherlands\":\"nl\",\"Norway\":\"no\","
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "  \"Paraguay\":\"py\",\"Portugal\":\"pt\",\"Saudi Arabia\":\"sa\",\"Senegal\":\"sn\","
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "  \"South Korea\":\"kr\",\"Spain\":\"es\",\"Sweden\":\"se\",\"Switzerland\":\"ch\",\"Tunisia\":\"tn\","
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "  \"USA\":\"us\",\"United States\":\"us\",\"Uruguay\":\"uy\",\"Wales\":\"gb-wls\",\"Algeria\":\"dz\","
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "  \"Bosnia\":\"ba\",\"DR Congo\":\"cd\",\"Turkey\":\"tr\",\"T\u00fcrkiye\":\"tr\",\"Panama\":\"pa\","
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "  \"Ivory Coast\":\"ci\",\"Austria\":\"at\",\"Costa Rica\":\"cr\",\"Honduras\":\"hn\","
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "  \"Peru\":\"pe\",\"Chile\":\"cl\",\"Serbia\":\"rs\",\"Ukraine\":\"ua\",\"Poland\":\"pl\","
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "  \"Cameroon\":\"cm\",\"Nigeria\":\"ng\",\"Morocco\":\"ma\",\"Senegal\":\"sn\","
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "function TeamFlag({ name, size = 22 }) {"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "  const code = COUNTRY_CODES[name] || COUNTRY_CODES[name?.replace('T\u00fcrkiye','Turkey')];"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "  if (code) return <img src={`https://flagcdn.com/w40/${code}.png`} alt={name} style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(0,0,0,0.1)', flexShrink: 0 }} onError={e => { e.target.style.display='none'; }} />;"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "  let h = 0;"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "  for (let i=0; i<(name||'').length; i++) h = name.charCodeAt(i) + ((h<<5)-h);"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "  const hue = Math.abs(h) % 360;"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "  return <div style={{ width: size, height: size, borderRadius: '50%', flexShrink: 0, background: `linear-gradient(135deg, hsl(${hue},70%,40%), hsl(${(hue+60)%360},80%,30%))`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '8px', fontWeight: 800, color: 'white' }}>{(name||'??').slice(0,2).toUpperCase()}</div>;"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "function computeStandings(matches) {"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "  const groups = {};"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "  const groupMatches = matches.filter(m => m.stage === 'group' && m.status === 'finished' && m.home_score !== null);"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "  groupMatches.forEach(m => {"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "    const g = m.group || 'X';"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "    if (!groups[g]) groups[g] = {};"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "    [m.home, m.away].forEach(team => {"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "      if (!groups[g][team]) {"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "        groups[g][team] = { team, played: 0, won: 0, drawn: 0, lost: 0, gf: 0, ga: 0, pts: 0 };"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "      }"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "    });"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "    const hs = Number(m.home_score), as_ = Number(m.away_score);"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "    groups[g][m.home].played++;"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "    groups[g][m.away].played++;"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "    groups[g][m.home].gf += hs; groups[g][m.home].ga += as_;"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "    groups[g][m.away].gf += as_; groups[g][m.away].ga += hs;"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "    if (hs > as_) {"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "      groups[g][m.home].won++; groups[g][m.home].pts += 3;"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "      groups[g][m.away].lost++;"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "    } else if (hs < as_) {"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "      groups[g][m.away].won++; groups[g][m.away].pts += 3;"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "      groups[g][m.home].lost++;"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "    } else {"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "      groups[g][m.home].drawn++; groups[g][m.home].pts++;"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "      groups[g][m.away].drawn++; groups[g][m.away].pts++;"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "  });"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "  // Sort each group by points, GD, GF"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "  const sorted = {};"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "  Object.entries(groups).forEach(([g, teams]) => {"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "    sorted[g] = Object.values(teams).sort((a, b) =>"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "      b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "  });"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "  return sorted;"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "export default function StandingsPage({ matches }) {"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "  const standings = useMemo(() => computeStandings(matches), [matches]);"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "  const groups = Object.keys(standings).sort();"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "  const [activeGroup, setActiveGroup] = useState(groups[0] || null);"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "  const noData = groups.length === 0;"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "    <div style={{ fontFamily: 'Inter, sans-serif', background: 'var(--bg-secondary)', minHeight: '100vh' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "      {/* Header */}"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "      <div style={{ background: 'linear-gradient(135deg, #040d1a, #003366)', padding: '36px 24px 28px', borderBottom: '1px solid rgba(255,215,0,0.15)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "        <div style={{ maxWidth: '1280px', margin: '0 auto' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "          <h1 style={{ fontSize: '32px', fontWeight: 900, color: 'white', marginBottom: '8px', letterSpacing: '-0.02em' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "            <span className=\"text-gradient-gold\">Group Standings</span>"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "          </h1>"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "          <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '14px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "            {noData ? 'Standings are computed from finished group-stage matches' : `${groups.length} groups tracked from ${matches.filter(m => m.stage === 'group' && m.status === 'finished').length} completed matches`}"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "          </p>"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '24px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "        {noData ? ("
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "          <div style={{ textAlign: 'center', padding: '64px', background: 'var(--bg-card)', borderRadius: '16px', border: '1px dashed var(--border)', color: 'var(--text-muted)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "            <Trophy size={40} style={{ margin: '0 auto 12px', opacity: 0.25 }} />"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "            <p style={{ fontSize: '15px', fontWeight: 600 }}>No group stage data available yet</p>"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "            <p style={{ fontSize: '13px', marginTop: '4px' }}>Standings will appear once matches are played and results are in</p>"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "        ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "          <>"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "            {/* Group Tabs */}"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "            <div style={{ display: 'flex', gap: '6px', marginBottom: '20px', flexWrap: 'wrap' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "              {groups.map(g => ("
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "                <button key={g} onClick={() => setActiveGroup(g)} style={{"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "                  padding: '8px 16px', borderRadius: '8px', cursor: 'pointer',"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "                  fontSize: '13px', fontWeight: 700, fontFamily: 'Inter, sans-serif',"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "                  background: activeGroup === g ? '#003366' : 'var(--bg-card)',"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "                  color: activeGroup === g ? 'white' : 'var(--text-muted)',"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "                  border: activeGroup === g ? '1px solid #003366' : '1px solid var(--border)',"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "                  transition: 'all 0.2s',"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "                }}>"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "                  Group {g}"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "                </button>"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "              ))}"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "            {/* Legend */}"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "            <div style={{ display: 'flex', gap: '16px', marginBottom: '16px', flexWrap: 'wrap' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "              {["
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "                { color: 'rgba(255,215,0,0.12)', label: 'Group winner (advances to R16)' },"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "                { color: 'rgba(0,102,204,0.08)', label: 'Runner-up (advances to R16)' },"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "              ].map((l, i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--text-muted)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "                  <div style={{ width: '16px', height: '10px', background: l.color, borderRadius: '3px', border: '1px solid var(--border)' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "                  {l.label}"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "                </div>"
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "              ))}"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "            {/* Table */}"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "            {activeGroup && standings[activeGroup] && ("
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "              <GroupTable group={activeGroup} rows={standings[activeGroup]} />"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "            )}"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "            {/* All groups (compact) */}"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "            <div style={{ marginTop: '32px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "              <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '16px' }}>All Groups \u2014 Quick View</h2>"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '16px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "                {groups.map(g => ("
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "                  <div key={g} onClick={() => setActiveGroup(g)} style={{ cursor: 'pointer' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "                    <MiniGroupTable group={g} rows={standings[g]} />"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "                  </div>"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "                ))}"
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "          </>"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "        )}"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "function GroupTable({ group, rows }) {"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "  const COLS = ['POS', 'TEAM', 'P', 'W', 'D', 'L', 'GF', 'GA', 'GD', 'PTS'];"
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "    <div style={{ background: 'var(--bg-card)', borderRadius: '14px', overflow: 'hidden', border: '1px solid var(--border)', boxShadow: 'var(--shadow-card)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "      <div style={{ padding: '14px 20px', background: '#003366', display: 'flex', alignItems: 'center', gap: '8px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "        <Trophy size={16} color=\"#FFD700\" />"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "        <span style={{ fontSize: '14px', fontWeight: 800, color: 'white' }}>Group {group}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "      <div style={{ overflowX: 'auto' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "        <table className=\"standings-table\" style={{ minWidth: '580px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "          <thead>"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "            <tr>"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "              {COLS.map(c => <th key={c} style={{ fontSize: '10px', padding: '10px', textAlign: c === 'TEAM' ? 'left' : 'center', paddingLeft: c === 'TEAM' ? '16px' : undefined }}>{c}</th>)}"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "            </tr>"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "          </thead>"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "          <tbody>"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "            {rows.map((r, i) => {"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "              const rowClass = i === 0 ? 'qualify-champion' : i === 1 ? 'qualify-ucl' : '';"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "              return ("
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "                <tr key={r.team} className={rowClass}>"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "                  <td style={{ textAlign: 'center', width: '40px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "                    <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "                      width: '22px', height: '22px', borderRadius: '50%',"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "                      background: i === 0 ? '#FFD700' : i === 1 ? '#003366' : 'var(--border)',"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "                      color: i < 2 ? (i === 0 ? '#040d1a' : 'white') : 'var(--text-muted)',"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "                      fontSize: '11px', fontWeight: 800,"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "                    }}>"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "                      {i + 1}"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "                    </span>"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": "                  </td>"
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "                  <td style={{ textAlign: 'left', paddingLeft: '16px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "                      <TeamFlag name={r.team} size={20} />"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "                      <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>{r.team}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "                    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": "                  </td>"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": "                  {[r.played, r.won, r.drawn, r.lost, r.gf, r.ga, r.gf - r.ga].map((v, j) => ("
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "                    <td key={j} style={{ fontSize: '13px', color: j === 6 ? (v > 0 ? '#00CC66' : v < 0 ? '#FF3333' : 'var(--text-muted)') : 'var(--text-secondary)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "                      {j === 6 ? (v > 0 ? `+${v}` : v) : v}"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "                    </td>"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": "                  ))}"
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "                  <td>"
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": "                    <strong style={{ fontSize: '14px', color: i < 2 ? '#003366' : 'var(--text-primary)', fontWeight: 800 }}>{r.pts}</strong>"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": "                  </td>"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": "                </tr>"
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": "              );"
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": "            })}"
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": "          </tbody>"
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": "        </table>"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 203,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 204,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 205,
+      "content": "function MiniGroupTable({ group, rows }) {"
+    },
+    {
+      "type": "removed",
+      "line": 206,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 207,
+      "content": "    <div style={{ background: 'var(--bg-card)', borderRadius: '12px', border: '1px solid var(--border)', overflow: 'hidden', boxShadow: 'var(--shadow-xs)', transition: 'box-shadow 0.2s, transform 0.2s' }}"
+    },
+    {
+      "type": "removed",
+      "line": 208,
+      "content": "      onMouseEnter={e => { e.currentTarget.style.boxShadow = 'var(--shadow-md)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}"
+    },
+    {
+      "type": "removed",
+      "line": 209,
+      "content": "      onMouseLeave={e => { e.currentTarget.style.boxShadow = 'var(--shadow-xs)'; e.currentTarget.style.transform = 'none'; }}"
+    },
+    {
+      "type": "removed",
+      "line": 210,
+      "content": "    >"
+    },
+    {
+      "type": "removed",
+      "line": 211,
+      "content": "      <div style={{ padding: '10px 14px', background: '#003366', display: 'flex', alignItems: 'center', gap: '6px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 212,
+      "content": "        <Trophy size={12} color=\"#FFD700\" />"
+    },
+    {
+      "type": "removed",
+      "line": 213,
+      "content": "        <span style={{ fontSize: '12px', fontWeight: 800, color: 'white' }}>Group {group}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 214,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 215,
+      "content": "      {rows.map((r, i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 216,
+      "content": "        <div key={r.team} style={{"
+    },
+    {
+      "type": "removed",
+      "line": 217,
+      "content": "          padding: '8px 14px',"
+    },
+    {
+      "type": "removed",
+      "line": 218,
+      "content": "          borderBottom: i < rows.length - 1 ? '1px solid var(--border)' : 'none',"
+    },
+    {
+      "type": "removed",
+      "line": 219,
+      "content": "          display: 'flex', alignItems: 'center', justifyContent: 'space-between',"
+    },
+    {
+      "type": "removed",
+      "line": 220,
+      "content": "          background: i === 0 ? 'rgba(255,215,0,0.04)' : i === 1 ? 'rgba(0,102,204,0.03)' : 'transparent',"
+    },
+    {
+      "type": "removed",
+      "line": 221,
+      "content": "        }}>"
+    },
+    {
+      "type": "removed",
+      "line": 222,
+      "content": "          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 223,
+      "content": "            <span style={{ fontSize: '11px', fontWeight: 700, color: i < 2 ? (i === 0 ? '#B8860B' : '#003366') : 'var(--text-muted)', width: '16px' }}>{i + 1}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 224,
+      "content": "            <TeamFlag name={r.team} size={18} />"
+    },
+    {
+      "type": "removed",
+      "line": 225,
+      "content": "            <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary)' }}>{r.team}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 226,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 227,
+      "content": "          <div style={{ display: 'flex', gap: '10px', fontSize: '11px', color: 'var(--text-muted)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 228,
+      "content": "            <span>{r.played}MP</span>"
+    },
+    {
+      "type": "removed",
+      "line": 229,
+      "content": "            <span style={{ fontWeight: 800, color: 'var(--text-primary)' }}>{r.pts}pts</span>"
+    },
+    {
+      "type": "removed",
+      "line": 230,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 231,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 232,
+      "content": "      ))}"
+    },
+    {
+      "type": "removed",
+      "line": 233,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 234,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 235,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 235,
+    "added": 0,
+    "removed": 233,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

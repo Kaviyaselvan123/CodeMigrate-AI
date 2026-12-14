@@ -1,0 +1,1110 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\Navbar.jsx",
+  "timestamp": 1795008717.488155,
+  "summary": "Migrated `Navbar.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 13,
+    "module": "fifa_2026_wc_prediction.frontend.src.Navbar",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\Navbar.jsx",
+    "lines_of_code": 202,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\Navbar.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\Navbar.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\Navbar.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 118.77,
+      "new_time_ms": 54.01,
+      "change_pct": -54.52,
+      "regression": false,
+      "details": "Performance within acceptable range (-54.5%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import React from 'react';",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "import { Trophy, Menu, X, Moon, Sun, ChevronDown } from 'lucide-react';",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": "import LiveIndicator from './components/LiveIndicator.jsx';"
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "const NAV_ITEMS = ["
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": "  { id: 'home',        label: 'Home' },"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "  { id: 'predictions', label: 'Predictions' },"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "  { id: 'fixtures',    label: 'Fixtures' },"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "  { id: 'bracket',     label: 'Bracket' },"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "  { id: 'results',     label: 'Results' },"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "  { id: 'standings',   label: 'Standings' },"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "  { id: 'stats',       label: 'Stats' },"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "  { id: 'about',       label: 'About' },"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "];"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "export default function Navbar({"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "  currentPage, navigate,"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "  darkMode, setDarkMode,"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "  isMobileMenuOpen, setIsMobileMenuOpen,"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "  error,"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "  isRefetching, hasLiveMatches,"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "}) {"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "    <>"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "      <nav style={{"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "        height: 'var(--navbar-height)',"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "        background: 'linear-gradient(90deg, #040d1a 0%, #003366 35%, #07142a 65%, #040d1a 100%)',"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "        borderBottom: '1px solid rgba(255,215,0,0.2)',"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "        boxShadow: '0 4px 24px rgba(0,0,0,0.4)',"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "        display: 'flex', alignItems: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "        padding: '0 20px', gap: '16px',"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "      }}>"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "        {/* ---- Logo ---- */}"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "        <button"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "          onClick={() => navigate('home')}"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "          style={{"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "            display: 'flex', alignItems: 'center', gap: '10px',"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "            flexShrink: 0, background: 'none', border: 'none', cursor: 'pointer',"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "            padding: '4px 0',"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "          }}"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "          id=\"nav-logo-btn\""
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "        >"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "          <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "            width: '38px', height: '38px',"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "            background: 'linear-gradient(135deg, #FFD700 0%, #B8860B 100%)',"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "            borderRadius: '10px',"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "            display: 'flex', alignItems: 'center', justifyContent: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "            boxShadow: '0 2px 12px rgba(255,215,0,0.35)',"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "            flexShrink: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "          }}>"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "            <Trophy size={20} color=\"#003366\" strokeWidth={2.5} />"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "          <div style={{ lineHeight: 1.15 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "            <div style={{ fontSize: '15px', fontWeight: 900, color: '#FFD700', letterSpacing: '-0.01em', textTransform: 'uppercase' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "              FIFA 2026\u2122"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "            <div style={{ fontSize: '9px', color: 'rgba(255,215,0,0.55)', letterSpacing: '0.12em', textTransform: 'uppercase', fontFamily: 'monospace' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "              Predictions"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "        </button>"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "        {/* ---- Desktop Nav Links ---- */}"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "        <div style={{ display: 'flex', alignItems: 'center', gap: '2px', flex: 1 }}"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "             className=\"hidden md:flex\">"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "          {NAV_ITEMS.map(item => ("
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "            <NavBtn"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "              key={item.id}"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "              item={item}"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "              active={currentPage === item.id}"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "              onClick={() => navigate(item.id)}"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "            />"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "          ))}"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "          <LiveIndicator isRefetching={isRefetching} hasLiveMatches={hasLiveMatches} />"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "        {/* ---- Right Actions ---- */}"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginLeft: 'auto', flexShrink: 0 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "          {error && ("
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "            <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "              fontSize: '10px', fontWeight: 700, color: '#FFA500',"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "              background: 'rgba(255,165,0,0.12)',"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "              border: '1px solid rgba(255,165,0,0.3)',"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "              padding: '3px 10px', borderRadius: '20px',"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "            }} className=\"hidden sm:inline\">"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "              \u25cf Offline"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "            </span>"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "          )}"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "          {/* Dark Mode */}"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "          <IconBtn onClick={() => setDarkMode(!darkMode)} title=\"Toggle dark mode\" id=\"dark-mode-btn\">"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "            {darkMode ? <Sun size={15} /> : <Moon size={15} />}"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "          </IconBtn>"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "          {/* Mobile Hamburger */}"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "          <IconBtn"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "            id=\"mobile-menu-btn\""
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "            className=\"md:hidden\""
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "          >"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "            {isMobileMenuOpen ? <X size={16} /> : <Menu size={16} />}"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "          </IconBtn>"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "      </nav>"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "      {/* ---- Mobile Menu ---- */}"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "      {isMobileMenuOpen && ("
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "        <div"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "          className=\"animate-fade-in md:hidden\""
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "          style={{"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "            position: 'fixed', top: '64px', left: 0, right: 0, zIndex: 999,"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "            background: '#071428',"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "            borderBottom: '1px solid rgba(255,215,0,0.15)',"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "            padding: '12px',"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "            display: 'flex', flexDirection: 'column', gap: '4px',"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "          }}"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "        >"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "          {NAV_ITEMS.map(item => ("
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "            <button"
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "              key={item.id}"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "              onClick={() => navigate(item.id)}"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "              style={{"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "                padding: '12px 16px',"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "                background: currentPage === item.id ? 'rgba(255,215,0,0.1)' : 'transparent',"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "                border: 'none', borderRadius: '8px', cursor: 'pointer',"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "                color: currentPage === item.id ? '#FFD700' : 'rgba(255,255,255,0.75)',"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "                fontSize: '14px',"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "                fontWeight: currentPage === item.id ? 700 : 500,"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "                textAlign: 'left', fontFamily: 'Inter, sans-serif',"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "                display: 'flex', alignItems: 'center', gap: '8px',"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "              }}"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "            >"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "              {currentPage === item.id && ("
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "                <span style={{ width: '4px', height: '4px', background: '#FFD700', borderRadius: '50%', flexShrink: 0 }} />"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "              )}"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "              {item.label}"
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "            </button>"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "          ))}"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "    </>"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "function NavBtn({ item, active, onClick }) {"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "  const [hovered, setHovered] = React.useState(false);"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "    <button"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "      id={`nav-${item.id}`}"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "      onClick={onClick}"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "      onMouseEnter={() => setHovered(true)}"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "      onMouseLeave={() => setHovered(false)}"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "      style={{"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "        padding: '7px 13px',"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "        background: active ? 'rgba(255,215,0,0.1)' : hovered ? 'rgba(255,255,255,0.07)' : 'transparent',"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "        border: 'none', borderRadius: '7px',"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "        cursor: 'pointer', fontFamily: 'Inter, sans-serif',"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "        fontSize: '13px',"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "        fontWeight: active ? 700 : 500,"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "        color: active ? '#FFD700' : hovered ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.72)',"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "        transition: 'all 0.2s',"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "        position: 'relative',"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "        whiteSpace: 'nowrap',"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "      }}"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "    >"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "      {item.label}"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "      {active && ("
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "        <span style={{"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "          position: 'absolute', bottom: -1, left: '20%', right: '20%',"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "          height: '2px', background: '#FFD700', borderRadius: '1px',"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "        }} />"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "    </button>"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "function IconBtn({ children, onClick, title, id, className, style }) {"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "    <button"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "      id={id}"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "      onClick={onClick}"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": "      title={title}"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": "      className={className}"
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "      style={{"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "        padding: '8px',"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "        background: 'rgba(255,255,255,0.08)',"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": "        border: '1px solid rgba(255,255,255,0.15)',"
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "        borderRadius: '8px', cursor: 'pointer',"
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": "        color: 'rgba(255,255,255,0.8)',"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": "        display: 'flex', alignItems: 'center', justifyContent: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": "        transition: 'all 0.2s', flexShrink: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": "        ...style,"
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": "      }}"
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": "    >"
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": "      {children}"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": "    </button>"
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 202,
+    "added": 0,
+    "removed": 200,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

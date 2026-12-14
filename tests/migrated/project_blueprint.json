@@ -1,0 +1,167 @@
+{
+  "project_root": "tests\\sample_legacy_code",
+  "project_paradigm": "data_pipeline",
+  "architecture_type": "data_pipeline",
+  "entrypoints": [
+    "calculator.py",
+    "data_processor.py",
+    "string_utils.py",
+    "web_handler.py"
+  ],
+  "execution_flow": [
+    {
+      "step": 1,
+      "tier": "Entrypoint",
+      "description": "Application boot / process initialization",
+      "files": [
+        "calculator.py",
+        "data_processor.py",
+        "string_utils.py"
+      ]
+    }
+  ],
+  "layers": {
+    "entrypoints": [
+      "calculator.py",
+      "data_processor.py",
+      "string_utils.py",
+      "web_handler.py"
+    ],
+    "presentation_ui": [],
+    "api_gateway": [],
+    "event_handlers": [],
+    "business_services": [],
+    "data_access_orm": [],
+    "shared_utilities": []
+  },
+  "api_endpoints": [],
+  "event_channels": [],
+  "database_tables": [
+    {
+      "table": "a",
+      "defined_in": null,
+      "queried_by": [
+        "calculator.py",
+        "data_processor.py",
+        "string_utils.py"
+      ]
+    },
+    {
+      "table": "user",
+      "defined_in": null,
+      "queried_by": [
+        "calculator.py"
+      ]
+    },
+    {
+      "table": "calculator",
+      "defined_in": null,
+      "queried_by": [
+        "data_processor.py"
+      ]
+    },
+    {
+      "table": "string_utils",
+      "defined_in": null,
+      "queried_by": [
+        "data_processor.py"
+      ]
+    },
+    {
+      "table": "python",
+      "defined_in": null,
+      "queried_by": [
+        "string_utils.py"
+      ]
+    },
+    {
+      "table": "users",
+      "defined_in": null,
+      "queried_by": [
+        "web_handler.py"
+      ]
+    }
+  ],
+  "interface_hierarchies": [],
+  "shared_configs": [],
+  "exported_symbols": [],
+  "cross_file_links": [],
+  "file_constraints": {
+    "tests\\sample_legacy_code\\calculator.py": {
+      "file": "calculator.py",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "a",
+          "is_definition": false
+        },
+        {
+          "table": "user",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    },
+    "tests\\sample_legacy_code\\data_processor.py": {
+      "file": "data_processor.py",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "a",
+          "is_definition": false
+        },
+        {
+          "table": "calculator",
+          "is_definition": false
+        },
+        {
+          "table": "string_utils",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    },
+    "tests\\sample_legacy_code\\string_utils.py": {
+      "file": "string_utils.py",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "a",
+          "is_definition": false
+        },
+        {
+          "table": "python",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    },
+    "tests\\sample_legacy_code\\web_handler.py": {
+      "file": "web_handler.py",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "users",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  }
+}

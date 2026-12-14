@@ -1,0 +1,719 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\VideoBlock.jsx",
+  "timestamp": 1795008735.660209,
+  "summary": "Migrated `VideoBlock.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: medium",
+  "plan": {
+    "order": 22,
+    "module": "fifa_2026_wc_prediction.frontend.src.components.VideoBlock",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\VideoBlock.jsx",
+    "lines_of_code": 120,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "VideoBlock\n----------\nA general-purpose video player for the site \u2014 works as a full-bleed hero\nbackground (with text overlay) or as a plain inline card. Handles the\nboring-but-important stuff so you don't have to think about it per page:\n\n- Autoplay only works muted+inline in most browsers, so those are forced.\n- Respects prefers-reduced-motion (shows the poster frame, doesn't autoplay).\n- Pauses when scrolled out of view (saves CPU/battery, and mobile data if\ncombined with `pauseOnMobile`).\n- Falls back to a poster image if the video fails to load.\n\nUsage \u2014 hero background:\n<VideoBlock\nsrc=\"/media/your-clip.mp4\"\nposter=\"/media/your-clip-poster.jpg\"\nmode=\"background\"\nheight=\"60vh\"\n>\n<h1 className=\"text-3xl font-semibold text-stone-100\">World Cup 2026 Predictions</h1>\n</VideoBlock>\n\nUsage \u2014 inline card:\n<VideoBlock src=\"/media/highlight.mp4\" poster=\"/media/highlight-poster.jpg\" mode=\"inline\" />\n\nNOTE: ships pointing at placeholder paths below. Point `src`/`poster` at\nyour own footage \u2014 just make sure it's footage you actually have the",
+      "comments": [
+        "/**",
+        "* VideoBlock",
+        "* ----------",
+        "* A general-purpose video player for the site \u2014 works as a full-bleed hero",
+        "* background (with text overlay) or as a plain inline card. Handles the",
+        "* boring-but-important stuff so you don't have to think about it per page:",
+        "*",
+        "*  - Autoplay only works muted+inline in most browsers, so those are forced.",
+        "*  - Respects prefers-reduced-motion (shows the poster frame, doesn't autoplay).",
+        "*  - Pauses when scrolled out of view (saves CPU/battery, and mobile data if",
+        "*    combined with `pauseOnMobile`).",
+        "*  - Falls back to a poster image if the video fails to load.",
+        "*",
+        "* Usage \u2014 hero background:",
+        "*   <VideoBlock",
+        "*     src=\"/media/your-clip.mp4\"",
+        "*     poster=\"/media/your-clip-poster.jpg\"",
+        "*     mode=\"background\"",
+        "*     height=\"60vh\"",
+        "*   >"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\components\\VideoBlock.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\VideoBlock.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\VideoBlock.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 120.07,
+      "new_time_ms": 55.69,
+      "change_pct": -53.62,
+      "regression": false,
+      "details": "Performance within acceptable range (-53.6%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.72,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import React, { useRef, useEffect, useState } from \"react\";",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": " * VideoBlock"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": " * ----------"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": " * A general-purpose video player for the site \u2014 works as a full-bleed hero"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": " * background (with text overlay) or as a plain inline card. Handles the"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": " * boring-but-important stuff so you don't have to think about it per page:"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": " *"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": " *  - Autoplay only works muted+inline in most browsers, so those are forced."
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": " *  - Respects prefers-reduced-motion (shows the poster frame, doesn't autoplay)."
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": " *  - Pauses when scrolled out of view (saves CPU/battery, and mobile data if"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": " *    combined with `pauseOnMobile`)."
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": " *  - Falls back to a poster image if the video fails to load."
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": " *"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": " * Usage \u2014 hero background:"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": " *   <VideoBlock"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": " *     src=\"/media/your-clip.mp4\""
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": " *     poster=\"/media/your-clip-poster.jpg\""
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": " *     mode=\"background\""
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": " *     height=\"60vh\""
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": " *   >"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": " *     <h1 className=\"text-3xl font-semibold text-stone-100\">World Cup 2026 Predictions</h1>"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": " *   </VideoBlock>"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": " *"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": " * Usage \u2014 inline card:"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": " *   <VideoBlock src=\"/media/highlight.mp4\" poster=\"/media/highlight-poster.jpg\" mode=\"inline\" />"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": " *"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": " * NOTE: ships pointing at placeholder paths below. Point `src`/`poster` at"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": " * your own footage \u2014 just make sure it's footage you actually have the"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": " * rights to use (your own recording, licensed stock, or something you made),"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": " * not broadcast/official tournament footage or branded assets."
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "const PLACEHOLDER_SRC = \"/media/placeholder-hero.mp4\";"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "const PLACEHOLDER_POSTER = \"/media/placeholder-hero-poster.jpg\";"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "export default function VideoBlock({"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "  src = PLACEHOLDER_SRC,"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "  poster = PLACEHOLDER_POSTER,"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "  mode = \"background\", // \"background\" | \"inline\""
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "  height = \"60vh\","
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "  loop = true,"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "  pauseOnMobile = false, // set true to save mobile data \u2014 shows poster instead"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "  children,"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "  className = \"\","
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "}) {"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "  const videoRef = useRef(null);"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "  const containerRef = useRef(null);"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "  const [canPlay, setCanPlay] = useState(true);"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "  const [failed, setFailed] = useState(false);"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "  // Respect reduced-motion and (optionally) mobile data preferences up front."
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "  useEffect(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "    const reduceMotion = window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches;"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "    const isSmallScreen = window.innerWidth < 768;"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "    setCanPlay(!reduceMotion && !(pauseOnMobile && isSmallScreen));"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "  }, [pauseOnMobile]);"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "  // Pause/resume based on viewport visibility."
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "  useEffect(() => {"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "    if (!canPlay || !videoRef.current || !containerRef.current) return;"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "    const observer = new IntersectionObserver("
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "      ([entry]) => {"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "        if (entry.isIntersecting) {"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "          videoRef.current?.play().catch(() => {}); // ignore autoplay-blocked errors"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "        } else {"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "          videoRef.current?.pause();"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "        }"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "      },"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "      { threshold: 0.25 }"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "    observer.observe(containerRef.current);"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "    return () => observer.disconnect();"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "  }, [canPlay]);"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "  const showVideo = canPlay && !failed;"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "  const videoEl = showVideo ? ("
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "    <video"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "      ref={videoRef}"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "      src={src}"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "      poster={poster}"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "      muted"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "      loop={loop}"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "      playsInline"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "      autoPlay"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "      onError={() => setFailed(true)}"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "      className=\"w-full h-full object-cover\""
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "    />"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "  ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "    <img src={poster} alt=\"\" className=\"w-full h-full object-cover\" />"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "  if (mode === \"inline\") {"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "    return ("
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "      <div"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "        ref={containerRef}"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "        className={`rounded-lg overflow-hidden border border-emerald-800 ${className}`}"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "      >"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "        {videoEl}"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "    );"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "  // \"background\" mode: video fills the container, content sits on top."
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "    <div"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "      ref={containerRef}"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "      className={`relative w-full overflow-hidden bg-emerald-950 ${className}`}"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "      style={{ height }}"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "    >"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "      <div className=\"absolute inset-0\">{videoEl}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "      <div className=\"absolute inset-0 bg-emerald-950/40\" /> {/* darken for text legibility */}"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "      <div className=\"relative z-10 h-full flex flex-col items-center justify-center text-center px-6\">"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "        {children}"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "medium",
+  "flags": [],
+  "lines_changed": {
+    "total": 120,
+    "added": 0,
+    "removed": 118,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

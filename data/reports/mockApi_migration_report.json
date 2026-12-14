@@ -1,0 +1,942 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\data\\mockApi.js",
+  "timestamp": 1795008741.7761462,
+  "summary": "Migrated `mockApi.js`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: medium",
+  "plan": {
+    "order": 26,
+    "module": "fifa_2026_wc_prediction.frontend.src.data.mockApi",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\data\\mockApi.js",
+    "lines_of_code": 160,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "mockApi.js \u2014 Mock API service for the FIFA World Cup 2026 app\n===============================================================\n\nProvides a fetchable data layer that mirrors a real football API.\n\nTO SWAP WITH A REAL API:\n1. Replace fetchWorldCupData() body with a real fetch call.\n2. Write a transformApiResponse() that maps the real schema to our shape.\n3. Remove simulateGoal() \u2014 it's dev-only.\n\nExample swap:\nexport async function fetchWorldCupData() {\nconst res = await fetch('https://v3.football.api-sports.io/fixtures?league=1&season=2026', {\nheaders: { 'x-apisports-key': import.meta.env.VITE_FOOTBALL_API_KEY }\n});\nconst raw = await res.json();\nreturn transformApiResponse(raw);\n}",
+      "comments": [
+        "/**",
+        "* mockApi.js \u2014 Mock API service for the FIFA World Cup 2026 app",
+        "* ===============================================================",
+        "*",
+        "* Provides a fetchable data layer that mirrors a real football API.",
+        "*",
+        "* TO SWAP WITH A REAL API:",
+        "* 1. Replace fetchWorldCupData() body with a real fetch call.",
+        "* 2. Write a transformApiResponse() that maps the real schema to our shape.",
+        "* 3. Remove simulateGoal() \u2014 it's dev-only.",
+        "*",
+        "* Example swap:",
+        "*   export async function fetchWorldCupData() {",
+        "*     const res = await fetch('https://v3.football.api-sports.io/fixtures?league=1&season=2026', {",
+        "*       headers: { 'x-apisports-key': import.meta.env.VITE_FOOTBALL_API_KEY }",
+        "*     });",
+        "*     const raw = await res.json();",
+        "*     return transformApiResponse(raw);",
+        "*   }",
+        "*/"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\data\\mockApi.js",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [
+        {
+          "path": "/fixtures",
+          "method": "GET",
+          "defined_in": "external"
+        }
+      ],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "pipeline",
+          "is_definition": false
+        },
+        {
+          "table": "minute",
+          "is_definition": false
+        },
+        {
+          "table": "stat",
+          "is_definition": false
+        },
+        {
+          "table": "that",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\data\\mockApi.js",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\data\\mockApi.js",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 53.5,
+      "new_time_ms": 53.39,
+      "change_pct": -0.19,
+      "regression": false,
+      "details": "Performance within acceptable range (-0.2%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.72,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "/**",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": " * mockApi.js \u2014 Mock API service for the FIFA World Cup 2026 app",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": " * ==============================================================="
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": " * "
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": " * Provides a fetchable data layer that mirrors a real football API."
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": " * "
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": " * TO SWAP WITH A REAL API:"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": " * 1. Replace fetchWorldCupData() body with a real fetch call."
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": " * 2. Write a transformApiResponse() that maps the real schema to our shape."
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": " * 3. Remove simulateGoal() \u2014 it's dev-only."
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": " * "
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": " * Example swap:"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": " *   export async function fetchWorldCupData() {"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": " *     const res = await fetch('https://v3.football.api-sports.io/fixtures?league=1&season=2026', {"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": " *       headers: { 'x-apisports-key': import.meta.env.VITE_FOOTBALL_API_KEY }"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": " *     });"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": " *     const raw = await res.json();"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": " *     return transformApiResponse(raw);"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": " *   }"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "import { generateMockData } from './mockData.js';"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "// Mutable mock state \u2014 simulates a server-side data store"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "// \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "let _mockState = generateMockData();"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": " * Fetch the current tournament state."
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": " * Returns the same { bracket, statLeaders, meta } shape a real API would."
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": " * "
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": " * @returns {Promise<import('./mockData.js').ReturnType<typeof generateMockData>>}"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "export async function fetchWorldCupData() {"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "  // Simulate network latency (50-150ms)"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "  await new Promise(resolve => setTimeout(resolve, 50 + Math.random() * 100));"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "  // Return a deep copy so React detects changes correctly"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "  return JSON.parse(JSON.stringify({"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "    ..._mockState,"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "    meta: {"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "      ..._mockState.meta,"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "      lastUpdated: new Date().toISOString(),"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "    },"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "  }));"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": " * DEV ONLY: Simulate a goal being scored in a match."
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": " * Mutates the internal mock state, so the next fetchWorldCupData()"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": " * call returns updated data \u2014 exercising the full auto-update pipeline."
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": " * "
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": " * @param {string} matchId - ID of the match (e.g. 'qf-2')"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": " * @param {'teamA' | 'teamB'} team - Which team scored"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": " * @returns {{ success: boolean, match?: object, error?: string }}"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "export function simulateGoal(matchId, team) {"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "  const match = _mockState.bracket.find(m => m.id === matchId);"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "  if (!match) return { success: false, error: `Match ${matchId} not found` };"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "  // If match is scheduled, start it as live"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "  if (match.status === \"scheduled\") {"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "    match.status = \"live\";"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "    match.scoreA = 0;"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "    match.scoreB = 0;"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "    match.minute = \"1'\";"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "  if (match.status !== \"live\") {"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "    return { success: false, error: `Match ${matchId} is ${match.status}, not live` };"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "  // Score the goal"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "  if (team === \"teamA\") {"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "    match.scoreA = (match.scoreA || 0) + 1;"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "  } else {"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "    match.scoreB = (match.scoreB || 0) + 1;"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "  // Update minute"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "  const currentMin = parseInt(match.minute) || 0;"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "  match.minute = `${Math.min(currentMin + Math.floor(Math.random() * 15) + 1, 90)}'`;"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "  // Update stat leaders: add a goal to a random player from that country"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "  const scoringTeam = team === \"teamA\" ? match.teamA : match.teamB;"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "  const teamPlayers = _mockState.statLeaders.filter(p => p.country === scoringTeam);"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "  if (teamPlayers.length > 0) {"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "    const scorer = teamPlayers[Math.floor(Math.random() * teamPlayers.length)];"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "    scorer.goals += 1;"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "    // Maybe add an assist to another player"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "    const others = teamPlayers.filter(p => p.id !== scorer.id);"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "    if (others.length > 0 && Math.random() > 0.3) {"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "      others[Math.floor(Math.random() * others.length)].assists += 1;"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "  // Recalculate meta"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "  _mockState.meta.hasLiveMatches = _mockState.bracket.some(m => m.status === \"live\");"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "  _mockState.meta.lastUpdated = new Date().toISOString();"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "  return { success: true, match: JSON.parse(JSON.stringify(match)) };"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": " * DEV ONLY: Finish a live match and propagate winners forward."
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": " * "
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": " * @param {string} matchId"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": " * @returns {{ success: boolean, match?: object, error?: string }}"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "export function finishMatch(matchId) {"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "  const match = _mockState.bracket.find(m => m.id === matchId);"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "  if (!match) return { success: false, error: `Match ${matchId} not found` };"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "  if (match.status !== \"live\") return { success: false, error: `Match ${matchId} is not live` };"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "  // Ensure there's a winner (if tied, teamA wins on pens)"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "  if (match.scoreA === match.scoreB) {"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "    match.scoreA += 1; // penalty win"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "  match.status = \"finished\";"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "  match.winner = match.scoreA > match.scoreB ? match.teamA : match.teamB;"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "  // Propagate winner to the next match"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "  if (match.nextMatchId) {"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "    const nextMatch = _mockState.bracket.find(m => m.id === match.nextMatchId);"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "    if (nextMatch) {"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "      nextMatch[match.nextMatchSlot] = match.winner;"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "      const winnerCode = match.winner ? "
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "        (match.winner === match.teamA ? match.teamACode : match.teamBCode) : null;"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "      nextMatch[match.nextMatchSlot + \"Code\"] = winnerCode;"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "  // If this is a semi-final, propagate loser to 3rd place match"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "  if (match.round === \"sf\") {"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "    const thirdPlace = _mockState.bracket.find(m => m.round === \"third_place\");"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "    if (thirdPlace) {"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "      const loser = match.winner === match.teamA ? match.teamB : match.teamA;"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "      const loserCode = match.winner === match.teamA ? match.teamBCode : match.teamACode;"
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "      const slot = match.matchNumber === 0 ? \"teamA\" : \"teamB\";"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "      thirdPlace[slot] = loser;"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "      thirdPlace[slot + \"Code\"] = loserCode;"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "  // Recalculate meta"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "  _mockState.meta.hasLiveMatches = _mockState.bracket.some(m => m.status === \"live\");"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "  _mockState.meta.completedMatches = _mockState.bracket.filter(m => m.status === \"finished\").length;"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "  _mockState.meta.lastUpdated = new Date().toISOString();"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "  return { success: true, match: JSON.parse(JSON.stringify(match)) };"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "/**"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": " * DEV ONLY: Reset mock data to initial state."
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "export function resetMockData() {"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "  _mockState = generateMockData();"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "medium",
+  "flags": [],
+  "lines_changed": {
+    "total": 160,
+    "added": 0,
+    "removed": 158,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

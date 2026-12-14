@@ -1,0 +1,1074 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\data\\actualMatchResults.js",
+  "timestamp": 1795008739.0752187,
+  "summary": "Migrated `actualMatchResults.js`: ; 1 section(s) rewritten by llm [gpt-3.5-turbo]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: high",
+  "plan": {
+    "order": 24,
+    "module": "fifa_2026_wc_prediction.frontend.src.data.actualMatchResults",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\data\\actualMatchResults.js",
+    "lines_of_code": 194,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [
+        "// Round of 16",
+        "// Quarter-Finals",
+        "// Semi-Finals",
+        "// Finals",
+        "// 3rd Place Play-off"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\data\\actualMatchResults.js",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-3.5-turbo",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\data\\actualMatchResults.js",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\data\\actualMatchResults.js",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 49.39,
+      "new_time_ms": 53.2,
+      "change_pct": 7.73,
+      "regression": false,
+      "details": "Performance within acceptable range (+7.7%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.78,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "export const actualMatchResults = [",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "  // Round of 16",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": "    id: 'r32-1',"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "    backendId: '90',"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": "    round: 'Round of 16',"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "    teamA: { name: 'Canada', code: 'ca', score: 0 },"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "    teamB: { name: 'Morocco', code: 'ma', score: 3 },"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "    winner: 'Morocco',"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "    matchTime: '4 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "    id: 'r32-2',"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "    backendId: '89',"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "    round: 'Round of 16',"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "    teamA: { name: 'Paraguay', code: 'py', score: 0 },"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "    teamB: { name: 'France', code: 'fr', score: 1 },"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "    winner: 'France',"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "    matchTime: '5 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "    id: 'r32-3',"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "    backendId: '94',"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "    round: 'Round of 16',"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "    teamA: { name: 'USA', code: 'us', score: 1 },"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "    teamB: { name: 'Belgium', code: 'be', score: 4 },"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "    winner: 'Belgium',"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "    matchTime: '7 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "    id: 'r32-4',"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "    backendId: '93',"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "    round: 'Round of 16',"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "    teamA: { name: 'Portugal', code: 'pt', score: 0 },"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "    teamB: { name: 'Spain', code: 'es', score: 1 },"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "    winner: 'Spain',"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "    matchTime: '7 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "    id: 'r32-5',"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "    backendId: '91',"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "    round: 'Round of 16',"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "    teamA: { name: 'Brazil', code: 'br', score: 1 },"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "    teamB: { name: 'Norway', code: 'no', score: 2 },"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "    winner: 'Norway',"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "    matchTime: '6 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "    id: 'r32-6',"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "    backendId: '92',"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "    round: 'Round of 16',"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "    teamA: { name: 'Mexico', code: 'mx', score: 2 },"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "    teamB: { name: 'England', code: 'gb-eng', score: 3 },"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "    winner: 'England',"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "    matchTime: '6 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "    id: 'r32-7',"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "    backendId: '96',"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "    round: 'Round of 16',"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "    teamA: { name: 'Switzerland', code: 'ch', score: 0 },"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "    teamB: { name: 'Colombia', code: 'co', score: 0 },"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "    winner: 'Switzerland',"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "    penaltiesA: 4,"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "    penaltiesB: 3,"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "    winnerNote: 'Switzerland won 4-3 on penalties',"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "    matchTime: '8 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "    id: 'r32-8',"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "    backendId: '95',"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "    round: 'Round of 16',"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "    teamA: { name: 'Argentina', code: 'ar', score: 3 },"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "    teamB: { name: 'Egypt', code: 'eg', score: 2 },"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "    winner: 'Argentina',"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "    matchTime: '7 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "  // Quarter-Finals"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "    id: 'qf-1',"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "    backendId: '97',"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "    round: 'Quarter-Finals',"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "    teamA: { name: 'France', code: 'fr', score: 2 },"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "    teamB: { name: 'Morocco', code: 'ma', score: 0 },"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "    winner: 'France',"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "    matchTime: 'Fri, 10 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "    id: 'qf-2',"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "    backendId: '98',"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "    round: 'Quarter-Finals',"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "    teamA: { name: 'Spain', code: 'es', score: 2 },"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "    teamB: { name: 'Belgium', code: 'be', score: 1 },"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "    winner: 'Spain',"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "    matchTime: 'Sat, 11 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "    id: 'qf-3',"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "    backendId: '99',"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "    round: 'Quarter-Finals',"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "    teamA: { name: 'Norway', code: 'no', score: 1 },"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "    teamB: { name: 'England', code: 'gb-eng', score: 2 },"
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "    winner: 'England',"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "    matchTime: 'Sun, 12 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "    id: 'qf-4',"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "    backendId: '100',"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "    round: 'Quarter-Finals',"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "    teamA: { name: 'Argentina', code: 'ar', score: 3 },"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "    teamB: { name: 'Switzerland', code: 'ch', score: 1 },"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "    winner: 'Argentina',"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "    matchTime: 'Sun, 12 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "  // Semi-Finals"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "    id: 'sf-1',"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "    backendId: '101',"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "    round: 'Semi-Finals',"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": "    teamA: { name: 'France', code: 'fr', score: 0 },"
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "    teamB: { name: 'Spain', code: 'es', score: 2 },"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "    winner: 'Spain',"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "    matchTime: 'Wed, 15 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "    id: 'sf-2',"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "    backendId: '102',"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "    round: 'Semi-Finals',"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "    teamA: { name: 'England', code: 'gb-eng', score: 1 },"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "    teamB: { name: 'Argentina', code: 'ar', score: 2 },"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "    winner: 'Argentina',"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "    matchTime: 'Thu, 16 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "  // Finals"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "    id: 'f-1',"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "    backendId: '104',"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "    round: 'Finals',"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "    teamA: { name: 'Spain', code: 'es', score: null },"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "    teamB: { name: 'Argentina', code: 'ar', score: null },"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "    winner: null,"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "    status: 'scheduled',"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "    matchTime: 'Mon, 20 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "  // 3rd Place Play-off"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": "    id: '3rd-place-actual',"
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "    backendId: '103',"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "    round: '3rd Place Play-off',"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "    teamA: { name: 'France', code: 'fr', score: 4 },"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "    teamB: { name: 'England', code: 'gb-eng', score: 6 },"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "    winner: 'England',"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": "    status: 'finished',"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": "    isActual: true,"
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "    matchTime: 'Sun, 19 Jul',"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "];"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "export const actualMatchResultsMap = Object.fromEntries("
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": "  actualMatchResults.map(m => [m.id, m])"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": ");"
+    }
+  ],
+  "confidence_level": "high",
+  "flags": [],
+  "lines_changed": {
+    "total": 194,
+    "added": 0,
+    "removed": 192,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

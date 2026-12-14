@@ -1,0 +1,1007 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\AboutPage.jsx",
+  "timestamp": 1795008753.9962587,
+  "summary": "Migrated `AboutPage.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: low",
+  "plan": {
+    "order": 32,
+    "module": "fifa_2026_wc_prediction.frontend.src.pages.AboutPage",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\AboutPage.jsx",
+    "lines_of_code": 178,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\pages\\AboutPage.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "a",
+          "is_definition": false
+        },
+        {
+          "table": "the",
+          "is_definition": false
+        },
+        {
+          "table": "multiple",
+          "is_definition": false
+        },
+        {
+          "table": "magnitude",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\AboutPage.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\pages\\AboutPage.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 132.54,
+      "new_time_ms": 52.92,
+      "change_pct": -60.07,
+      "regression": false,
+      "details": "Performance within acceptable range (-60.1%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.66,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import React from 'react';",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "import { Trophy, Zap, Target, Brain, TrendingUp, Shield, Database, ChevronRight } from 'lucide-react';",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": "const STEPS = ["
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": "    icon: <Database size={24} color=\"#FFD700\" />,"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "    color: '#FFD700',"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "    title: 'Data Collection',"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "    desc: 'Match results, historical team statistics, and live scores are ingested from multiple sources into a structured dataset. Group-stage predictions are derived from a pre-computed CSV pipeline.',"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "    icon: <TrendingUp size={24} color=\"#0099FF\" />,"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "    color: '#0099FF',"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "    title: 'Elo Rating System',"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "    desc: 'Each team receives a dynamic Elo rating updated after every match. Winners gain points, losers lose them \u2014 adjusted by the margin of victory and opponent strength. This captures current form accurately.',"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "    icon: <Brain size={24} color=\"#9333EA\" />,"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "    color: '#9333EA',"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "    title: 'Poisson Goal Model',"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "    desc: 'Expected goals (xG) are computed per team using their Elo ratings and attack/defense coefficients. The Poisson distribution then models the probability of each exact scoreline.',"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "    icon: <Target size={24} color=\"#00CC66\" />,"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "    color: '#00CC66',"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "    title: 'Monte Carlo Simulation',"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "    desc: '5,000+ tournament simulations are run from the current bracket state. Each run samples match outcomes from the Poisson model, accumulating win/reach probabilities per team.',"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "    icon: <Zap size={24} color=\"#FF9900\" />,"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "    color: '#FF9900',"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "    title: 'AI Confidence Scoring',"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "    desc: 'A confidence level (High / Medium / Low) is derived from the winning probability: \u226555% = High, \u226540% = Medium, else Low. The Brier Score is tracked to penalize overconfident wrong predictions.',"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "  {"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "    icon: <Shield size={24} color=\"#FF4444\" />,"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "    color: '#FF4444',"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "    title: 'Live Accuracy Tracking',"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "    desc: 'Every finished match is evaluated against our pre-match prediction. Winner accuracy (correct direction) and exact scoreline accuracy are tracked in real-time via the backend API.',"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "  },"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "];"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "const FAQ = ["
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "  { q: 'How accurate is the model?', a: 'Typically 60\u201375% winner accuracy for group stage matches. Knockout predictions are harder due to higher variance, single-elimination format, and penalties.' },"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "  { q: 'What is a Brier Score?', a: 'A Brier Score measures calibration quality \u2014 how close predicted probabilities are to actual outcomes. Lower is better. 0.25 is random chance; we target < 0.20.' },"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "  { q: 'Are predictions updated live?', a: 'Yes. Predictions for knockout matches are dynamically recomputed using current Elo ratings after every group stage result, with 10-second polling intervals.' },"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "  { q: 'Can I export predictions?', a: 'The backend exposes all predictions via /api/matches as JSON. You can use the data for your own analysis, CSV export, or custom dashboards.' },"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "];"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "export default function AboutPage() {"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "    <div style={{ fontFamily: 'Inter, sans-serif', background: 'var(--bg-secondary)', minHeight: '100vh' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "      {/* Header */}"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "      <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "        background: 'linear-gradient(135deg, #040d1a 0%, #003366 50%, #040d1a 100%)',"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "        padding: '56px 24px 48px',"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "        textAlign: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "        position: 'relative', overflow: 'hidden',"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "      }}>"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "        <div style={{ position: 'absolute', inset: 0, opacity: 0.04, backgroundImage: 'radial-gradient(circle, #FFD700 1px, transparent 1px)', backgroundSize: '24px 24px' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "        <div style={{ position: 'relative', zIndex: 1 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255,215,0,0.1)', border: '1px solid rgba(255,215,0,0.25)', padding: '6px 16px', borderRadius: '20px', marginBottom: '20px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "            <Trophy size={14} color=\"#FFD700\" />"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "            <span style={{ fontSize: '12px', fontWeight: 700, color: '#FFD700', textTransform: 'uppercase', letterSpacing: '0.08em' }}>How It Works</span>"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "          <h1 style={{ fontSize: 'clamp(28px, 5vw, 44px)', fontWeight: 900, color: 'white', marginBottom: '16px', letterSpacing: '-0.02em' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "            The Prediction <span className=\"text-gradient-gold\">Engine</span>"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "          </h1>"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "          <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '15px', maxWidth: '560px', margin: '0 auto', lineHeight: 1.7 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "            A multi-model approach combining Elo ratings, Poisson distribution, and Monte Carlo simulation to deliver tournament-grade forecasts."
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "          </p>"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "      <div style={{ maxWidth: '900px', margin: '0 auto', padding: '40px 24px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "        {/* Pipeline Steps */}"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "        <div style={{ marginBottom: '48px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "          <h2 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '24px', textAlign: 'center' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "            Prediction Pipeline"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "          </h2>"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "          <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "            {STEPS.map((step, i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "              <PipelineStep key={i} step={step} index={i} isLast={i === STEPS.length - 1} />"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "            ))}"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "        {/* Model Details */}"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px', marginBottom: '48px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "          {["
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "            { title: 'Elo K-Factor', value: '32', note: 'Standard chess-derived update magnitude' },"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "            { title: 'Simulations', value: '5,000', note: 'Monte Carlo draws per projection' },"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "            { title: 'Poll Interval', value: '10s', note: 'Live match data refresh rate' },"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "            { title: 'Projection Refresh', value: '30s', note: 'Bracket simulation frequency' },"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "          ].map((m, i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "            <div key={i} style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '12px', padding: '16px', boxShadow: 'var(--shadow-xs)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "              <div style={{ fontSize: '28px', fontWeight: 900, color: 'var(--navy-600)', marginBottom: '4px' }}>{m.value}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "              <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '4px' }}>{m.title}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "              <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>{m.note}</div>"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "          ))}"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "        {/* FAQ */}"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "        <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: '16px', overflow: 'hidden', boxShadow: 'var(--shadow-card)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "          <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border)', background: '#003366' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "            <h2 style={{ fontSize: '16px', fontWeight: 800, color: 'white', margin: 0 }}>Frequently Asked Questions</h2>"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "          {FAQ.map((item, i) => ("
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "            <FAQItem key={i} {...item} isLast={i === FAQ.length - 1} />"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "          ))}"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "        {/* Disclaimer */}"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "        <div style={{ marginTop: '32px', background: 'rgba(0,102,204,0.06)', border: '1px solid rgba(0,102,204,0.15)', borderRadius: '12px', padding: '16px 20px', fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.7 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "          <Shield size={14} style={{ marginRight: '6px', verticalAlign: 'middle', color: '#0066CC' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "          <strong>Disclaimer:</strong> All predictions are generated algorithmically for entertainment and analytical purposes only. This platform is not affiliated with FIFA or any football governing body. Predictions should not be used for gambling or financial decisions."
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "function PipelineStep({ step, index, isLast }) {"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "    <div style={{ display: 'flex', gap: '20px', position: 'relative' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "      {/* Left: number + line */}"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0, width: '48px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "        <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "          width: '48px', height: '48px', borderRadius: '50%',"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "          background: `${step.color}18`, border: `2px solid ${step.color}`,"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "          display: 'flex', alignItems: 'center', justifyContent: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "          flexShrink: 0, zIndex: 1,"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "        }}>"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "          {step.icon}"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "        {!isLast && ("
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "          <div style={{ width: '2px', flex: 1, background: 'var(--border)', margin: '4px 0', minHeight: '28px' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "        )}"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "      {/* Right: content */}"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "      <div style={{ paddingBottom: isLast ? 0 : '24px', paddingTop: '8px', flex: 1 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "          <span style={{ fontSize: '11px', fontWeight: 800, color: step.color, background: `${step.color}15`, padding: '2px 8px', borderRadius: '4px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": "            Step {index + 1}"
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "          </span>"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "          <h3 style={{ fontSize: '15px', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>{step.title}</h3>"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "        <p style={{ fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.7, margin: 0 }}>{step.desc}</p>"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "}"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "function FAQItem({ q, a, isLast }) {"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "  const [open, setOpen] = React.useState(false);"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "    <div style={{ borderBottom: isLast ? 'none' : '1px solid var(--border)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "      <button"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "        onClick={() => setOpen(!open)}"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "        style={{"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "          width: '100%', padding: '16px 20px', background: 'none', border: 'none', cursor: 'pointer',"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "          display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px',"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "          textAlign: 'left', fontFamily: 'Inter, sans-serif',"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "        }}"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "      >"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "        <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>{q}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "        <ChevronRight size={16} color=\"var(--text-muted)\" style={{ transform: open ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s', flexShrink: 0 }} />"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "      </button>"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "      {open && ("
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "        <div style={{ padding: '0 20px 16px', fontSize: '13px', color: 'var(--text-muted)', lineHeight: 1.7 }}>"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "          {a}"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "      )}"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "    </div>"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "low",
+  "flags": [
+    "LOW_CONFIDENCE \u2014 needs careful human review"
+  ],
+  "lines_changed": {
+    "total": 178,
+    "added": 0,
+    "removed": 176,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

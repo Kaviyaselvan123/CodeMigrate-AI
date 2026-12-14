@@ -1,0 +1,269 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\utils\\wikimediaApi.js",
+  "timestamp": 1795008774.671499,
+  "summary": "Migrated `wikimediaApi.js`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: medium",
+  "plan": {
+    "order": 42,
+    "module": "fifa_2026_wc_prediction.frontend.src.utils.wikimediaApi",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\utils\\wikimediaApi.js",
+    "lines_of_code": 31,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "Fetches a player's image from Wikimedia Commons based on their name and country.\n\n@param {string} playerName\n@param {string} countryName\n@returns {Promise<string>} The URL of the image, or the fallback image path.",
+      "comments": [
+        "/**",
+        "* Fetches a player's image from Wikimedia Commons based on their name and country.",
+        "*",
+        "* @param {string} playerName",
+        "* @param {string} countryName",
+        "* @returns {Promise<string>} The URL of the image, or the fallback image path.",
+        "*/",
+        "// Search Wikimedia for player photo",
+        "// -1 indicates page not found",
+        "// Fallback to default player silhouette"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\utils\\wikimediaApi.js",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [
+        {
+          "table": "wikimedia",
+          "is_definition": false
+        }
+      ],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\utils\\wikimediaApi.js",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\utils\\wikimediaApi.js",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 48.77,
+      "new_time_ms": 54.26,
+      "change_pct": 11.27,
+      "regression": false,
+      "details": "Performance within acceptable range (+11.3%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.72,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "/**",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": " * Fetches a player's image from Wikimedia Commons based on their name and country.",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": " * "
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": " * @param {string} playerName "
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": " * @param {string} countryName "
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": " * @returns {Promise<string>} The URL of the image, or the fallback image path."
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": " */"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "export const getWikimediaPlayerImage = async (playerName, countryName) => {"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "  if (!playerName) return '/default-player.svg';"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "  // Search Wikimedia for player photo"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "  const searchTerm = `${playerName} ${countryName} footballer`;"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "  const url = `https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&pithumbsize=300&titles=${encodeURIComponent(searchTerm)}`;"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "  "
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "  try {"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "    const response = await fetch(url);"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "    const data = await response.json();"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "    const pages = data.query.pages;"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "    const pageId = Object.keys(pages)[0];"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "    "
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "    // -1 indicates page not found"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "    if (pageId !== \"-1\" && pages[pageId].thumbnail) {"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "      return pages[pageId].thumbnail.source;"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "    }"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "  } catch (error) {"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "    console.error('Failed to fetch player image:', error);"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "  }"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "  "
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "  // Fallback to default player silhouette"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "  return '/default-player.svg';"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "};"
+    }
+  ],
+  "confidence_level": "medium",
+  "flags": [],
+  "lines_changed": {
+    "total": 31,
+    "added": 0,
+    "removed": 29,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

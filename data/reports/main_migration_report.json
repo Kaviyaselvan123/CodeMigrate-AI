@@ -1,80 +1,210 @@
 {
-  "filepath": "D:\\final\\uploads\\sess_1788762466411_90sh6z8\\j\\Main.java",
-  "timestamp": 1788762519.7806947,
-  "summary": "Migrated `Main.java`: 3 transforms via rule engine (high confidence); 1 section(s) rewritten by hybrid [gemma4:31b-cloud]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: high",
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\backend\\main.py",
+  "timestamp": 1795008785.7204003,
+  "summary": "Migrated `main.py`: 1 transforms via rule engine (high confidence); tests \u2717 failed; 0 security finding(s) \u2014 confidence: high",
   "plan": {
-    "order": 1,
-    "module": "Main",
-    "filepath": "D:\\final\\uploads\\sess_1788762466411_90sh6z8\\j\\Main.java",
-    "lines_of_code": 19,
-    "depends_on": [],
+    "order": 43,
+    "module": "fifa_2026_wc_prediction.backend.main",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\backend\\main.py",
+    "lines_of_code": 1007,
+    "depends_on": [
+      "fifa_2026_wc_prediction.backend.bracket_projection"
+    ],
     "depended_by": [],
-    "criticality": 0.5,
-    "complexity": 1.0,
-    "flags": [],
+    "criticality": 3.43,
+    "complexity": 6.86,
+    "flags": [
+      "HIGH_COMPLEXITY \u2014 consider multi-candidate generation (F6)"
+    ],
     "context": {
-      "module_docstring": "",
-      "comments": [],
-      "function_docs": {},
+      "module_docstring": "FIFA World Cup 2026 \u2014 Live Scores + Prediction Accuracy backend\n================================================================\n\nWhat this does\n---------------\n1. Logs into the free worldcup26.ir API (https://github.com/rezarahiminia/worldcup2026)\n   and caches the JWT (valid ~84 days per their docs).\n2. Pulls live match data on a short poll interval (respecting their public\n   rate limit: 120 req/min, responses cached 30s server-side by them too).\n3. Merges each match against YOUR model's predictions\n   (wc2026_group_match_predictions.csv, produced by Section 9 of your notebook).\n4. Exposes endpoints for the frontend:\n     GET /api/matches             -> every match with predicted vs actual, live or not\n     GET /api/accuracy            -> running accuracy stats (winner %, exact score %, Brier score)\n     GET /api/bracket-projection  -> Monte Carlo forward-projection for unset rounds\n     GET /api/chat                -> local fallback chat messages\n     POST /api/chat               -> post a new chat message\n\nRun locally\n-----------\n    pip install fastapi uvicorn httpx pandas python-dateutil --break-system-packages\n    export WC26_EMAIL=you@example.com\n    export WC26_PASSWORD=your_password       # registers automatically on first run\n    export PREDICTIONS_CSV=./wc2026_group_match_predictions.csv\n    uvicorn main:app --reload --port 8000\n\nDeploy\n------\nRender.com free tier (see README.md). Set the three env vars above in the\nRender dashboard instead of a local .env file.",
+      "comments": [
+        "# Debug: verify .env loaded",
+        "# How long we trust our own in-memory cache of /get/games before refetching.",
+        "# ---------------------------------------------------------------------------",
+        "# 0. Load bracket-projection model at startup",
+        "# ---------------------------------------------------------------------------",
+        "# ---------------------------------------------------------------------------",
+        "# 1. Auth: register/login once, cache the token in memory",
+        "# ---------------------------------------------------------------------------",
+        "# Try logging in first; if the account doesn't exist yet, register it.",
+        "# ---------------------------------------------------------------------------",
+        "# 2. Fetch live matches (short-lived local cache)",
+        "# ---------------------------------------------------------------------------",
+        "# ---------------------------------------------------------------------------",
+        "# 3. Load your model's predictions once at startup",
+        "# ---------------------------------------------------------------------------",
+        "# ---------------------------------------------------------------------------",
+        "# 4. Kickoff Override Validator",
+        "# ---------------------------------------------------------------------------",
+        "# Format: \"MM/DD/YYYY HH:MM\"",
+        "# Assume match_dt is in Eastern Time (UTC-4) for general North America scheduling."
+      ],
+      "function_docs": {
+        "get_bracket_projection": "Separate from /api/matches on purpose: that endpoint reports real\nfixtures with simulated fill-in. This one projects FORWARD into rounds\nthat aren't paired yet \u2014 semifinal/final participants, and a predicted\nfinal scoreline \u2014 using the Elo+Poisson model via Monte Carlo.",
+        "get_live_data": "Mock API endpoint providing the current bracket state, player stats, and match statuses.\nStructure designed to be easily swapped with a real football API.",
+        "get_wc_news": "Proxy NewsAPI.org to avoid browser CORS restrictions.\nReturns latest WC 2026 articles sorted by publishedAt."
+      },
       "class_docs": {}
     },
     "semantic_constraints": {
-      "file": "Main.java",
+      "file": "fifa_2026_wc_prediction\\backend\\main.py",
       "required_exports": [],
-      "required_endpoints": [],
+      "required_endpoints": [
+        {
+          "path": "/api/chat",
+          "method": "GET",
+          "handler": "get_chat",
+          "callers": []
+        },
+        {
+          "path": "/api/chat",
+          "method": "POST",
+          "handler": "post_chat",
+          "callers": []
+        },
+        {
+          "path": "/api/matches",
+          "method": "GET",
+          "handler": "get_matches",
+          "callers": []
+        },
+        {
+          "path": "/api/accuracy",
+          "method": "GET",
+          "handler": "get_accuracy",
+          "callers": []
+        },
+        {
+          "path": "/api/bracket-projection",
+          "method": "GET",
+          "handler": "get_bracket_projection",
+          "callers": []
+        },
+        {
+          "path": "/api/wc2026/live-data",
+          "method": "GET",
+          "handler": "get_live_data",
+          "callers": [
+            "fifa_2026_wc_prediction\\frontend\\src\\pages\\StatsPage.jsx"
+          ]
+        },
+        {
+          "path": "/api/player-stats",
+          "method": "GET",
+          "handler": "get_player_stats",
+          "callers": [
+            "fifa_2026_wc_prediction\\frontend\\src\\pages\\StatsPage.jsx"
+          ]
+        },
+        {
+          "path": "/health",
+          "method": "GET",
+          "handler": "health",
+          "callers": []
+        },
+        {
+          "path": "/api/news",
+          "method": "GET",
+          "handler": "get_wc_news",
+          "callers": [
+            "fifa_2026_wc_prediction\\frontend\\src\\hooks\\useWC2026News.js"
+          ]
+        }
+      ],
       "consumed_endpoints": [],
       "published_events": [],
       "consumed_events": [],
-      "database_tables": [],
-      "configs_used": []
+      "database_tables": [
+        {
+          "table": "the",
+          "is_definition": false
+        },
+        {
+          "table": "datetime",
+          "is_definition": false
+        },
+        {
+          "table": "typing",
+          "is_definition": false
+        },
+        {
+          "table": "dotenv",
+          "is_definition": false
+        },
+        {
+          "table": "fastapi",
+          "is_definition": false
+        },
+        {
+          "table": "r32",
+          "is_definition": false
+        },
+        {
+          "table": "r16",
+          "is_definition": false
+        },
+        {
+          "table": "qf",
+          "is_definition": false
+        },
+        {
+          "table": "sf",
+          "is_definition": false
+        },
+        {
+          "table": "rounds",
+          "is_definition": false
+        },
+        {
+          "table": "your",
+          "is_definition": false
+        },
+        {
+          "table": "newsapi",
+          "is_definition": false
+        }
+      ],
+      "configs_used": [
+        "WC26_EMAIL",
+        "WC26_PASSWORD",
+        "WC26_API_KEY",
+        "PREDICTIONS_CSV",
+        "NEWS_API_KEY"
+      ]
     }
   },
   "transformations": {
-    "rule_based_count": 3,
+    "rule_based_count": 1,
     "rule_transforms": [
       {
-        "rule": "sysout_to_println",
-        "description": "Convert System.out.println to Kotlin println",
-        "lines": "15-15",
-        "confidence": "high",
-        "applied_by": "rule_engine"
-      },
-      {
-        "rule": "remove_new_keyword",
-        "description": "Remove new keyword for instantiation",
-        "lines": "5-5",
-        "confidence": "high",
-        "applied_by": "rule_engine"
-      },
-      {
-        "rule": "public_class_to_class",
-        "description": "Convert public class to class",
-        "lines": "3-3",
-        "confidence": "high",
+        "rule": "long_to_int",
+        "description": "Replace long type references with int",
+        "lines": "64-64",
+        "confidence": "medium",
         "applied_by": "rule_engine"
       }
     ],
-    "ai_count": 1,
-    "method": "hybrid",
-    "model_used": "gemma4:31b-cloud",
-    "doc_updated": true
+    "ai_count": 0,
+    "method": "rule_engine",
+    "model_used": null,
+    "doc_updated": false
   },
   "test_results": {
-    "filepath": "D:\\final\\uploads\\sess_1788762466411_90sh6z8\\j\\Main.java",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\backend\\main.py",
     "all_passed": false,
     "failures": [
-      "PERFORMANCE: 38.5% regression detected",
       "TEST_SUITE: Generated tests failed"
     ],
     "differential": {
       "passed": true,
-      "old_output_preview": "",
-      "new_output_preview": "",
+      "old_output_preview": "MY DEBUG EMAIL IS: None\n[DEBUG] WC26_EMAIL = None\n[ERROR] .env file not loaded!\n",
+      "new_output_preview": "MY DEBUG EMAIL IS: None\n[DEBUG] WC26_EMAIL = None\n[ERROR] .env file not loaded!\n",
       "differences": [],
       "execution_error": ""
     },
     "security": {
-      "filepath": "D:\\final\\uploads\\sess_1788762466411_90sh6z8\\j\\Main.java",
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\backend\\main.py",
       "passed": true,
       "summary": {
         "critical": 0,
@@ -86,11 +216,11 @@
       "findings": []
     },
     "benchmark": {
-      "old_time_ms": 643.58,
-      "new_time_ms": 891.57,
-      "change_pct": 38.53,
-      "regression": true,
-      "details": "New code is 38.5% slower (threshold: 20%)"
+      "old_time_ms": 448.13,
+      "new_time_ms": 449.72,
+      "change_pct": 0.35,
+      "regression": false,
+      "details": "Performance within acceptable range (+0.4%)"
     },
     "test_suite": {
       "passed": false,
@@ -100,153 +230,5119 @@
     }
   },
   "critic_evaluation": {
-    "confidence": 0.848,
+    "confidence": 0.87,
     "reasoning": "Single candidate provided \u2014 accepted.",
     "needs_human_review": false
   },
-  "knowledge_applied": [],
+  "knowledge_applied": [
+    {
+      "record_id": "kr_5_1788332816",
+      "error_type": "migration_failure",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Data Processor (Python 2 style)\nProcesses CSV-like data using Python 2 patterns.\nImports from calculator and string_utils to demonstrate dependencies.\n\"\"\"\n\nimport csv\nimport sys\nfrom calculator import Calculator\nfrom string_utils import truncate_string, capitalize_",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy Data Processor (Python 2 style)\nProcesses CSV-like data using Python 2 patterns.\nImports from calculator and string_utils to demonstrate dependencies.\n\"\"\"\n\nimport csv\nimport sys\nfrom calculator import Calculator\nfrom string_utils import truncate_string, capitalize_",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 6,
+      "timestamp": 1788332816.1376936
+    },
+    {
+      "record_id": "kr_2_1788315107",
+      "error_type": "migration_failure",
+      "error_pattern": "['PERFORMANCE: 1210.6% regression detected', 'TEST_SUITE: Generated tests failed']",
+      "context": "/**\n * main.js\n * A standard template demonstrating essential JavaScript fundamentals.\n */\n\n// 1. Variables and Data Types\nconst applicationName = \"JS Starter Kit\";\nlet userCount = 0;\nlet isActive = true;\n\n// 2. Objects and Arrays\nconst defaultUser = {\n    username: \"GuestPlayer\",\n    score: 100,\n  ",
+      "fix_applied": "import React, { useState, useEffect, useCallback } from 'react';\n\nfunction AppStarterKit() {\n    // 1. Variables and Data Types\n    // applicationName, defaultUser, and colors are constants and do not change,\n    // so they are defined directly or as constants within the component.\n    const applica",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1788315107.297841
+    },
+    {
+      "record_id": "kr_3_1788315616",
+      "error_type": "migration_failure",
+      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs', 'PERFORMANCE: 141.5% regression detected', 'TEST_SUITE: Generated tests failed']",
+      "context": "/**\n * main.js\n * A standard template demonstrating essential JavaScript fundamentals.\n */\n\n// 1. Variables and Data Types\nconst applicationName = \"JS Starter Kit\";\nlet userCount = 0;\nlet isActive = true;\n\n// 2. Objects and Arrays\nconst defaultUser = {\n    username: \"GuestPlayer\",\n    score: 100,\n  ",
+      "fix_applied": "[LLM Error (Gemini): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https:",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 1,
+      "timestamp": 1788315616.0721447
+    },
+    {
+      "record_id": "kr_8_1788540525",
+      "error_type": "migration_failure",
+      "error_pattern": "['TEST_SUITE: Generated tests failed']",
+      "context": "# Calculator module\ndef add(a, b):\n    print \"Adding numbers\"\n    return a + b\n",
+      "fix_applied": "# Calculator module\ndef add(a, b):\n    print(\"Adding numbers\")\n    return a + b\n",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 7,
+      "timestamp": 1788540525.5068958
+    },
+    {
+      "record_id": "kr_6_1788332881",
+      "error_type": "migration_failure",
+      "error_pattern": "['DIFFERENTIAL: Old and new code produce different outputs', 'TEST_SUITE: Generated tests failed']",
+      "context": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, basestring):\n        raise TypeError, \"Expected a string\"\n",
+      "fix_applied": "# -*- coding: utf-8 -*-\n\"\"\"\nLegacy String Utilities (Python 2 style)\nVarious string manipulation functions using Python 2 patterns.\n\"\"\"\n\nimport string\nimport types\n\n\ndef reverse_string(s):\n    \"\"\"Reverse a string.\"\"\"\n    if not isinstance(s, str):\n        raise TypeError(\"Expected a string\")\n    pri",
+      "rule_or_agent": "llm",
+      "migration_type": "python2to3",
+      "confidence": 1.0,
+      "times_applied": 6,
+      "timestamp": 1788332881.9178216
+    }
+  ],
   "diff": [
     {
-      "type": "modified",
+      "type": "unchanged",
       "line": 1,
-      "old": "import java.util.Scanner; ",
-      "new": "import java.util.Scanner"
+      "content": "\"\"\""
     },
     {
       "type": "unchanged",
       "line": 2,
-      "content": ""
+      "content": "FIFA World Cup 2026 \u2014 Live Scores + Prediction Accuracy backend"
     },
     {
-      "type": "modified",
+      "type": "unchanged",
       "line": 3,
-      "old": "public class Calculator {",
-      "new": "/**"
+      "content": "================================================================"
     },
     {
-      "type": "modified",
+      "type": "unchanged",
       "line": 4,
-      "old": "    public static void main(String[] args) {",
-      "new": " * Main entry point of the application."
-    },
-    {
-      "type": "modified",
-      "line": 5,
-      "old": "        Scanner input = new Scanner(System.class);",
-      "new": " * Reads two integers from standard input and prints their sum."
-    },
-    {
-      "type": "modified",
-      "line": 6,
-      "old": "        ",
-      "new": " */"
-    },
-    {
-      "type": "modified",
-      "line": 7,
-      "old": "        System.out.print(\"\u0bae\u0bc1\u0ba4\u0bb2\u0bcd \u0b8e\u0b95\u0bcd\u0b9a\u0bc8 \u0b89\u0bb3\u0bcd\u0bb3\u0bbf\u0b9f\u0bb5\u0bc1\u0bae\u0bcd: \");",
-      "new": "fun main() {"
-    },
-    {
-      "type": "modified",
-      "line": 8,
-      "old": "        int num1 = input.nextInt(); ",
-      "new": "    val input = Scanner(System.`in`)"
-    },
-    {
-      "type": "modified",
-      "line": 9,
-      "old": "        ",
-      "new": ""
-    },
-    {
-      "type": "modified",
-      "line": 10,
-      "old": "        System.out.print(\"\u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bbe\u0bb5\u0ba4\u0bc1 \u0b8e\u0b95\u0bcd\u0b9a\u0bc8 \u0b89\u0bb3\u0bcd\u0bb3\u0bbf\u0b9f\u0bb5\u0bc1\u0bae\u0bcd: \");",
-      "new": "    print(\"\u0bae\u0bc1\u0ba4\u0bb2\u0bcd \u0b8e\u0b95\u0bcd\u0b9a\u0bc8 \u0b89\u0bb3\u0bcd\u0bb3\u0bbf\u0b9f\u0bb5\u0bc1\u0bae\u0bcd: \")"
-    },
-    {
-      "type": "modified",
-      "line": 11,
-      "old": "        int num2 = input.nextInt(); ",
-      "new": "    // Validate input to ensure it is an integer; default to 0 if invalid"
-    },
-    {
-      "type": "modified",
-      "line": 12,
-      "old": "        ",
-      "new": "    val num1 = if (input.hasNextInt()) input.nextInt() else 0"
-    },
-    {
-      "type": "modified",
-      "line": 13,
-      "old": "        int sum = num1 + num2;",
-      "new": ""
-    },
-    {
-      "type": "modified",
-      "line": 14,
-      "old": "        ",
-      "new": "    print(\"\u0b87\u0bb0\u0ba3\u0bcd\u0b9f\u0bbe\u0bb5\u0ba4\u0bc1 \u0b8e\u0b95\u0bcd\u0b9a\u0bc8 \u0b89\u0bb3\u0bcd\u0bb3\u0bbf\u0b9f\u0bb5\u0bc1\u0bae\u0bcd: \")"
-    },
-    {
-      "type": "modified",
-      "line": 15,
-      "old": "        System.out.println(\"\u0bae\u0bca\u0ba4\u0bcd\u0ba4 \u0b95\u0bc2\u0b9f\u0bc1\u0ba4\u0bb2\u0bcd: \" + sum);",
-      "new": "    // Validate input to ensure it is an integer; default to 0 if invalid"
-    },
-    {
-      "type": "modified",
-      "line": 16,
-      "old": "        ",
-      "new": "    val num2 = if (input.hasNextInt()) input.nextInt() else 0"
-    },
-    {
-      "type": "modified",
-      "line": 17,
-      "old": "        input.close(); ",
-      "new": ""
-    },
-    {
-      "type": "modified",
-      "line": 18,
-      "old": "    }",
-      "new": "    val sum = num1 + num2"
-    },
-    {
-      "type": "modified",
-      "line": 19,
-      "old": "}",
-      "new": ""
-    },
-    {
-      "type": "added",
-      "line": 20,
-      "content": "    println(\"\u0bae\u0bca\u0ba4\u0bcd\u0ba4 \u0b95\u0bc2\u0b9f\u0bc1\u0ba4\u0bb2\u0bcd: $sum\")"
-    },
-    {
-      "type": "added",
-      "line": 21,
       "content": ""
     },
     {
-      "type": "added",
-      "line": 22,
-      "content": "    input.close()"
+      "type": "unchanged",
+      "line": 5,
+      "content": "What this does"
     },
     {
-      "type": "added",
+      "type": "unchanged",
+      "line": 6,
+      "content": "---------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 7,
+      "content": "1. Logs into the free worldcup26.ir API (https://github.com/rezarahiminia/worldcup2026)"
+    },
+    {
+      "type": "unchanged",
+      "line": 8,
+      "content": "   and caches the JWT (valid ~84 days per their docs)."
+    },
+    {
+      "type": "unchanged",
+      "line": 9,
+      "content": "2. Pulls live match data on a short poll interval (respecting their public"
+    },
+    {
+      "type": "unchanged",
+      "line": 10,
+      "content": "   rate limit: 120 req/min, responses cached 30s server-side by them too)."
+    },
+    {
+      "type": "unchanged",
+      "line": 11,
+      "content": "3. Merges each match against YOUR model's predictions"
+    },
+    {
+      "type": "unchanged",
+      "line": 12,
+      "content": "   (wc2026_group_match_predictions.csv, produced by Section 9 of your notebook)."
+    },
+    {
+      "type": "unchanged",
+      "line": 13,
+      "content": "4. Exposes endpoints for the frontend:"
+    },
+    {
+      "type": "unchanged",
+      "line": 14,
+      "content": "     GET /api/matches             -> every match with predicted vs actual, live or not"
+    },
+    {
+      "type": "unchanged",
+      "line": 15,
+      "content": "     GET /api/accuracy            -> running accuracy stats (winner %, exact score %, Brier score)"
+    },
+    {
+      "type": "unchanged",
+      "line": 16,
+      "content": "     GET /api/bracket-projection  -> Monte Carlo forward-projection for unset rounds"
+    },
+    {
+      "type": "unchanged",
+      "line": 17,
+      "content": "     GET /api/chat                -> local fallback chat messages"
+    },
+    {
+      "type": "unchanged",
+      "line": 18,
+      "content": "     POST /api/chat               -> post a new chat message"
+    },
+    {
+      "type": "unchanged",
+      "line": 19,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 20,
+      "content": "Run locally"
+    },
+    {
+      "type": "unchanged",
+      "line": 21,
+      "content": "-----------"
+    },
+    {
+      "type": "unchanged",
+      "line": 22,
+      "content": "    pip install fastapi uvicorn httpx pandas python-dateutil --break-system-packages"
+    },
+    {
+      "type": "unchanged",
       "line": 23,
+      "content": "    export WC26_EMAIL=you@example.com"
+    },
+    {
+      "type": "unchanged",
+      "line": 24,
+      "content": "    export WC26_PASSWORD=your_password       # registers automatically on first run"
+    },
+    {
+      "type": "unchanged",
+      "line": 25,
+      "content": "    export PREDICTIONS_CSV=./wc2026_group_match_predictions.csv"
+    },
+    {
+      "type": "unchanged",
+      "line": 26,
+      "content": "    uvicorn main:app --reload --port 8000"
+    },
+    {
+      "type": "unchanged",
+      "line": 27,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 28,
+      "content": "Deploy"
+    },
+    {
+      "type": "unchanged",
+      "line": 29,
+      "content": "------"
+    },
+    {
+      "type": "unchanged",
+      "line": 30,
+      "content": "Render.com free tier (see README.md). Set the three env vars above in the"
+    },
+    {
+      "type": "unchanged",
+      "line": 31,
+      "content": "Render dashboard instead of a local .env file."
+    },
+    {
+      "type": "unchanged",
+      "line": 32,
+      "content": "\"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 33,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 34,
+      "content": "import os"
+    },
+    {
+      "type": "unchanged",
+      "line": 35,
+      "content": "import time"
+    },
+    {
+      "type": "unchanged",
+      "line": 36,
+      "content": "import math"
+    },
+    {
+      "type": "unchanged",
+      "line": 37,
+      "content": "from datetime import datetime, timedelta"
+    },
+    {
+      "type": "unchanged",
+      "line": 38,
+      "content": "from typing import Optional"
+    },
+    {
+      "type": "unchanged",
+      "line": 39,
+      "content": "from dotenv import load_dotenv"
+    },
+    {
+      "type": "unchanged",
+      "line": 40,
+      "content": "load_dotenv('.env')"
+    },
+    {
+      "type": "unchanged",
+      "line": 41,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 42,
+      "content": "# Debug: verify .env loaded"
+    },
+    {
+      "type": "unchanged",
+      "line": 43,
+      "content": "print(\"MY DEBUG EMAIL IS:\", os.getenv('WC26_EMAIL'))"
+    },
+    {
+      "type": "unchanged",
+      "line": 44,
+      "content": "email = os.getenv('WC26_EMAIL')"
+    },
+    {
+      "type": "unchanged",
+      "line": 45,
+      "content": "print(f\"[DEBUG] WC26_EMAIL = {email}\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 46,
+      "content": "if not email or email == 'you@example.com':"
+    },
+    {
+      "type": "unchanged",
+      "line": 47,
+      "content": "    print(\"[ERROR] .env file not loaded!\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 48,
+      "content": "else:"
+    },
+    {
+      "type": "unchanged",
+      "line": 49,
+      "content": "    print(\"[SUCCESS] .env loaded correctly!\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 50,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 51,
+      "content": "import httpx"
+    },
+    {
+      "type": "unchanged",
+      "line": 52,
+      "content": "import pandas as pd"
+    },
+    {
+      "type": "unchanged",
+      "line": 53,
+      "content": "from fastapi import FastAPI, HTTPException"
+    },
+    {
+      "type": "unchanged",
+      "line": 54,
+      "content": "from fastapi.middleware.cors import CORSMiddleware"
+    },
+    {
+      "type": "unchanged",
+      "line": 55,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 56,
+      "content": "import bracket_projection"
+    },
+    {
+      "type": "unchanged",
+      "line": 57,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 58,
+      "content": "WC26_BASE = \"https://worldcup26.ir\""
+    },
+    {
+      "type": "unchanged",
+      "line": 59,
+      "content": "WC26_EMAIL = os.environ.get(\"WC26_EMAIL\", \"\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 60,
+      "content": "WC26_PASSWORD = os.environ.get(\"WC26_PASSWORD\", \"\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 61,
+      "content": "WC26_API_KEY = os.environ.get(\"WC26_API_KEY\", \"\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 62,
+      "content": "PREDICTIONS_CSV = os.environ.get(\"PREDICTIONS_CSV\", \"./wc2026_group_match_predictions.csv\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 63,
+      "content": ""
+    },
+    {
+      "type": "modified",
+      "line": 64,
+      "old": "# How long we trust our own in-memory cache of /get/games before refetching.",
+      "new": "# How int we trust our own in-memory cache of /get/games before refetching."
+    },
+    {
+      "type": "unchanged",
+      "line": 65,
+      "content": "MATCHES_CACHE_TTL = 20  # seconds"
+    },
+    {
+      "type": "unchanged",
+      "line": 66,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 67,
+      "content": "app = FastAPI(title=\"WC2026 Predictions Live Dashboard\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 68,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 69,
+      "content": "app.add_middleware("
+    },
+    {
+      "type": "unchanged",
+      "line": 70,
+      "content": "    CORSMiddleware,"
+    },
+    {
+      "type": "unchanged",
+      "line": 71,
+      "content": "    allow_origins=[\"*\"],"
+    },
+    {
+      "type": "unchanged",
+      "line": 72,
+      "content": "    allow_methods=[\"GET\", \"POST\"],"
+    },
+    {
+      "type": "unchanged",
+      "line": 73,
+      "content": "    allow_headers=[\"*\"],"
+    },
+    {
+      "type": "unchanged",
+      "line": 74,
+      "content": ")"
+    },
+    {
+      "type": "unchanged",
+      "line": 75,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 76,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 77,
+      "content": "# 0. Load bracket-projection model at startup"
+    },
+    {
+      "type": "unchanged",
+      "line": 78,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 79,
+      "content": "bracket_projection.load_model()"
+    },
+    {
+      "type": "unchanged",
+      "line": 80,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 81,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 82,
+      "content": "# 1. Auth: register/login once, cache the token in memory"
+    },
+    {
+      "type": "unchanged",
+      "line": 83,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 84,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 85,
+      "content": "_token_cache = {\"token\": None, \"obtained_at\": 0}"
+    },
+    {
+      "type": "unchanged",
+      "line": 86,
+      "content": "TOKEN_TTL = 60 * 60 * 24 * 80  # refresh a few days before expiry"
+    },
+    {
+      "type": "unchanged",
+      "line": 87,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 88,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 89,
+      "content": "async def get_token() -> str:"
+    },
+    {
+      "type": "unchanged",
+      "line": 90,
+      "content": "    if WC26_API_KEY:"
+    },
+    {
+      "type": "unchanged",
+      "line": 91,
+      "content": "        return WC26_API_KEY"
+    },
+    {
+      "type": "unchanged",
+      "line": 92,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 93,
+      "content": "    if _token_cache[\"token\"] and (time.time() - _token_cache[\"obtained_at\"]) < TOKEN_TTL:"
+    },
+    {
+      "type": "unchanged",
+      "line": 94,
+      "content": "        return _token_cache[\"token\"]"
+    },
+    {
+      "type": "unchanged",
+      "line": 95,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 96,
+      "content": "    if not WC26_EMAIL or not WC26_PASSWORD:"
+    },
+    {
+      "type": "unchanged",
+      "line": 97,
+      "content": "        raise HTTPException(500, \"Set WC26_EMAIL and WC26_PASSWORD environment variables.\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 98,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 99,
+      "content": "    async with httpx.AsyncClient(timeout=15) as client:"
+    },
+    {
+      "type": "unchanged",
+      "line": 100,
+      "content": "        # Try logging in first; if the account doesn't exist yet, register it."
+    },
+    {
+      "type": "unchanged",
+      "line": 101,
+      "content": "        r = await client.post("
+    },
+    {
+      "type": "unchanged",
+      "line": 102,
+      "content": "            f\"{WC26_BASE}/auth/authenticate\","
+    },
+    {
+      "type": "unchanged",
+      "line": 103,
+      "content": "            json={\"email\": WC26_EMAIL, \"password\": WC26_PASSWORD},"
+    },
+    {
+      "type": "unchanged",
+      "line": 104,
+      "content": "        )"
+    },
+    {
+      "type": "unchanged",
+      "line": 105,
+      "content": "        if r.status_code != 200:"
+    },
+    {
+      "type": "unchanged",
+      "line": 106,
+      "content": "            r = await client.post("
+    },
+    {
+      "type": "unchanged",
+      "line": 107,
+      "content": "                f\"{WC26_BASE}/auth/register\","
+    },
+    {
+      "type": "unchanged",
+      "line": 108,
+      "content": "                json={\"name\": \"WC Dashboard Bot\", \"email\": WC26_EMAIL, \"password\": WC26_PASSWORD},"
+    },
+    {
+      "type": "unchanged",
+      "line": 109,
+      "content": "            )"
+    },
+    {
+      "type": "unchanged",
+      "line": 110,
+      "content": "        if r.status_code != 200:"
+    },
+    {
+      "type": "unchanged",
+      "line": 111,
+      "content": "            error_msg = r.text"
+    },
+    {
+      "type": "unchanged",
+      "line": 112,
+      "content": "            if \"User already exists\" in error_msg:"
+    },
+    {
+      "type": "unchanged",
+      "line": 113,
+      "content": "                print(f\"\\n[error] The email '{WC26_EMAIL}' is already registered on the public worldcup26.ir API with a different password.\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 114,
+      "content": "                print(f\"[error] Please use a different, unique email address (e.g., your_name_wc_predict@example.com) by setting the WC26_EMAIL environment variable and restarting the backend server.\\n\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 115,
+      "content": "            raise HTTPException(502, f\"worldcup26.ir auth failed: {error_msg}. Please configure a unique WC26_EMAIL and WC26_PASSWORD.\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 116,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 117,
+      "content": "        token = r.json()[\"token\"]"
+    },
+    {
+      "type": "unchanged",
+      "line": 118,
+      "content": "        _token_cache[\"token\"] = token"
+    },
+    {
+      "type": "unchanged",
+      "line": 119,
+      "content": "        _token_cache[\"obtained_at\"] = time.time()"
+    },
+    {
+      "type": "unchanged",
+      "line": 120,
+      "content": "        return token"
+    },
+    {
+      "type": "unchanged",
+      "line": 121,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 122,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 123,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 124,
+      "content": "# 2. Fetch live matches (short-lived local cache)"
+    },
+    {
+      "type": "unchanged",
+      "line": 125,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 126,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 127,
+      "content": "_matches_cache = {\"data\": None, \"fetched_at\": 0}"
+    },
+    {
+      "type": "unchanged",
+      "line": 128,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 129,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 130,
+      "content": "async def fetch_raw_games() -> list[dict]:"
+    },
+    {
+      "type": "unchanged",
+      "line": 131,
+      "content": "    if _matches_cache[\"data\"] is not None and (time.time() - _matches_cache[\"fetched_at\"]) < MATCHES_CACHE_TTL:"
+    },
+    {
+      "type": "unchanged",
+      "line": 132,
+      "content": "        return _matches_cache[\"data\"]"
+    },
+    {
+      "type": "unchanged",
+      "line": 133,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 134,
+      "content": "    token = await get_token()"
+    },
+    {
+      "type": "unchanged",
+      "line": 135,
+      "content": "    async with httpx.AsyncClient(timeout=15) as client:"
+    },
+    {
+      "type": "unchanged",
+      "line": 136,
+      "content": "        r = await client.get("
+    },
+    {
+      "type": "unchanged",
+      "line": 137,
+      "content": "            f\"{WC26_BASE}/get/games\","
+    },
+    {
+      "type": "unchanged",
+      "line": 138,
+      "content": "            headers={\"Authorization\": f\"Bearer {token}\"},"
+    },
+    {
+      "type": "unchanged",
+      "line": 139,
+      "content": "        )"
+    },
+    {
+      "type": "unchanged",
+      "line": 140,
+      "content": "        r.raise_for_status()"
+    },
+    {
+      "type": "unchanged",
+      "line": 141,
+      "content": "        games = r.json()[\"games\"]"
+    },
+    {
+      "type": "unchanged",
+      "line": 142,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 143,
+      "content": "    _matches_cache[\"data\"] = games"
+    },
+    {
+      "type": "unchanged",
+      "line": 144,
+      "content": "    _matches_cache[\"fetched_at\"] = time.time()"
+    },
+    {
+      "type": "unchanged",
+      "line": 145,
+      "content": "    return games"
+    },
+    {
+      "type": "unchanged",
+      "line": 146,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 147,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 148,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 149,
+      "content": "# 3. Load your model's predictions once at startup"
+    },
+    {
+      "type": "unchanged",
+      "line": 150,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 151,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 152,
+      "content": "NAME_HARMONIZE = {"
+    },
+    {
+      "type": "unchanged",
+      "line": 153,
+      "content": "    \"Turkiye\": \"Turkey\","
+    },
+    {
+      "type": "unchanged",
+      "line": 154,
+      "content": "    \"T\u00fcrkiye\": \"Turkey\","
+    },
+    {
+      "type": "unchanged",
+      "line": 155,
+      "content": "    \"Congo DR\": \"DR Congo\","
+    },
+    {
+      "type": "unchanged",
+      "line": 156,
+      "content": "    \"Democratic Republic of the Congo\": \"DR Congo\","
+    },
+    {
+      "type": "unchanged",
+      "line": 157,
+      "content": "    \"Bosnia-Herzegovina\": \"Bosnia and Herzegovina\","
+    },
+    {
+      "type": "unchanged",
+      "line": 158,
       "content": "}"
+    },
+    {
+      "type": "unchanged",
+      "line": 159,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 160,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 161,
+      "content": "def load_predictions() -> pd.DataFrame:"
+    },
+    {
+      "type": "unchanged",
+      "line": 162,
+      "content": "    if not os.path.exists(PREDICTIONS_CSV):"
+    },
+    {
+      "type": "unchanged",
+      "line": 163,
+      "content": "        print(f\"[warn] predictions file not found at {PREDICTIONS_CSV} \u2014 /api/matches will run without predictions\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 164,
+      "content": "        return pd.DataFrame(columns=[\"group\", \"home\", \"away\", \"p_home\", \"p_draw\", \"p_away\", \"scoreline\", \"predicted\"])"
+    },
+    {
+      "type": "unchanged",
+      "line": 165,
+      "content": "    df = pd.read_csv(PREDICTIONS_CSV)"
+    },
+    {
+      "type": "unchanged",
+      "line": 166,
+      "content": "    df[\"home\"] = df[\"home\"].replace(NAME_HARMONIZE)"
+    },
+    {
+      "type": "unchanged",
+      "line": 167,
+      "content": "    df[\"away\"] = df[\"away\"].replace(NAME_HARMONIZE)"
+    },
+    {
+      "type": "unchanged",
+      "line": 168,
+      "content": "    return df"
+    },
+    {
+      "type": "unchanged",
+      "line": 169,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 170,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 171,
+      "content": "PREDICTIONS = load_predictions()"
+    },
+    {
+      "type": "unchanged",
+      "line": 172,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 173,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 174,
+      "content": "def find_prediction(home: str, away: str) -> Optional[pd.Series]:"
+    },
+    {
+      "type": "unchanged",
+      "line": 175,
+      "content": "    home = NAME_HARMONIZE.get(home, home)"
+    },
+    {
+      "type": "unchanged",
+      "line": 176,
+      "content": "    away = NAME_HARMONIZE.get(away, away)"
+    },
+    {
+      "type": "unchanged",
+      "line": 177,
+      "content": "    row = PREDICTIONS[(PREDICTIONS.home == home) & (PREDICTIONS.away == away)]"
+    },
+    {
+      "type": "unchanged",
+      "line": 178,
+      "content": "    if len(row):"
+    },
+    {
+      "type": "unchanged",
+      "line": 179,
+      "content": "        return row.iloc[0], False"
+    },
+    {
+      "type": "unchanged",
+      "line": 180,
+      "content": "    row = PREDICTIONS[(PREDICTIONS.home == away) & (PREDICTIONS.away == home)]"
+    },
+    {
+      "type": "unchanged",
+      "line": 181,
+      "content": "    if len(row):"
+    },
+    {
+      "type": "unchanged",
+      "line": 182,
+      "content": "        return row.iloc[0], True"
+    },
+    {
+      "type": "unchanged",
+      "line": 183,
+      "content": "    return None, False"
+    },
+    {
+      "type": "unchanged",
+      "line": 184,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 185,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 186,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 187,
+      "content": "# 4. Kickoff Override Validator"
+    },
+    {
+      "type": "unchanged",
+      "line": 188,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 189,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 190,
+      "content": "def is_future_match(local_date_str: str) -> bool:"
+    },
+    {
+      "type": "unchanged",
+      "line": 191,
+      "content": "    try:"
+    },
+    {
+      "type": "unchanged",
+      "line": 192,
+      "content": "        # Format: \"MM/DD/YYYY HH:MM\""
+    },
+    {
+      "type": "unchanged",
+      "line": 193,
+      "content": "        match_dt = datetime.strptime(local_date_str, \"%m/%d/%Y %H:%M\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 194,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 195,
+      "content": "        # Assume match_dt is in Eastern Time (UTC-4) for general North America scheduling."
+    },
+    {
+      "type": "unchanged",
+      "line": 196,
+      "content": "        # Convert current system UTC time to Eastern Time."
+    },
+    {
+      "type": "unchanged",
+      "line": 197,
+      "content": "        current_utc = datetime.utcnow()"
+    },
+    {
+      "type": "unchanged",
+      "line": 198,
+      "content": "        current_est = current_utc - timedelta(hours=4)"
+    },
+    {
+      "type": "unchanged",
+      "line": 199,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 200,
+      "content": "        return match_dt > current_est"
+    },
+    {
+      "type": "unchanged",
+      "line": 201,
+      "content": "    except Exception:"
+    },
+    {
+      "type": "unchanged",
+      "line": 202,
+      "content": "        return False"
+    },
+    {
+      "type": "unchanged",
+      "line": 203,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 204,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 205,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 206,
+      "content": "# 5. Dynamic Ratings and Softmax Elo-style predictions"
+    },
+    {
+      "type": "unchanged",
+      "line": 207,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 208,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 209,
+      "content": "def calculate_team_ratings(games: list[dict]) -> dict[str, float]:"
+    },
+    {
+      "type": "unchanged",
+      "line": 210,
+      "content": "    ratings = {}"
+    },
+    {
+      "type": "unchanged",
+      "line": 211,
+      "content": "    stats = {}  # team -> {points, goals_scored, goals_conceded, games_played}"
+    },
+    {
+      "type": "unchanged",
+      "line": 212,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 213,
+      "content": "    for g in games:"
+    },
+    {
+      "type": "unchanged",
+      "line": 214,
+      "content": "        if g.get(\"type\") != \"group\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 215,
+      "content": "            continue"
+    },
+    {
+      "type": "unchanged",
+      "line": 216,
+      "content": "        finished = str(g.get(\"finished\")).lower() == \"true\""
+    },
+    {
+      "type": "unchanged",
+      "line": 217,
+      "content": "        if not finished:"
+    },
+    {
+      "type": "unchanged",
+      "line": 218,
+      "content": "            continue"
+    },
+    {
+      "type": "unchanged",
+      "line": 219,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 220,
+      "content": "        home_raw = g.get(\"home_team_name_en\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 221,
+      "content": "        away_raw = g.get(\"away_team_name_en\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 222,
+      "content": "        if not home_raw or not away_raw:"
+    },
+    {
+      "type": "unchanged",
+      "line": 223,
+      "content": "            continue"
+    },
+    {
+      "type": "unchanged",
+      "line": 224,
+      "content": "        home = NAME_HARMONIZE.get(home_raw, home_raw)"
+    },
+    {
+      "type": "unchanged",
+      "line": 225,
+      "content": "        away = NAME_HARMONIZE.get(away_raw, away_raw)"
+    },
+    {
+      "type": "unchanged",
+      "line": 226,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 227,
+      "content": "        try:"
+    },
+    {
+      "type": "unchanged",
+      "line": 228,
+      "content": "            hs = int(g[\"home_score\"])"
+    },
+    {
+      "type": "unchanged",
+      "line": 229,
+      "content": "            as_ = int(g[\"away_score\"])"
+    },
+    {
+      "type": "unchanged",
+      "line": 230,
+      "content": "        except (ValueError, TypeError):"
+    },
+    {
+      "type": "unchanged",
+      "line": 231,
+      "content": "            continue"
+    },
+    {
+      "type": "unchanged",
+      "line": 232,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 233,
+      "content": "        for team in [home, away]:"
+    },
+    {
+      "type": "unchanged",
+      "line": 234,
+      "content": "            if team not in stats:"
+    },
+    {
+      "type": "unchanged",
+      "line": 235,
+      "content": "                stats[team] = {\"points\": 0, \"goals_scored\": 0, \"goals_conceded\": 0, \"games_played\": 0}"
+    },
+    {
+      "type": "unchanged",
+      "line": 236,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 237,
+      "content": "        stats[home][\"games_played\"] += 1"
+    },
+    {
+      "type": "unchanged",
+      "line": 238,
+      "content": "        stats[away][\"games_played\"] += 1"
+    },
+    {
+      "type": "unchanged",
+      "line": 239,
+      "content": "        stats[home][\"goals_scored\"] += hs"
+    },
+    {
+      "type": "unchanged",
+      "line": 240,
+      "content": "        stats[home][\"goals_conceded\"] += as_"
+    },
+    {
+      "type": "unchanged",
+      "line": 241,
+      "content": "        stats[away][\"goals_scored\"] += as_"
+    },
+    {
+      "type": "unchanged",
+      "line": 242,
+      "content": "        stats[away][\"goals_conceded\"] += hs"
+    },
+    {
+      "type": "unchanged",
+      "line": 243,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 244,
+      "content": "        if hs > as_:"
+    },
+    {
+      "type": "unchanged",
+      "line": 245,
+      "content": "            stats[home][\"points\"] += 3"
+    },
+    {
+      "type": "unchanged",
+      "line": 246,
+      "content": "        elif hs < as_:"
+    },
+    {
+      "type": "unchanged",
+      "line": 247,
+      "content": "            stats[away][\"points\"] += 3"
+    },
+    {
+      "type": "unchanged",
+      "line": 248,
+      "content": "        else:"
+    },
+    {
+      "type": "unchanged",
+      "line": 249,
+      "content": "            stats[home][\"points\"] += 1"
+    },
+    {
+      "type": "unchanged",
+      "line": 250,
+      "content": "            stats[away][\"points\"] += 1"
+    },
+    {
+      "type": "unchanged",
+      "line": 251,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 252,
+      "content": "    for team, s in stats.items():"
+    },
+    {
+      "type": "unchanged",
+      "line": 253,
+      "content": "        gp = s[\"games_played\"]"
+    },
+    {
+      "type": "unchanged",
+      "line": 254,
+      "content": "        if gp > 0:"
+    },
+    {
+      "type": "unchanged",
+      "line": 255,
+      "content": "            avg_pts = s[\"points\"] / gp"
+    },
+    {
+      "type": "unchanged",
+      "line": 256,
+      "content": "            avg_gd = (s[\"goals_scored\"] - s[\"goals_conceded\"]) / gp"
+    },
+    {
+      "type": "unchanged",
+      "line": 257,
+      "content": "            ratings[team] = avg_pts * 10.0 + avg_gd * 2.0"
+    },
+    {
+      "type": "unchanged",
+      "line": 258,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 259,
+      "content": "    return ratings"
+    },
+    {
+      "type": "unchanged",
+      "line": 260,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 261,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 262,
+      "content": "def generate_dynamic_prediction(home: str, away: str, ratings: dict[str, float]) -> dict:"
+    },
+    {
+      "type": "unchanged",
+      "line": 263,
+      "content": "    home = NAME_HARMONIZE.get(home, home)"
+    },
+    {
+      "type": "unchanged",
+      "line": 264,
+      "content": "    away = NAME_HARMONIZE.get(away, away)"
+    },
+    {
+      "type": "unchanged",
+      "line": 265,
+      "content": "    rating_home = ratings.get(home, 10.0)"
+    },
+    {
+      "type": "unchanged",
+      "line": 266,
+      "content": "    rating_away = ratings.get(away, 10.0)"
+    },
+    {
+      "type": "unchanged",
+      "line": 267,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 268,
+      "content": "    diff = rating_home - rating_away"
+    },
+    {
+      "type": "unchanged",
+      "line": 269,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 270,
+      "content": "    # Softmax logic for win, loss, draw"
+    },
+    {
+      "type": "unchanged",
+      "line": 271,
+      "content": "    p_home_raw = math.exp(diff / 8.0)"
+    },
+    {
+      "type": "unchanged",
+      "line": 272,
+      "content": "    p_away_raw = math.exp(-diff / 8.0)"
+    },
+    {
+      "type": "unchanged",
+      "line": 273,
+      "content": "    p_draw_raw = 0.8  # baseline draw probability in 90 mins"
+    },
+    {
+      "type": "unchanged",
+      "line": 274,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 275,
+      "content": "    total = p_home_raw + p_away_raw + p_draw_raw"
+    },
+    {
+      "type": "unchanged",
+      "line": 276,
+      "content": "    p_home = p_home_raw / total"
+    },
+    {
+      "type": "unchanged",
+      "line": 277,
+      "content": "    p_away = p_away_raw / total"
+    },
+    {
+      "type": "unchanged",
+      "line": 278,
+      "content": "    p_draw = p_draw_raw / total"
+    },
+    {
+      "type": "unchanged",
+      "line": 279,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 280,
+      "content": "    # Predict scoreline"
+    },
+    {
+      "type": "unchanged",
+      "line": 281,
+      "content": "    base_home_goals = 1.3 + (diff / 10.0)"
+    },
+    {
+      "type": "unchanged",
+      "line": 282,
+      "content": "    base_away_goals = 1.3 - (diff / 10.0)"
+    },
+    {
+      "type": "unchanged",
+      "line": 283,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 284,
+      "content": "    pred_home = max(0, round(base_home_goals))"
+    },
+    {
+      "type": "unchanged",
+      "line": 285,
+      "content": "    pred_away = max(0, round(base_away_goals))"
+    },
+    {
+      "type": "unchanged",
+      "line": 286,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 287,
+      "content": "    # If high probability of draw but scores are different, normalize score to draw"
+    },
+    {
+      "type": "unchanged",
+      "line": 288,
+      "content": "    if p_draw > max(p_home, p_away):"
+    },
+    {
+      "type": "unchanged",
+      "line": 289,
+      "content": "        pred_home = pred_away = round((pred_home + pred_away) / 2)"
+    },
+    {
+      "type": "unchanged",
+      "line": 290,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 291,
+      "content": "    scoreline = f\"{pred_home}-{pred_away}\""
+    },
+    {
+      "type": "unchanged",
+      "line": 292,
+      "content": "    predicted_winner = home if p_home > max(p_away, p_draw) else ("
+    },
+    {
+      "type": "unchanged",
+      "line": 293,
+      "content": "        away if p_away > max(p_home, p_draw) else \"Draw\""
+    },
+    {
+      "type": "unchanged",
+      "line": 294,
+      "content": "    )"
+    },
+    {
+      "type": "unchanged",
+      "line": 295,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 296,
+      "content": "    return {"
+    },
+    {
+      "type": "unchanged",
+      "line": 297,
+      "content": "        \"p_home\": round(p_home, 3),"
+    },
+    {
+      "type": "unchanged",
+      "line": 298,
+      "content": "        \"p_draw\": round(p_draw, 3),"
+    },
+    {
+      "type": "unchanged",
+      "line": 299,
+      "content": "        \"p_away\": round(p_away, 3),"
+    },
+    {
+      "type": "unchanged",
+      "line": 300,
+      "content": "        \"scoreline\": scoreline,"
+    },
+    {
+      "type": "unchanged",
+      "line": 301,
+      "content": "        \"predicted_winner\": predicted_winner,"
+    },
+    {
+      "type": "unchanged",
+      "line": 302,
+      "content": "        \"is_dynamic\": True"
+    },
+    {
+      "type": "unchanged",
+      "line": 303,
+      "content": "    }"
+    },
+    {
+      "type": "unchanged",
+      "line": 304,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 305,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 306,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 307,
+      "content": "# 6. In-Memory Chat Storage & Endpoints"
+    },
+    {
+      "type": "unchanged",
+      "line": 308,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 309,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 310,
+      "content": "chat_messages = ["
+    },
+    {
+      "type": "unchanged",
+      "line": 311,
+      "content": "    {\"username\": \"VAR_Official\", \"text\": \"Welcome to the World Cup 2026 Live Discussion Room! \u26bd\ud83d\udd25\", \"timestamp\": \"10:00\"},"
+    },
+    {
+      "type": "unchanged",
+      "line": 312,
+      "content": "    {\"username\": \"Striker99\", \"text\": \"Netherlands vs Morocco was an absolute thriller! Still can't believe it went to penalties.\", \"timestamp\": \"10:05\"},"
+    },
+    {
+      "type": "unchanged",
+      "line": 313,
+      "content": "    {\"username\": \"VAR_Official\", \"text\": \"Morocco vs Canada next up in R16. Who's your pick?\", \"timestamp\": \"10:15\"},"
+    },
+    {
+      "type": "unchanged",
+      "line": 314,
+      "content": "]"
+    },
+    {
+      "type": "unchanged",
+      "line": 315,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 316,
+      "content": "@app.get(\"/api/chat\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 317,
+      "content": "async def get_chat():"
+    },
+    {
+      "type": "unchanged",
+      "line": 318,
+      "content": "    return chat_messages"
+    },
+    {
+      "type": "unchanged",
+      "line": 319,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 320,
+      "content": "@app.post(\"/api/chat\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 321,
+      "content": "async def post_chat(msg: dict):"
+    },
+    {
+      "type": "unchanged",
+      "line": 322,
+      "content": "    username = msg.get(\"username\", \"Anonymous\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 323,
+      "content": "    text = msg.get(\"text\", \"\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 324,
+      "content": "    if not text.strip():"
+    },
+    {
+      "type": "unchanged",
+      "line": 325,
+      "content": "        raise HTTPException(400, \"Message text cannot be empty\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 326,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 327,
+      "content": "    t = datetime.now().strftime(\"%H:%M\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 328,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 329,
+      "content": "    new_msg = {"
+    },
+    {
+      "type": "unchanged",
+      "line": 330,
+      "content": "        \"username\": username[:20],"
+    },
+    {
+      "type": "unchanged",
+      "line": 331,
+      "content": "        \"text\": text[:200],"
+    },
+    {
+      "type": "unchanged",
+      "line": 332,
+      "content": "        \"timestamp\": t"
+    },
+    {
+      "type": "unchanged",
+      "line": 333,
+      "content": "    }"
+    },
+    {
+      "type": "unchanged",
+      "line": 334,
+      "content": "    chat_messages.append(new_msg)"
+    },
+    {
+      "type": "unchanged",
+      "line": 335,
+      "content": "    if len(chat_messages) > 100:"
+    },
+    {
+      "type": "unchanged",
+      "line": 336,
+      "content": "        chat_messages.pop(0)"
+    },
+    {
+      "type": "unchanged",
+      "line": 337,
+      "content": "    return {\"status\": \"ok\"}"
+    },
+    {
+      "type": "unchanged",
+      "line": 338,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 339,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 340,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 341,
+      "content": "# 7. Match / Accuracy Endpoints"
+    },
+    {
+      "type": "unchanged",
+      "line": 342,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 343,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 344,
+      "content": "def get_winner_of_match(match_id: str, sim_map: dict, ratings: dict) -> str:"
+    },
+    {
+      "type": "unchanged",
+      "line": 345,
+      "content": "    g = sim_map.get(match_id)"
+    },
+    {
+      "type": "unchanged",
+      "line": 346,
+      "content": "    if not g:"
+    },
+    {
+      "type": "unchanged",
+      "line": 347,
+      "content": "        return \"TBD\""
+    },
+    {
+      "type": "unchanged",
+      "line": 348,
+      "content": "    finished = str(g.get(\"finished\")).lower() == \"true\""
+    },
+    {
+      "type": "unchanged",
+      "line": 349,
+      "content": "    hs = int(g[\"home_score\"]) if str(g.get(\"home_score\")).isdigit() else None"
+    },
+    {
+      "type": "unchanged",
+      "line": 350,
+      "content": "    as_ = int(g[\"away_score\"]) if str(g.get(\"away_score\")).isdigit() else None"
+    },
+    {
+      "type": "unchanged",
+      "line": 351,
+      "content": "    home = g.get(\"home_team_name_en\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 352,
+      "content": "    away = g.get(\"away_team_name_en\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 353,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 354,
+      "content": "    if not home or home == \"TBD\" or not away or away == \"TBD\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 355,
+      "content": "        return \"TBD\""
+    },
+    {
+      "type": "unchanged",
+      "line": 356,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 357,
+      "content": "    if finished and hs is not None and as_ is not None:"
+    },
+    {
+      "type": "unchanged",
+      "line": 358,
+      "content": "        return home if hs > as_ else (away if as_ > hs else home)"
+    },
+    {
+      "type": "unchanged",
+      "line": 359,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 360,
+      "content": "    # Check predictions"
+    },
+    {
+      "type": "unchanged",
+      "line": 361,
+      "content": "    pred, flipped = find_prediction(home, away)"
+    },
+    {
+      "type": "unchanged",
+      "line": 362,
+      "content": "    if pred is not None:"
+    },
+    {
+      "type": "unchanged",
+      "line": 363,
+      "content": "        p_home, p_away = (pred[\"p_away\"], pred[\"p_home\"]) if flipped else (pred[\"p_home\"], pred[\"p_away\"])"
+    },
+    {
+      "type": "unchanged",
+      "line": 364,
+      "content": "        return home if p_home > p_away else away"
+    },
+    {
+      "type": "unchanged",
+      "line": 365,
+      "content": "    else:"
+    },
+    {
+      "type": "unchanged",
+      "line": 366,
+      "content": "        # Dynamic Elo softmax"
+    },
+    {
+      "type": "unchanged",
+      "line": 367,
+      "content": "        p = generate_dynamic_prediction(home, away, ratings)"
+    },
+    {
+      "type": "unchanged",
+      "line": 368,
+      "content": "        return home if p[\"p_home\"] > p[\"p_away\"] else away"
+    },
+    {
+      "type": "unchanged",
+      "line": 369,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 370,
+      "content": "@app.get(\"/api/matches\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 371,
+      "content": "async def get_matches():"
+    },
+    {
+      "type": "unchanged",
+      "line": 372,
+      "content": "    global PREDICTIONS"
+    },
+    {
+      "type": "unchanged",
+      "line": 373,
+      "content": "    PREDICTIONS = load_predictions()"
+    },
+    {
+      "type": "unchanged",
+      "line": 374,
+      "content": "    games = await fetch_raw_games()"
+    },
+    {
+      "type": "unchanged",
+      "line": 375,
+      "content": "    ratings = calculate_team_ratings(games)"
+    },
+    {
+      "type": "unchanged",
+      "line": 376,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 377,
+      "content": "    # Simulate knockout progression dynamically"
+    },
+    {
+      "type": "unchanged",
+      "line": 378,
+      "content": "    sim_games = [dict(g) for g in games]"
+    },
+    {
+      "type": "unchanged",
+      "line": 379,
+      "content": "    sim_map = {str(g[\"id\"]): g for g in sim_games}"
+    },
+    {
+      "type": "unchanged",
+      "line": 380,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 381,
+      "content": "    # 1. R16 feeds from R32"
+    },
+    {
+      "type": "unchanged",
+      "line": 382,
+      "content": "    r16_feeds = {"
+    },
+    {
+      "type": "unchanged",
+      "line": 383,
+      "content": "        \"89\": (\"74\", \"77\"),"
+    },
+    {
+      "type": "unchanged",
+      "line": 384,
+      "content": "        \"90\": (\"73\", \"75\"),"
+    },
+    {
+      "type": "unchanged",
+      "line": 385,
+      "content": "        \"91\": (\"76\", \"78\"),"
+    },
+    {
+      "type": "unchanged",
+      "line": 386,
+      "content": "        \"92\": (\"79\", \"80\"),"
+    },
+    {
+      "type": "unchanged",
+      "line": 387,
+      "content": "        \"93\": (\"83\", \"84\"),"
+    },
+    {
+      "type": "unchanged",
+      "line": 388,
+      "content": "        \"94\": (\"81\", \"82\"),"
+    },
+    {
+      "type": "unchanged",
+      "line": 389,
+      "content": "        \"95\": (\"86\", \"88\"),"
+    },
+    {
+      "type": "unchanged",
+      "line": 390,
+      "content": "        \"96\": (\"85\", \"87\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 391,
+      "content": "    }"
+    },
+    {
+      "type": "unchanged",
+      "line": 392,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 393,
+      "content": "    for r16_id, (f1, f2) in r16_feeds.items():"
+    },
+    {
+      "type": "unchanged",
+      "line": 394,
+      "content": "        g = sim_map.get(r16_id)"
+    },
+    {
+      "type": "unchanged",
+      "line": 395,
+      "content": "        if g:"
+    },
+    {
+      "type": "unchanged",
+      "line": 396,
+      "content": "            if not g.get(\"home_team_name_en\") or g.get(\"home_team_name_en\") == \"TBD\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 397,
+      "content": "                g[\"home_team_name_en\"] = get_winner_of_match(f1, sim_map, ratings)"
+    },
+    {
+      "type": "unchanged",
+      "line": 398,
+      "content": "                g[\"is_simulated\"] = True"
+    },
+    {
+      "type": "unchanged",
+      "line": 399,
+      "content": "            if not g.get(\"away_team_name_en\") or g.get(\"away_team_name_en\") == \"TBD\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 400,
+      "content": "                g[\"away_team_name_en\"] = get_winner_of_match(f2, sim_map, ratings)"
+    },
+    {
+      "type": "unchanged",
+      "line": 401,
+      "content": "                g[\"is_simulated\"] = True"
+    },
+    {
+      "type": "unchanged",
+      "line": 402,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 403,
+      "content": "    # 2. QF feeds from R16"
+    },
+    {
+      "type": "unchanged",
+      "line": 404,
+      "content": "    qf_feeds = {"
+    },
+    {
+      "type": "unchanged",
+      "line": 405,
+      "content": "        \"97\": (\"89\", \"90\"),"
+    },
+    {
+      "type": "unchanged",
+      "line": 406,
+      "content": "        \"98\": (\"91\", \"92\"),"
+    },
+    {
+      "type": "unchanged",
+      "line": 407,
+      "content": "        \"99\": (\"93\", \"94\"),"
+    },
+    {
+      "type": "unchanged",
+      "line": 408,
+      "content": "        \"100\": (\"95\", \"96\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 409,
+      "content": "    }"
+    },
+    {
+      "type": "unchanged",
+      "line": 410,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 411,
+      "content": "    for qf_id, (f1, f2) in qf_feeds.items():"
+    },
+    {
+      "type": "unchanged",
+      "line": 412,
+      "content": "        g = sim_map.get(qf_id)"
+    },
+    {
+      "type": "unchanged",
+      "line": 413,
+      "content": "        if g:"
+    },
+    {
+      "type": "unchanged",
+      "line": 414,
+      "content": "            if not g.get(\"home_team_name_en\") or g.get(\"home_team_name_en\") == \"TBD\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 415,
+      "content": "                g[\"home_team_name_en\"] = get_winner_of_match(f1, sim_map, ratings)"
+    },
+    {
+      "type": "unchanged",
+      "line": 416,
+      "content": "                g[\"is_simulated\"] = True"
+    },
+    {
+      "type": "unchanged",
+      "line": 417,
+      "content": "            if not g.get(\"away_team_name_en\") or g.get(\"away_team_name_en\") == \"TBD\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 418,
+      "content": "                g[\"away_team_name_en\"] = get_winner_of_match(f2, sim_map, ratings)"
+    },
+    {
+      "type": "unchanged",
+      "line": 419,
+      "content": "                g[\"is_simulated\"] = True"
+    },
+    {
+      "type": "unchanged",
+      "line": 420,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 421,
+      "content": "    # 3. SF feeds from QF"
+    },
+    {
+      "type": "unchanged",
+      "line": 422,
+      "content": "    sf_feeds = {"
+    },
+    {
+      "type": "unchanged",
+      "line": 423,
+      "content": "        \"101\": (\"97\", \"98\"),"
+    },
+    {
+      "type": "unchanged",
+      "line": 424,
+      "content": "        \"102\": (\"99\", \"100\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 425,
+      "content": "    }"
+    },
+    {
+      "type": "unchanged",
+      "line": 426,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 427,
+      "content": "    for sf_id, (f1, f2) in sf_feeds.items():"
+    },
+    {
+      "type": "unchanged",
+      "line": 428,
+      "content": "        g = sim_map.get(sf_id)"
+    },
+    {
+      "type": "unchanged",
+      "line": 429,
+      "content": "        if g:"
+    },
+    {
+      "type": "unchanged",
+      "line": 430,
+      "content": "            if not g.get(\"home_team_name_en\") or g.get(\"home_team_name_en\") == \"TBD\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 431,
+      "content": "                g[\"home_team_name_en\"] = get_winner_of_match(f1, sim_map, ratings)"
+    },
+    {
+      "type": "unchanged",
+      "line": 432,
+      "content": "                g[\"is_simulated\"] = True"
+    },
+    {
+      "type": "unchanged",
+      "line": 433,
+      "content": "            if not g.get(\"away_team_name_en\") or g.get(\"away_team_name_en\") == \"TBD\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 434,
+      "content": "                g[\"away_team_name_en\"] = get_winner_of_match(f2, sim_map, ratings)"
+    },
+    {
+      "type": "unchanged",
+      "line": 435,
+      "content": "                g[\"is_simulated\"] = True"
+    },
+    {
+      "type": "unchanged",
+      "line": 436,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 437,
+      "content": "    # 4. Final feeds from SF"
+    },
+    {
+      "type": "unchanged",
+      "line": 438,
+      "content": "    final_id = \"104\""
+    },
+    {
+      "type": "unchanged",
+      "line": 439,
+      "content": "    g = sim_map.get(final_id)"
+    },
+    {
+      "type": "unchanged",
+      "line": 440,
+      "content": "    if g:"
+    },
+    {
+      "type": "unchanged",
+      "line": 441,
+      "content": "        if not g.get(\"home_team_name_en\") or g.get(\"home_team_name_en\") == \"TBD\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 442,
+      "content": "            g[\"home_team_name_en\"] = get_winner_of_match(\"101\", sim_map, ratings)"
+    },
+    {
+      "type": "unchanged",
+      "line": 443,
+      "content": "            g[\"is_simulated\"] = True"
+    },
+    {
+      "type": "unchanged",
+      "line": 444,
+      "content": "        if not g.get(\"away_team_name_en\") or g.get(\"away_team_name_en\") == \"TBD\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 445,
+      "content": "            g[\"away_team_name_en\"] = get_winner_of_match(\"102\", sim_map, ratings)"
+    },
+    {
+      "type": "unchanged",
+      "line": 446,
+      "content": "            g[\"is_simulated\"] = True"
+    },
+    {
+      "type": "unchanged",
+      "line": 447,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 448,
+      "content": "    # Find the predicted champion to trace their path"
+    },
+    {
+      "type": "unchanged",
+      "line": 449,
+      "content": "    predicted_champion = get_winner_of_match(final_id, sim_map, ratings)"
+    },
+    {
+      "type": "unchanged",
+      "line": 450,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 451,
+      "content": "    out = []"
+    },
+    {
+      "type": "unchanged",
+      "line": 452,
+      "content": "    for g in sim_games:"
+    },
+    {
+      "type": "unchanged",
+      "line": 453,
+      "content": "        home = g.get(\"home_team_name_en\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 454,
+      "content": "        away = g.get(\"away_team_name_en\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 455,
+      "content": "        if not home or not away:"
+    },
+    {
+      "type": "unchanged",
+      "line": 456,
+      "content": "            home = home or \"TBD\""
+    },
+    {
+      "type": "unchanged",
+      "line": 457,
+      "content": "            away = away or \"TBD\""
+    },
+    {
+      "type": "unchanged",
+      "line": 458,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 459,
+      "content": "        is_future = is_future_match(g.get(\"local_date\", \"\"))"
+    },
+    {
+      "type": "unchanged",
+      "line": 460,
+      "content": "        is_simulated = g.get(\"is_simulated\", False)"
+    },
+    {
+      "type": "unchanged",
+      "line": 461,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 462,
+      "content": "        if (is_future or home == \"TBD\" or away == \"TBD\") and not is_simulated:"
+    },
+    {
+      "type": "unchanged",
+      "line": 463,
+      "content": "            finished = False"
+    },
+    {
+      "type": "unchanged",
+      "line": 464,
+      "content": "            status = \"notstarted\""
+    },
+    {
+      "type": "unchanged",
+      "line": 465,
+      "content": "            hs = None"
+    },
+    {
+      "type": "unchanged",
+      "line": 466,
+      "content": "            as_ = None"
+    },
+    {
+      "type": "unchanged",
+      "line": 467,
+      "content": "        else:"
+    },
+    {
+      "type": "unchanged",
+      "line": 468,
+      "content": "            finished = str(g.get(\"finished\")).lower() == \"true\""
+    },
+    {
+      "type": "unchanged",
+      "line": 469,
+      "content": "            status = \"finished\" if finished else g.get(\"time_elapsed\", \"notstarted\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 470,
+      "content": "            hs = int(g[\"home_score\"]) if str(g.get(\"home_score\")).isdigit() else None"
+    },
+    {
+      "type": "unchanged",
+      "line": 471,
+      "content": "            as_ = int(g[\"away_score\"]) if str(g.get(\"away_score\")).isdigit() else None"
+    },
+    {
+      "type": "unchanged",
+      "line": 472,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 473,
+      "content": "        # Check champion path details"
+    },
+    {
+      "type": "unchanged",
+      "line": 474,
+      "content": "        is_winner_path = False"
+    },
+    {
+      "type": "unchanged",
+      "line": 475,
+      "content": "        winner_path_opposition = \"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 476,
+      "content": "        if predicted_champion != \"TBD\" and home != \"TBD\" and away != \"TBD\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 477,
+      "content": "            if home == predicted_champion:"
+    },
+    {
+      "type": "unchanged",
+      "line": 478,
+      "content": "                is_winner_path = True"
+    },
+    {
+      "type": "unchanged",
+      "line": 479,
+      "content": "                winner_path_opposition = away"
+    },
+    {
+      "type": "unchanged",
+      "line": 480,
+      "content": "            elif away == predicted_champion:"
+    },
+    {
+      "type": "unchanged",
+      "line": 481,
+      "content": "                is_winner_path = True"
+    },
+    {
+      "type": "unchanged",
+      "line": 482,
+      "content": "                winner_path_opposition = home"
+    },
+    {
+      "type": "unchanged",
+      "line": 483,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 484,
+      "content": "        prediction_data = None"
+    },
+    {
+      "type": "unchanged",
+      "line": 485,
+      "content": "        if home != \"TBD\" and away != \"TBD\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 486,
+      "content": "            pred, flipped = find_prediction(home, away)"
+    },
+    {
+      "type": "unchanged",
+      "line": 487,
+      "content": "            if pred is not None:"
+    },
+    {
+      "type": "unchanged",
+      "line": 488,
+      "content": "                p_home, p_away = (pred[\"p_away\"], pred[\"p_home\"]) if flipped else (pred[\"p_home\"], pred[\"p_away\"])"
+    },
+    {
+      "type": "unchanged",
+      "line": 489,
+      "content": "                pred_scoreline = pred[\"scoreline\"]"
+    },
+    {
+      "type": "unchanged",
+      "line": 490,
+      "content": "                if flipped:"
+    },
+    {
+      "type": "unchanged",
+      "line": 491,
+      "content": "                    a, b = pred_scoreline.split(\"-\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 492,
+      "content": "                    pred_scoreline = f\"{b}-{a}\""
+    },
+    {
+      "type": "unchanged",
+      "line": 493,
+      "content": "                predicted_winner = home if p_home > max(p_away, pred[\"p_draw\"]) else ("
+    },
+    {
+      "type": "unchanged",
+      "line": 494,
+      "content": "                    away if p_away > max(p_home, pred[\"p_draw\"]) else \"Draw\""
+    },
+    {
+      "type": "unchanged",
+      "line": 495,
+      "content": "                )"
+    },
+    {
+      "type": "unchanged",
+      "line": 496,
+      "content": "                prediction_data = {"
+    },
+    {
+      "type": "unchanged",
+      "line": 497,
+      "content": "                    \"p_home\": round(float(p_home), 3),"
+    },
+    {
+      "type": "unchanged",
+      "line": 498,
+      "content": "                    \"p_draw\": round(float(pred[\"p_draw\"]), 3),"
+    },
+    {
+      "type": "unchanged",
+      "line": 499,
+      "content": "                    \"p_away\": round(float(p_away), 3),"
+    },
+    {
+      "type": "unchanged",
+      "line": 500,
+      "content": "                    \"scoreline\": pred_scoreline,"
+    },
+    {
+      "type": "unchanged",
+      "line": 501,
+      "content": "                    \"predicted_winner\": predicted_winner,"
+    },
+    {
+      "type": "unchanged",
+      "line": 502,
+      "content": "                    \"is_dynamic\": False,"
+    },
+    {
+      "type": "unchanged",
+      "line": 503,
+      "content": "                    \"is_winner_path\": is_winner_path,"
+    },
+    {
+      "type": "unchanged",
+      "line": 504,
+      "content": "                    \"winner_path_opposition\": winner_path_opposition"
+    },
+    {
+      "type": "unchanged",
+      "line": 505,
+      "content": "                }"
+    },
+    {
+      "type": "unchanged",
+      "line": 506,
+      "content": "            else:"
+    },
+    {
+      "type": "unchanged",
+      "line": 507,
+      "content": "                p = generate_dynamic_prediction(home, away, ratings)"
+    },
+    {
+      "type": "unchanged",
+      "line": 508,
+      "content": "                prediction_data = {"
+    },
+    {
+      "type": "unchanged",
+      "line": 509,
+      "content": "                    \"p_home\": p[\"p_home\"],"
+    },
+    {
+      "type": "unchanged",
+      "line": 510,
+      "content": "                    \"p_draw\": p[\"p_draw\"],"
+    },
+    {
+      "type": "unchanged",
+      "line": 511,
+      "content": "                    \"p_away\": p[\"p_away\"],"
+    },
+    {
+      "type": "unchanged",
+      "line": 512,
+      "content": "                    \"scoreline\": p[\"scoreline\"],"
+    },
+    {
+      "type": "unchanged",
+      "line": 513,
+      "content": "                    \"predicted_winner\": p[\"predicted_winner\"],"
+    },
+    {
+      "type": "unchanged",
+      "line": 514,
+      "content": "                    \"is_dynamic\": True,"
+    },
+    {
+      "type": "unchanged",
+      "line": 515,
+      "content": "                    \"is_winner_path\": is_winner_path,"
+    },
+    {
+      "type": "unchanged",
+      "line": 516,
+      "content": "                    \"winner_path_opposition\": winner_path_opposition"
+    },
+    {
+      "type": "unchanged",
+      "line": 517,
+      "content": "                }"
+    },
+    {
+      "type": "unchanged",
+      "line": 518,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 519,
+      "content": "        entry = {"
+    },
+    {
+      "type": "unchanged",
+      "line": 520,
+      "content": "            \"id\": g[\"id\"],"
+    },
+    {
+      "type": "unchanged",
+      "line": 521,
+      "content": "            \"group\": g[\"group\"],"
+    },
+    {
+      "type": "unchanged",
+      "line": 522,
+      "content": "            \"stage\": g[\"type\"],"
+    },
+    {
+      "type": "unchanged",
+      "line": 523,
+      "content": "            \"matchday\": g[\"matchday\"],"
+    },
+    {
+      "type": "unchanged",
+      "line": 524,
+      "content": "            \"date\": g[\"local_date\"],"
+    },
+    {
+      "type": "unchanged",
+      "line": 525,
+      "content": "            \"home\": home,"
+    },
+    {
+      "type": "unchanged",
+      "line": 526,
+      "content": "            \"away\": away,"
+    },
+    {
+      "type": "unchanged",
+      "line": 527,
+      "content": "            \"home_score\": hs,"
+    },
+    {
+      "type": "unchanged",
+      "line": 528,
+      "content": "            \"away_score\": as_,"
+    },
+    {
+      "type": "unchanged",
+      "line": 529,
+      "content": "            \"status\": status,"
+    },
+    {
+      "type": "unchanged",
+      "line": 530,
+      "content": "            \"prediction\": prediction_data,"
+    },
+    {
+      "type": "unchanged",
+      "line": 531,
+      "content": "            \"is_simulated\": is_simulated,"
+    },
+    {
+      "type": "unchanged",
+      "line": 532,
+      "content": "        }"
+    },
+    {
+      "type": "unchanged",
+      "line": 533,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 534,
+      "content": "        if is_simulated and status == \"notstarted\" and prediction_data:"
+    },
+    {
+      "type": "unchanged",
+      "line": 535,
+      "content": "            ps_home, ps_away = map(int, prediction_data[\"scoreline\"].split(\"-\"))"
+    },
+    {
+      "type": "unchanged",
+      "line": 536,
+      "content": "            entry[\"home_score\"] = ps_home"
+    },
+    {
+      "type": "unchanged",
+      "line": 537,
+      "content": "            entry[\"away_score\"] = ps_away"
+    },
+    {
+      "type": "unchanged",
+      "line": 538,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 539,
+      "content": "        if prediction_data and finished and hs is not None and as_ is not None:"
+    },
+    {
+      "type": "unchanged",
+      "line": 540,
+      "content": "            actual_winner = home if hs > as_ else (away if as_ > hs else \"Draw\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 541,
+      "content": "            entry[\"correct_winner\"] = actual_winner == prediction_data[\"predicted_winner\"]"
+    },
+    {
+      "type": "unchanged",
+      "line": 542,
+      "content": "            entry[\"correct_scoreline\"] = prediction_data[\"scoreline\"] == f\"{hs}-{as_}\""
+    },
+    {
+      "type": "unchanged",
+      "line": 543,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 544,
+      "content": "        out.append(entry)"
+    },
+    {
+      "type": "unchanged",
+      "line": 545,
+      "content": "    return out"
+    },
+    {
+      "type": "unchanged",
+      "line": 546,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 547,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 548,
+      "content": "@app.get(\"/api/accuracy\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 549,
+      "content": "async def get_accuracy():"
+    },
+    {
+      "type": "unchanged",
+      "line": 550,
+      "content": "    matches = await get_matches()"
+    },
+    {
+      "type": "unchanged",
+      "line": 551,
+      "content": "    scored = [m for m in matches if m[\"status\"] == \"finished\" and m.get(\"prediction\")]"
+    },
+    {
+      "type": "unchanged",
+      "line": 552,
+      "content": "    if not scored:"
+    },
+    {
+      "type": "unchanged",
+      "line": 553,
+      "content": "        return {\"finished_with_predictions\": 0, \"winner_accuracy\": None, \"scoreline_accuracy\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 554,
+      "content": "                \"brier_score\": None, \"by_group\": {}}"
+    },
+    {
+      "type": "unchanged",
+      "line": 555,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 556,
+      "content": "    correct_winner = sum(1 for m in scored if m.get(\"correct_winner\"))"
+    },
+    {
+      "type": "unchanged",
+      "line": 557,
+      "content": "    correct_score = sum(1 for m in scored if m.get(\"correct_scoreline\"))"
+    },
+    {
+      "type": "unchanged",
+      "line": 558,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 559,
+      "content": "    brier_total = 0.0"
+    },
+    {
+      "type": "unchanged",
+      "line": 560,
+      "content": "    for m in scored:"
+    },
+    {
+      "type": "unchanged",
+      "line": 561,
+      "content": "        p = m[\"prediction\"]"
+    },
+    {
+      "type": "unchanged",
+      "line": 562,
+      "content": "        hs, as_ = m[\"home_score\"], m[\"away_score\"]"
+    },
+    {
+      "type": "unchanged",
+      "line": 563,
+      "content": "        actual = [1 if hs > as_ else 0, 1 if hs == as_ else 0, 1 if as_ > hs else 0]"
+    },
+    {
+      "type": "unchanged",
+      "line": 564,
+      "content": "        pred_vec = [p[\"p_home\"], p[\"p_draw\"], p[\"p_away\"]]"
+    },
+    {
+      "type": "unchanged",
+      "line": 565,
+      "content": "        brier_total += sum((pv - av) ** 2 for pv, av in zip(pred_vec, actual))"
+    },
+    {
+      "type": "unchanged",
+      "line": 566,
+      "content": "    brier = brier_total / len(scored)"
+    },
+    {
+      "type": "unchanged",
+      "line": 567,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 568,
+      "content": "    by_group: dict[str, dict] = {}"
+    },
+    {
+      "type": "unchanged",
+      "line": 569,
+      "content": "    for m in scored:"
+    },
+    {
+      "type": "unchanged",
+      "line": 570,
+      "content": "        g = m[\"group\"]"
+    },
+    {
+      "type": "unchanged",
+      "line": 571,
+      "content": "        by_group.setdefault(g, {\"total\": 0, \"correct_winner\": 0})"
+    },
+    {
+      "type": "unchanged",
+      "line": 572,
+      "content": "        by_group[g][\"total\"] += 1"
+    },
+    {
+      "type": "unchanged",
+      "line": 573,
+      "content": "        by_group[g][\"correct_winner\"] += int(m.get(\"correct_winner\", False))"
+    },
+    {
+      "type": "unchanged",
+      "line": 574,
+      "content": "    for g, v in by_group.items():"
+    },
+    {
+      "type": "unchanged",
+      "line": 575,
+      "content": "        v[\"accuracy_pct\"] = round(100 * v[\"correct_winner\"] / v[\"total\"], 1)"
+    },
+    {
+      "type": "unchanged",
+      "line": 576,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 577,
+      "content": "    return {"
+    },
+    {
+      "type": "unchanged",
+      "line": 578,
+      "content": "        \"finished_with_predictions\": len(scored),"
+    },
+    {
+      "type": "unchanged",
+      "line": 579,
+      "content": "        \"winner_accuracy\": round(100 * correct_winner / len(scored), 1),"
+    },
+    {
+      "type": "unchanged",
+      "line": 580,
+      "content": "        \"scoreline_accuracy\": round(100 * correct_score / len(scored), 1),"
+    },
+    {
+      "type": "unchanged",
+      "line": 581,
+      "content": "        \"brier_score\": round(brier, 3),"
+    },
+    {
+      "type": "unchanged",
+      "line": 582,
+      "content": "        \"by_group\": by_group,"
+    },
+    {
+      "type": "unchanged",
+      "line": 583,
+      "content": "    }"
+    },
+    {
+      "type": "unchanged",
+      "line": 584,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 585,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 586,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 587,
+      "content": "# 8. Bracket Projection Endpoint (separate from /api/matches)"
+    },
+    {
+      "type": "unchanged",
+      "line": 588,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 589,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 590,
+      "content": "@app.get(\"/api/bracket-projection\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 591,
+      "content": "async def get_bracket_projection():"
+    },
+    {
+      "type": "unchanged",
+      "line": 592,
+      "content": "    \"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 593,
+      "content": "    Separate from /api/matches on purpose: that endpoint reports real"
+    },
+    {
+      "type": "unchanged",
+      "line": 594,
+      "content": "    fixtures with simulated fill-in. This one projects FORWARD into rounds"
+    },
+    {
+      "type": "unchanged",
+      "line": 595,
+      "content": "    that aren't paired yet \u2014 semifinal/final participants, and a predicted"
+    },
+    {
+      "type": "unchanged",
+      "line": 596,
+      "content": "    final scoreline \u2014 using the Elo+Poisson model via Monte Carlo."
+    },
+    {
+      "type": "unchanged",
+      "line": 597,
+      "content": "    \"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 598,
+      "content": "    if not bracket_projection.model_ready():"
+    },
+    {
+      "type": "unchanged",
+      "line": 599,
+      "content": "        raise HTTPException("
+    },
+    {
+      "type": "unchanged",
+      "line": 600,
+      "content": "            503,"
+    },
+    {
+      "type": "unchanged",
+      "line": 601,
+      "content": "            \"Model not loaded \u2014 export team_ratings.csv and poisson_coeffs.json \""
+    },
+    {
+      "type": "unchanged",
+      "line": 602,
+      "content": "            \"from your notebook first (see notebook_export_snippet.txt).\","
+    },
+    {
+      "type": "unchanged",
+      "line": 603,
+      "content": "        )"
+    },
+    {
+      "type": "unchanged",
+      "line": 604,
+      "content": "    games = await fetch_raw_games()"
+    },
+    {
+      "type": "unchanged",
+      "line": 605,
+      "content": "    alive = _compute_alive_teams(games)"
+    },
+    {
+      "type": "unchanged",
+      "line": 606,
+      "content": "    known_fixtures = _compute_known_future_fixtures(games)"
+    },
+    {
+      "type": "unchanged",
+      "line": 607,
+      "content": "    return bracket_projection.project_remaining_bracket(alive, known_fixtures)"
+    },
+    {
+      "type": "unchanged",
+      "line": 608,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 609,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 610,
+      "content": "def _is_placeholder_name(name: str) -> bool:"
+    },
+    {
+      "type": "unchanged",
+      "line": 611,
+      "content": "    # Live feeds often show \"Winner Match 74\" / \"TBD\" for KO slots that"
+    },
+    {
+      "type": "unchanged",
+      "line": 612,
+      "content": "    # haven't been decided yet \u2014 those aren't real teams to simulate with."
+    },
+    {
+      "type": "unchanged",
+      "line": 613,
+      "content": "    if not name:"
+    },
+    {
+      "type": "unchanged",
+      "line": 614,
+      "content": "        return True"
+    },
+    {
+      "type": "unchanged",
+      "line": 615,
+      "content": "    return any(marker in name for marker in (\"Winner\", \"TBD\", \"Runner\"))"
+    },
+    {
+      "type": "unchanged",
+      "line": 616,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 617,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 618,
+      "content": "def _compute_alive_teams(games: list[dict]) -> list[str]:"
+    },
+    {
+      "type": "unchanged",
+      "line": 619,
+      "content": "    eliminated, ko_teams = set(), set()"
+    },
+    {
+      "type": "unchanged",
+      "line": 620,
+      "content": "    for g in games:"
+    },
+    {
+      "type": "unchanged",
+      "line": 621,
+      "content": "        if g.get(\"type\") == \"group\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 622,
+      "content": "            continue"
+    },
+    {
+      "type": "unchanged",
+      "line": 623,
+      "content": "        home = g.get(\"home_team_name_en\", \"\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 624,
+      "content": "        away = g.get(\"away_team_name_en\", \"\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 625,
+      "content": "        if _is_placeholder_name(home) or _is_placeholder_name(away):"
+    },
+    {
+      "type": "unchanged",
+      "line": 626,
+      "content": "            continue"
+    },
+    {
+      "type": "unchanged",
+      "line": 627,
+      "content": "        home = NAME_HARMONIZE.get(home, home)"
+    },
+    {
+      "type": "unchanged",
+      "line": 628,
+      "content": "        away = NAME_HARMONIZE.get(away, away)"
+    },
+    {
+      "type": "unchanged",
+      "line": 629,
+      "content": "        ko_teams.update([home, away])"
+    },
+    {
+      "type": "unchanged",
+      "line": 630,
+      "content": "        if str(g.get(\"finished\")).lower() == \"true\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 631,
+      "content": "            hs = g.get(\"home_score\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 632,
+      "content": "            as_ = g.get(\"away_score\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 633,
+      "content": "            if hs is not None and as_ is not None:"
+    },
+    {
+      "type": "unchanged",
+      "line": 634,
+      "content": "                try:"
+    },
+    {
+      "type": "unchanged",
+      "line": 635,
+      "content": "                    hs, as_ = int(hs), int(as_)"
+    },
+    {
+      "type": "unchanged",
+      "line": 636,
+      "content": "                    if hs != as_:"
+    },
+    {
+      "type": "unchanged",
+      "line": 637,
+      "content": "                        eliminated.add(home if hs < as_ else away)"
+    },
+    {
+      "type": "unchanged",
+      "line": 638,
+      "content": "                except (ValueError, TypeError):"
+    },
+    {
+      "type": "unchanged",
+      "line": 639,
+      "content": "                    pass"
+    },
+    {
+      "type": "unchanged",
+      "line": 640,
+      "content": "    return list(ko_teams - eliminated)"
+    },
+    {
+      "type": "unchanged",
+      "line": 641,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 642,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 643,
+      "content": "def _compute_known_future_fixtures(games: list[dict]) -> list[dict]:"
+    },
+    {
+      "type": "unchanged",
+      "line": 644,
+      "content": "    out = []"
+    },
+    {
+      "type": "unchanged",
+      "line": 645,
+      "content": "    for g in games:"
+    },
+    {
+      "type": "unchanged",
+      "line": 646,
+      "content": "        if g.get(\"type\") == \"group\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 647,
+      "content": "            continue"
+    },
+    {
+      "type": "unchanged",
+      "line": 648,
+      "content": "        home = g.get(\"home_team_name_en\", \"\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 649,
+      "content": "        away = g.get(\"away_team_name_en\", \"\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 650,
+      "content": "        if _is_placeholder_name(home) or _is_placeholder_name(away):"
+    },
+    {
+      "type": "unchanged",
+      "line": 651,
+      "content": "            continue"
+    },
+    {
+      "type": "unchanged",
+      "line": 652,
+      "content": "        home = NAME_HARMONIZE.get(home, home)"
+    },
+    {
+      "type": "unchanged",
+      "line": 653,
+      "content": "        away = NAME_HARMONIZE.get(away, away)"
+    },
+    {
+      "type": "unchanged",
+      "line": 654,
+      "content": "        if str(g.get(\"finished\")).lower() != \"true\":"
+    },
+    {
+      "type": "unchanged",
+      "line": 655,
+      "content": "            out.append({\"stage\": g[\"type\"], \"home\": home, \"away\": away})"
+    },
+    {
+      "type": "unchanged",
+      "line": 656,
+      "content": "    return out"
+    },
+    {
+      "type": "unchanged",
+      "line": 657,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 658,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 659,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 660,
+      "content": "# 9. Mock Live Data Endpoint (Added for Prediction Application)"
+    },
+    {
+      "type": "unchanged",
+      "line": 661,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 662,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 663,
+      "content": "import random"
+    },
+    {
+      "type": "unchanged",
+      "line": 664,
+      "content": "import time as pytime"
+    },
+    {
+      "type": "unchanged",
+      "line": 665,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 666,
+      "content": "@app.get(\"/api/wc2026/live-data\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 667,
+      "content": "async def get_live_data():"
+    },
+    {
+      "type": "unchanged",
+      "line": 668,
+      "content": "    \"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 669,
+      "content": "    Mock API endpoint providing the current bracket state, player stats, and match statuses."
+    },
+    {
+      "type": "unchanged",
+      "line": 670,
+      "content": "    Structure designed to be easily swapped with a real football API."
+    },
+    {
+      "type": "unchanged",
+      "line": 671,
+      "content": "    \"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 672,
+      "content": "    # Simulate a dynamic value that changes over time (for the \"Simulate Goal\" dev button logic,"
+    },
+    {
+      "type": "unchanged",
+      "line": 673,
+      "content": "    # or just to see updates). We use time.time() to make things slightly dynamic if needed,"
+    },
+    {
+      "type": "unchanged",
+      "line": 674,
+      "content": "    # but hardcoded base data is fine for a mock."
+    },
+    {
+      "type": "unchanged",
+      "line": 675,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 676,
+      "content": "    current_timestamp = int(pytime.time())"
+    },
+    {
+      "type": "unchanged",
+      "line": 677,
+      "content": "    # Create some mock bracket data (48 teams -> Round of 32)"
+    },
+    {
+      "type": "unchanged",
+      "line": 678,
+      "content": "    # We'll just provide a few rounds of the bracket as an example, but structured correctly."
+    },
+    {
+      "type": "unchanged",
+      "line": 679,
+      "content": "    "
+    },
+    {
+      "type": "unchanged",
+      "line": 680,
+      "content": "    return {"
+    },
+    {
+      "type": "unchanged",
+      "line": 681,
+      "content": "        \"status\": \"success\","
+    },
+    {
+      "type": "unchanged",
+      "line": 682,
+      "content": "        \"timestamp\": current_timestamp,"
+    },
+    {
+      "type": "unchanged",
+      "line": 683,
+      "content": "        \"matches\": ["
+    },
+    {
+      "type": "unchanged",
+      "line": 684,
+      "content": "            # Example SF 1"
+    },
+    {
+      "type": "unchanged",
+      "line": 685,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 686,
+      "content": "                \"id\": \"sf1\", \"round\": \"Semi-Finals\","
+    },
+    {
+      "type": "unchanged",
+      "line": 687,
+      "content": "                \"teamA\": \"Brazil\", \"teamB\": \"France\","
+    },
+    {
+      "type": "unchanged",
+      "line": 688,
+      "content": "                \"scoreA\": 1, \"scoreB\": 2,"
+    },
+    {
+      "type": "unchanged",
+      "line": 689,
+      "content": "                \"status\": \"finished\", \"winner\": \"France\","
+    },
+    {
+      "type": "unchanged",
+      "line": 690,
+      "content": "                \"predictionConfidence\": 58, \"isSimulated\": False"
+    },
+    {
+      "type": "unchanged",
+      "line": 691,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 692,
+      "content": "            # Example SF 2"
+    },
+    {
+      "type": "unchanged",
+      "line": 693,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 694,
+      "content": "                \"id\": \"sf2\", \"round\": \"Semi-Finals\","
+    },
+    {
+      "type": "unchanged",
+      "line": 695,
+      "content": "                \"teamA\": \"Argentina\", \"teamB\": \"Spain\","
+    },
+    {
+      "type": "unchanged",
+      "line": 696,
+      "content": "                \"scoreA\": 0, \"scoreB\": 0,"
+    },
+    {
+      "type": "unchanged",
+      "line": 697,
+      "content": "                \"status\": \"live\", \"winner\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 698,
+      "content": "                \"predictionConfidence\": 51, \"isSimulated\": False,"
+    },
+    {
+      "type": "unchanged",
+      "line": 699,
+      "content": "                \"minute\": 72"
+    },
+    {
+      "type": "unchanged",
+      "line": 700,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 701,
+      "content": "            # 3rd Place"
+    },
+    {
+      "type": "unchanged",
+      "line": 702,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 703,
+      "content": "                \"id\": \"3rd\", \"round\": \"3rd Place Play-off\","
+    },
+    {
+      "type": "unchanged",
+      "line": 704,
+      "content": "                \"teamA\": \"Brazil\", \"teamB\": \"TBD\", # Spain or Argentina"
+    },
+    {
+      "type": "unchanged",
+      "line": 705,
+      "content": "                \"scoreA\": 0, \"scoreB\": 0,"
+    },
+    {
+      "type": "unchanged",
+      "line": 706,
+      "content": "                \"status\": \"scheduled\", \"winner\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 707,
+      "content": "                \"predictionConfidence\": 45, \"isSimulated\": False"
+    },
+    {
+      "type": "unchanged",
+      "line": 708,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 709,
+      "content": "            # Final"
+    },
+    {
+      "type": "unchanged",
+      "line": 710,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 711,
+      "content": "                \"id\": \"final\", \"round\": \"Final\","
+    },
+    {
+      "type": "unchanged",
+      "line": 712,
+      "content": "                \"teamA\": \"France\", \"teamB\": \"TBD\","
+    },
+    {
+      "type": "unchanged",
+      "line": 713,
+      "content": "                \"scoreA\": 0, \"scoreB\": 0,"
+    },
+    {
+      "type": "unchanged",
+      "line": 714,
+      "content": "                \"status\": \"scheduled\", \"winner\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 715,
+      "content": "                \"predictionConfidence\": 60, \"isSimulated\": False"
+    },
+    {
+      "type": "unchanged",
+      "line": 716,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 717,
+      "content": "            # We add a few QF matches just for visual fullness"
+    },
+    {
+      "type": "unchanged",
+      "line": 718,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 719,
+      "content": "                \"id\": \"qf1\", \"round\": \"Quarter-Finals\","
+    },
+    {
+      "type": "unchanged",
+      "line": 720,
+      "content": "                \"teamA\": \"Brazil\", \"teamB\": \"England\","
+    },
+    {
+      "type": "unchanged",
+      "line": 721,
+      "content": "                \"scoreA\": 2, \"scoreB\": 1, \"status\": \"finished\", \"winner\": \"Brazil\", \"predictionConfidence\": 55"
+    },
+    {
+      "type": "unchanged",
+      "line": 722,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 723,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 724,
+      "content": "                \"id\": \"qf2\", \"round\": \"Quarter-Finals\","
+    },
+    {
+      "type": "unchanged",
+      "line": 725,
+      "content": "                \"teamA\": \"France\", \"teamB\": \"Portugal\","
+    },
+    {
+      "type": "unchanged",
+      "line": 726,
+      "content": "                \"scoreA\": 3, \"scoreB\": 0, \"status\": \"finished\", \"winner\": \"France\", \"predictionConfidence\": 62"
+    },
+    {
+      "type": "unchanged",
+      "line": 727,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 728,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 729,
+      "content": "                \"id\": \"qf3\", \"round\": \"Quarter-Finals\","
+    },
+    {
+      "type": "unchanged",
+      "line": 730,
+      "content": "                \"teamA\": \"Argentina\", \"teamB\": \"Germany\","
+    },
+    {
+      "type": "unchanged",
+      "line": 731,
+      "content": "                \"scoreA\": 1, \"scoreB\": 0, \"status\": \"finished\", \"winner\": \"Argentina\", \"predictionConfidence\": 50"
+    },
+    {
+      "type": "unchanged",
+      "line": 732,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 733,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 734,
+      "content": "                \"id\": \"qf4\", \"round\": \"Quarter-Finals\","
+    },
+    {
+      "type": "unchanged",
+      "line": 735,
+      "content": "                \"teamA\": \"Spain\", \"teamB\": \"Italy\","
+    },
+    {
+      "type": "unchanged",
+      "line": 736,
+      "content": "                \"scoreA\": 2, \"scoreB\": 0, \"status\": \"finished\", \"winner\": \"Spain\", \"predictionConfidence\": 65"
+    },
+    {
+      "type": "unchanged",
+      "line": 737,
+      "content": "            }"
+    },
+    {
+      "type": "unchanged",
+      "line": 738,
+      "content": "        ],"
+    },
+    {
+      "type": "unchanged",
+      "line": 739,
+      "content": "        \"players\": ["
+    },
+    {
+      "type": "unchanged",
+      "line": 740,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 741,
+      "content": "                \"id\": \"p1\","
+    },
+    {
+      "type": "unchanged",
+      "line": 742,
+      "content": "                \"name\": \"Kylian Mbapp\u00e9\","
+    },
+    {
+      "type": "unchanged",
+      "line": 743,
+      "content": "                \"countryCode\": \"fr\","
+    },
+    {
+      "type": "unchanged",
+      "line": 744,
+      "content": "                \"country\": \"France\","
+    },
+    {
+      "type": "unchanged",
+      "line": 745,
+      "content": "                \"team\": \"Paris Saint-Germain\","
+    },
+    {
+      "type": "unchanged",
+      "line": 746,
+      "content": "                \"photo\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 747,
+      "content": "                \"stats\": { \"goals\": 10, \"assists\": 2, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 7 }"
+    },
+    {
+      "type": "unchanged",
+      "line": 748,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 749,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 750,
+      "content": "                \"id\": \"p2\","
+    },
+    {
+      "type": "unchanged",
+      "line": 751,
+      "content": "                \"name\": \"Lionel Messi\","
+    },
+    {
+      "type": "unchanged",
+      "line": 752,
+      "content": "                \"countryCode\": \"ar\","
+    },
+    {
+      "type": "unchanged",
+      "line": 753,
+      "content": "                \"country\": \"Argentina\","
+    },
+    {
+      "type": "unchanged",
+      "line": 754,
+      "content": "                \"team\": \"Inter Miami\","
+    },
+    {
+      "type": "unchanged",
+      "line": 755,
+      "content": "                \"photo\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 756,
+      "content": "                \"stats\": { \"goals\": 8, \"assists\": 4, \"yellowCards\": 0, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 7 }"
+    },
+    {
+      "type": "unchanged",
+      "line": 757,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 758,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 759,
+      "content": "                \"id\": \"p3\","
+    },
+    {
+      "type": "unchanged",
+      "line": 760,
+      "content": "                \"name\": \"Erling Haaland\","
+    },
+    {
+      "type": "unchanged",
+      "line": 761,
+      "content": "                \"countryCode\": \"no\","
+    },
+    {
+      "type": "unchanged",
+      "line": 762,
+      "content": "                \"country\": \"Norway\","
+    },
+    {
+      "type": "unchanged",
+      "line": 763,
+      "content": "                \"team\": \"Manchester City\","
+    },
+    {
+      "type": "unchanged",
+      "line": 764,
+      "content": "                \"photo\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 765,
+      "content": "                \"stats\": { \"goals\": 7, \"assists\": 1, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 5 }"
+    },
+    {
+      "type": "unchanged",
+      "line": 766,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 767,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 768,
+      "content": "                \"id\": \"p4\","
+    },
+    {
+      "type": "unchanged",
+      "line": 769,
+      "content": "                \"name\": \"Jude Bellingham\","
+    },
+    {
+      "type": "unchanged",
+      "line": 770,
+      "content": "                \"countryCode\": \"gb-eng\","
+    },
+    {
+      "type": "unchanged",
+      "line": 771,
+      "content": "                \"country\": \"England\","
+    },
+    {
+      "type": "unchanged",
+      "line": 772,
+      "content": "                \"team\": \"Real Madrid\","
+    },
+    {
+      "type": "unchanged",
+      "line": 773,
+      "content": "                \"photo\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 774,
+      "content": "                \"stats\": { \"goals\": 7, \"assists\": 3, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 6 }"
+    },
+    {
+      "type": "unchanged",
+      "line": 775,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 776,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 777,
+      "content": "                \"id\": \"p5\","
+    },
+    {
+      "type": "unchanged",
+      "line": 778,
+      "content": "                \"name\": \"Ousmane Demb\u00e9l\u00e9\","
+    },
+    {
+      "type": "unchanged",
+      "line": 779,
+      "content": "                \"countryCode\": \"fr\","
+    },
+    {
+      "type": "unchanged",
+      "line": 780,
+      "content": "                \"country\": \"France\","
+    },
+    {
+      "type": "unchanged",
+      "line": 781,
+      "content": "                \"team\": \"Paris Saint-Germain\","
+    },
+    {
+      "type": "unchanged",
+      "line": 782,
+      "content": "                \"photo\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 783,
+      "content": "                \"stats\": { \"goals\": 6, \"assists\": 3, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 7 }"
+    },
+    {
+      "type": "unchanged",
+      "line": 784,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 785,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 786,
+      "content": "                \"id\": \"p6\","
+    },
+    {
+      "type": "unchanged",
+      "line": 787,
+      "content": "                \"name\": \"Harry Kane\","
+    },
+    {
+      "type": "unchanged",
+      "line": 788,
+      "content": "                \"countryCode\": \"gb-eng\","
+    },
+    {
+      "type": "unchanged",
+      "line": 789,
+      "content": "                \"country\": \"England\","
+    },
+    {
+      "type": "unchanged",
+      "line": 790,
+      "content": "                \"team\": \"Bayern Munich\","
+    },
+    {
+      "type": "unchanged",
+      "line": 791,
+      "content": "                \"photo\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 792,
+      "content": "                \"stats\": { \"goals\": 6, \"assists\": 2, \"yellowCards\": 0, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 6 }"
+    },
+    {
+      "type": "unchanged",
+      "line": 793,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 794,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 795,
+      "content": "                \"id\": \"p7\","
+    },
+    {
+      "type": "unchanged",
+      "line": 796,
+      "content": "                \"name\": \"Vin\u00edcius J\u00fanior\","
+    },
+    {
+      "type": "unchanged",
+      "line": 797,
+      "content": "                \"countryCode\": \"br\","
+    },
+    {
+      "type": "unchanged",
+      "line": 798,
+      "content": "                \"country\": \"Brazil\","
+    },
+    {
+      "type": "unchanged",
+      "line": 799,
+      "content": "                \"team\": \"Real Madrid\","
+    },
+    {
+      "type": "unchanged",
+      "line": 800,
+      "content": "                \"photo\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 801,
+      "content": "                \"stats\": { \"goals\": 5, \"assists\": 1, \"yellowCards\": 2, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 5 }"
+    },
+    {
+      "type": "unchanged",
+      "line": 802,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 803,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 804,
+      "content": "                \"id\": \"p8\","
+    },
+    {
+      "type": "unchanged",
+      "line": 805,
+      "content": "                \"name\": \"\u00c1lvaro Morata\","
+    },
+    {
+      "type": "unchanged",
+      "line": 806,
+      "content": "                \"countryCode\": \"es\","
+    },
+    {
+      "type": "unchanged",
+      "line": 807,
+      "content": "                \"country\": \"Spain\","
+    },
+    {
+      "type": "unchanged",
+      "line": 808,
+      "content": "                \"team\": \"Atletico Madrid\","
+    },
+    {
+      "type": "unchanged",
+      "line": 809,
+      "content": "                \"photo\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 810,
+      "content": "                \"stats\": { \"goals\": 4, \"assists\": 0, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 5 }"
+    },
+    {
+      "type": "unchanged",
+      "line": 811,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 812,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 813,
+      "content": "                \"id\": \"p9\","
+    },
+    {
+      "type": "unchanged",
+      "line": 814,
+      "content": "                \"name\": \"Jamal Musiala\","
+    },
+    {
+      "type": "unchanged",
+      "line": 815,
+      "content": "                \"countryCode\": \"de\","
+    },
+    {
+      "type": "unchanged",
+      "line": 816,
+      "content": "                \"country\": \"Germany\","
+    },
+    {
+      "type": "unchanged",
+      "line": 817,
+      "content": "                \"team\": \"Bayern Munich\","
+    },
+    {
+      "type": "unchanged",
+      "line": 818,
+      "content": "                \"photo\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 819,
+      "content": "                \"stats\": { \"goals\": 4, \"assists\": 2, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 4 }"
+    },
+    {
+      "type": "unchanged",
+      "line": 820,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 821,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 822,
+      "content": "                \"id\": \"p10\","
+    },
+    {
+      "type": "unchanged",
+      "line": 823,
+      "content": "                \"name\": \"Bukayo Saka\","
+    },
+    {
+      "type": "unchanged",
+      "line": 824,
+      "content": "                \"countryCode\": \"gb-eng\","
+    },
+    {
+      "type": "unchanged",
+      "line": 825,
+      "content": "                \"country\": \"England\","
+    },
+    {
+      "type": "unchanged",
+      "line": 826,
+      "content": "                \"team\": \"Arsenal\","
+    },
+    {
+      "type": "unchanged",
+      "line": 827,
+      "content": "                \"photo\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 828,
+      "content": "                \"stats\": { \"goals\": 4, \"assists\": 2, \"yellowCards\": 0, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 5 }"
+    },
+    {
+      "type": "unchanged",
+      "line": 829,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 830,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 831,
+      "content": "                \"id\": \"p11\","
+    },
+    {
+      "type": "unchanged",
+      "line": 832,
+      "content": "                \"name\": \"Antoine Griezmann\","
+    },
+    {
+      "type": "unchanged",
+      "line": 833,
+      "content": "                \"countryCode\": \"fr\","
+    },
+    {
+      "type": "unchanged",
+      "line": 834,
+      "content": "                \"country\": \"France\","
+    },
+    {
+      "type": "unchanged",
+      "line": 835,
+      "content": "                \"team\": \"Atletico Madrid\","
+    },
+    {
+      "type": "unchanged",
+      "line": 836,
+      "content": "                \"photo\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 837,
+      "content": "                \"stats\": { \"goals\": 2, \"assists\": 5, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 7 }"
+    },
+    {
+      "type": "unchanged",
+      "line": 838,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 839,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 840,
+      "content": "                \"id\": \"p12\","
+    },
+    {
+      "type": "unchanged",
+      "line": 841,
+      "content": "                \"name\": \"Rodri\","
+    },
+    {
+      "type": "unchanged",
+      "line": 842,
+      "content": "                \"countryCode\": \"es\","
+    },
+    {
+      "type": "unchanged",
+      "line": 843,
+      "content": "                \"country\": \"Spain\","
+    },
+    {
+      "type": "unchanged",
+      "line": 844,
+      "content": "                \"team\": \"Manchester City\","
+    },
+    {
+      "type": "unchanged",
+      "line": 845,
+      "content": "                \"photo\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 846,
+      "content": "                \"stats\": { \"goals\": 1, \"assists\": 3, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 5 }"
+    },
+    {
+      "type": "unchanged",
+      "line": 847,
+      "content": "            },"
+    },
+    {
+      "type": "unchanged",
+      "line": 848,
+      "content": "            {"
+    },
+    {
+      "type": "unchanged",
+      "line": 849,
+      "content": "                \"id\": \"p13\","
+    },
+    {
+      "type": "unchanged",
+      "line": 850,
+      "content": "                \"name\": \"Mike Maignan\","
+    },
+    {
+      "type": "unchanged",
+      "line": 851,
+      "content": "                \"countryCode\": \"fr\","
+    },
+    {
+      "type": "unchanged",
+      "line": 852,
+      "content": "                \"country\": \"France\","
+    },
+    {
+      "type": "unchanged",
+      "line": 853,
+      "content": "                \"team\": \"AC Milan\","
+    },
+    {
+      "type": "unchanged",
+      "line": 854,
+      "content": "                \"photo\": None,"
+    },
+    {
+      "type": "unchanged",
+      "line": 855,
+      "content": "                \"stats\": { \"goals\": 0, \"assists\": 0, \"yellowCards\": 0, \"redCards\": 0, \"cleanSheets\": 4, \"matchesPlayed\": 7 }"
+    },
+    {
+      "type": "unchanged",
+      "line": 856,
+      "content": "            }"
+    },
+    {
+      "type": "unchanged",
+      "line": 857,
+      "content": "        ]"
+    },
+    {
+      "type": "unchanged",
+      "line": 858,
+      "content": "    }"
+    },
+    {
+      "type": "unchanged",
+      "line": 859,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 860,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 861,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 862,
+      "content": "# 10. Player Statistics Endpoint"
+    },
+    {
+      "type": "unchanged",
+      "line": 863,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 864,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 865,
+      "content": "DEFAULT_PLAYERS = ["
+    },
+    {
+      "type": "unchanged",
+      "line": 866,
+      "content": "    { \"id\": \"p1\",  \"name\": \"Kylian Mbapp\u00e9\",      \"countryCode\": \"fr\",     \"country\": \"France\",        \"team\": \"Paris Saint-Germain\", \"stats\": { \"goals\": 10, \"assists\": 4, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 7 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 867,
+      "content": "    { \"id\": \"p2\",  \"name\": \"Lionel Messi\",        \"countryCode\": \"ar\",     \"country\": \"Argentina\",     \"team\": \"Inter Miami\",         \"stats\": { \"goals\": 8,  \"assists\": 4, \"yellowCards\": 0, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 7 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 868,
+      "content": "    { \"id\": \"p3\",  \"name\": \"Erling Haaland\",      \"countryCode\": \"no\",     \"country\": \"Norway\",        \"team\": \"Manchester City\",     \"stats\": { \"goals\": 7,  \"assists\": 1, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 5 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 869,
+      "content": "    { \"id\": \"p4\",  \"name\": \"Jude Bellingham\",     \"countryCode\": \"gb-eng\", \"country\": \"England\",       \"team\": \"Real Madrid\",         \"stats\": { \"goals\": 7,  \"assists\": 2, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 6 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 870,
+      "content": "    { \"id\": \"p5\",  \"name\": \"Ousmane Demb\u00e9l\u00e9\",     \"countryCode\": \"fr\",     \"country\": \"France\",        \"team\": \"Paris Saint-Germain\", \"stats\": { \"goals\": 6,  \"assists\": 2, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 7 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 871,
+      "content": "    { \"id\": \"p6\",  \"name\": \"Harry Kane\",          \"countryCode\": \"gb-eng\", \"country\": \"England\",       \"team\": \"Bayern Munich\",       \"stats\": { \"goals\": 6,  \"assists\": 1, \"yellowCards\": 0, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 6 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 872,
+      "content": "    { \"id\": \"p7\",  \"name\": \"Michael Olise\",       \"countryCode\": \"fr\",     \"country\": \"France\",        \"team\": \"Bayern Munich\",       \"stats\": { \"goals\": 3,  \"assists\": 5, \"yellowCards\": 0, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 7 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 873,
+      "content": "    { \"id\": \"p8\",  \"name\": \"Bruno Guimar\u00e3es\",     \"countryCode\": \"br\",     \"country\": \"Brazil\",        \"team\": \"Newcastle United\",    \"stats\": { \"goals\": 2,  \"assists\": 4, \"yellowCards\": 2, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 5 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 874,
+      "content": "    { \"id\": \"p9\",  \"name\": \"Vin\u00edcius J\u00fanior\",     \"countryCode\": \"br\",     \"country\": \"Brazil\",        \"team\": \"Real Madrid\",         \"stats\": { \"goals\": 5,  \"assists\": 3, \"yellowCards\": 2, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 5 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 875,
+      "content": "    { \"id\": \"p10\", \"name\": \"Jamal Musiala\",       \"countryCode\": \"de\",     \"country\": \"Germany\",       \"team\": \"Bayern Munich\",       \"stats\": { \"goals\": 4,  \"assists\": 2, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 4 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 876,
+      "content": "    { \"id\": \"p11\", \"name\": \"Lamine Yamal\",        \"countryCode\": \"es\",     \"country\": \"Spain\",         \"team\": \"Barcelona\",           \"stats\": { \"goals\": 3,  \"assists\": 3, \"yellowCards\": 0, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 8 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 877,
+      "content": "    { \"id\": \"p12\", \"name\": \"Leandro Paredes\",     \"countryCode\": \"ar\",     \"country\": \"Argentina\",     \"team\": \"Roma\",                \"stats\": { \"goals\": 0,  \"assists\": 1, \"yellowCards\": 3, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 7 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 878,
+      "content": "    { \"id\": \"p13\", \"name\": \"Nicol\u00e1s Otamendi\",    \"countryCode\": \"ar\",     \"country\": \"Argentina\",     \"team\": \"Benfica\",             \"stats\": { \"goals\": 0,  \"assists\": 0, \"yellowCards\": 3, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 7 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 879,
+      "content": "    { \"id\": \"p14\", \"name\": \"Cristian Romero\",     \"countryCode\": \"ar\",     \"country\": \"Argentina\",     \"team\": \"Tottenham Hotspur\",   \"stats\": { \"goals\": 0,  \"assists\": 0, \"yellowCards\": 3, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 7 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 880,
+      "content": "    { \"id\": \"p15\", \"name\": \"Lisandro Mart\u00ednez\",   \"countryCode\": \"ar\",     \"country\": \"Argentina\",     \"team\": \"Manchester United\",   \"stats\": { \"goals\": 0,  \"assists\": 0, \"yellowCards\": 3, \"redCards\": 0, \"cleanSheets\": 0, \"matchesPlayed\": 7 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 881,
+      "content": "    { \"id\": \"p16\", \"name\": \"Sphephelo Sithole\",   \"countryCode\": \"za\",     \"country\": \"South Africa\",  \"team\": \"TS Galaxy\",           \"stats\": { \"goals\": 0,  \"assists\": 0, \"yellowCards\": 0, \"redCards\": 1, \"cleanSheets\": 0, \"matchesPlayed\": 1 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 882,
+      "content": "    { \"id\": \"p17\", \"name\": \"Themba Zwane\",         \"countryCode\": \"za\",     \"country\": \"South Africa\",  \"team\": \"Mamelodi Sundowns\",   \"stats\": { \"goals\": 0,  \"assists\": 0, \"yellowCards\": 0, \"redCards\": 1, \"cleanSheets\": 0, \"matchesPlayed\": 1 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 883,
+      "content": "    { \"id\": \"p18\", \"name\": \"C\u00e9sar Montes\",         \"countryCode\": \"mx\",     \"country\": \"Mexico\",        \"team\": \"Monterrey\",           \"stats\": { \"goals\": 0,  \"assists\": 0, \"yellowCards\": 0, \"redCards\": 1, \"cleanSheets\": 0, \"matchesPlayed\": 1 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 884,
+      "content": "    { \"id\": \"p19\", \"name\": \"Enzo Fern\u00e1ndez\",       \"countryCode\": \"ar\",     \"country\": \"Argentina\",     \"team\": \"Chelsea\",             \"stats\": { \"goals\": 0,  \"assists\": 1, \"yellowCards\": 1, \"redCards\": 1, \"cleanSheets\": 0, \"matchesPlayed\": 8 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 885,
+      "content": "    { \"id\": \"p20\", \"name\": \"Unai Sim\u00f3n\",           \"countryCode\": \"es\",     \"country\": \"Spain\",         \"team\": \"Athletic Club\",       \"stats\": { \"goals\": 0,  \"assists\": 0, \"yellowCards\": 0, \"redCards\": 0, \"cleanSheets\": 7, \"matchesPlayed\": 8 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 886,
+      "content": "    { \"id\": \"p21\", \"name\": \"Emiliano Mart\u00ednez\",    \"countryCode\": \"ar\",     \"country\": \"Argentina\",     \"team\": \"Aston Villa\",         \"stats\": { \"goals\": 0,  \"assists\": 0, \"yellowCards\": 1, \"redCards\": 0, \"cleanSheets\": 4, \"matchesPlayed\": 8 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 887,
+      "content": "    { \"id\": \"p22\", \"name\": \"Mike Maignan\",         \"countryCode\": \"fr\",     \"country\": \"France\",        \"team\": \"AC Milan\",            \"stats\": { \"goals\": 0,  \"assists\": 0, \"yellowCards\": 0, \"redCards\": 0, \"cleanSheets\": 4, \"matchesPlayed\": 7 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 888,
+      "content": "    { \"id\": \"p23\", \"name\": \"Alisson Becker\",       \"countryCode\": \"br\",     \"country\": \"Brazil\",        \"team\": \"Liverpool\",           \"stats\": { \"goals\": 0,  \"assists\": 0, \"yellowCards\": 0, \"redCards\": 0, \"cleanSheets\": 3, \"matchesPlayed\": 5 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 889,
+      "content": "    { \"id\": \"p24\", \"name\": \"Jordan Pickford\",      \"countryCode\": \"gb-eng\", \"country\": \"England\",       \"team\": \"Everton\",             \"stats\": { \"goals\": 0,  \"assists\": 0, \"yellowCards\": 0, \"redCards\": 0, \"cleanSheets\": 3, \"matchesPlayed\": 6 } },"
+    },
+    {
+      "type": "unchanged",
+      "line": 890,
+      "content": "]"
+    },
+    {
+      "type": "unchanged",
+      "line": 891,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 892,
+      "content": "import re"
+    },
+    {
+      "type": "unchanged",
+      "line": 893,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 894,
+      "content": "def compute_live_player_stats(games: list[dict]) -> list[dict]:"
+    },
+    {
+      "type": "unchanged",
+      "line": 895,
+      "content": "    # Name mapping to standardize variations in scorer strings"
+    },
+    {
+      "type": "unchanged",
+      "line": 896,
+      "content": "    alias_map = {"
+    },
+    {
+      "type": "unchanged",
+      "line": 897,
+      "content": "        \"Mbapp\u00e9\": \"Kylian Mbapp\u00e9\","
+    },
+    {
+      "type": "unchanged",
+      "line": 898,
+      "content": "        \"K. Mbapp\u00e9\": \"Kylian Mbapp\u00e9\","
+    },
+    {
+      "type": "unchanged",
+      "line": 899,
+      "content": "        \"Messi\": \"Lionel Messi\","
+    },
+    {
+      "type": "unchanged",
+      "line": 900,
+      "content": "        \"L. Messi\": \"Lionel Messi\","
+    },
+    {
+      "type": "unchanged",
+      "line": 901,
+      "content": "        \"Haaland\": \"Erling Haaland\","
+    },
+    {
+      "type": "unchanged",
+      "line": 902,
+      "content": "        \"E. Haaland\": \"Erling Haaland\","
+    },
+    {
+      "type": "unchanged",
+      "line": 903,
+      "content": "        \"Bellingham\": \"Jude Bellingham\","
+    },
+    {
+      "type": "unchanged",
+      "line": 904,
+      "content": "        \"J. Bellingham\": \"Jude Bellingham\","
+    },
+    {
+      "type": "unchanged",
+      "line": 905,
+      "content": "        \"Demb\u00e9l\u00e9\": \"Ousmane Demb\u00e9l\u00e9\","
+    },
+    {
+      "type": "unchanged",
+      "line": 906,
+      "content": "        \"O. Demb\u00e9l\u00e9\": \"Ousmane Demb\u00e9l\u00e9\","
+    },
+    {
+      "type": "unchanged",
+      "line": 907,
+      "content": "        \"Kane\": \"Harry Kane\","
+    },
+    {
+      "type": "unchanged",
+      "line": 908,
+      "content": "        \"H. Kane\": \"Harry Kane\","
+    },
+    {
+      "type": "unchanged",
+      "line": 909,
+      "content": "        \"Hri Kin\": \"Harry Kane\","
+    },
+    {
+      "type": "unchanged",
+      "line": 910,
+      "content": "        \"V. J\u00fanior\": \"Vin\u00edcius J\u00fanior\","
+    },
+    {
+      "type": "unchanged",
+      "line": 911,
+      "content": "        \"Vin\u00edcius Jr\": \"Vin\u00edcius J\u00fanior\","
+    },
+    {
+      "type": "unchanged",
+      "line": 912,
+      "content": "        \"Musiala\": \"Jamal Musiala\","
+    },
+    {
+      "type": "unchanged",
+      "line": 913,
+      "content": "        \"J. Musiala\": \"Jamal Musiala\","
+    },
+    {
+      "type": "unchanged",
+      "line": 914,
+      "content": "        \"Saka\": \"Bukayo Saka\","
+    },
+    {
+      "type": "unchanged",
+      "line": 915,
+      "content": "        \"B. Saka\": \"Bukayo Saka\","
+    },
+    {
+      "type": "unchanged",
+      "line": 916,
+      "content": "        \"Bvkaiv Saka\": \"Bukayo Saka\","
+    },
+    {
+      "type": "unchanged",
+      "line": 917,
+      "content": "    }"
+    },
+    {
+      "type": "unchanged",
+      "line": 918,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 919,
+      "content": "    live_goals = {}"
+    },
+    {
+      "type": "unchanged",
+      "line": 920,
+      "content": "    for g in games:"
+    },
+    {
+      "type": "unchanged",
+      "line": 921,
+      "content": "        for field in [\"home_scorers\", \"away_scorers\"]:"
+    },
+    {
+      "type": "unchanged",
+      "line": 922,
+      "content": "            raw = g.get(field)"
+    },
+    {
+      "type": "unchanged",
+      "line": 923,
+      "content": "            if not raw or str(raw).lower() in (\"null\", \"none\"):"
+    },
+    {
+      "type": "unchanged",
+      "line": 924,
+      "content": "                continue"
+    },
+    {
+      "type": "unchanged",
+      "line": 925,
+      "content": "            if isinstance(raw, str):"
+    },
+    {
+      "type": "unchanged",
+      "line": 926,
+      "content": "                cleaned = raw.strip(\"{}\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 927,
+      "content": "                items = [it.strip(' \"') for it in cleaned.split(',')]"
+    },
+    {
+      "type": "unchanged",
+      "line": 928,
+      "content": "                for item in items:"
+    },
+    {
+      "type": "unchanged",
+      "line": 929,
+      "content": "                    name_part = re.sub(r\"\\s*\\d+['\u2032\\+]*(?:\\([A-Za-z0-9]+\\))?\", \"\", item).strip()"
+    },
+    {
+      "type": "unchanged",
+      "line": 930,
+      "content": "                    if name_part:"
+    },
+    {
+      "type": "unchanged",
+      "line": 931,
+      "content": "                        mapped = alias_map.get(name_part, name_part)"
+    },
+    {
+      "type": "unchanged",
+      "line": 932,
+      "content": "                        live_goals[mapped] = live_goals.get(mapped, 0) + 1"
+    },
+    {
+      "type": "unchanged",
+      "line": 933,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 934,
+      "content": "    players = [dict(p) for p in DEFAULT_PLAYERS]"
+    },
+    {
+      "type": "unchanged",
+      "line": 935,
+      "content": "    for p in players:"
+    },
+    {
+      "type": "unchanged",
+      "line": 936,
+      "content": "        p[\"stats\"] = dict(p.get(\"stats\", {}))"
+    },
+    {
+      "type": "unchanged",
+      "line": 937,
+      "content": "        p_name = p[\"name\"]"
+    },
+    {
+      "type": "unchanged",
+      "line": 938,
+      "content": "        if p_name in live_goals:"
+    },
+    {
+      "type": "unchanged",
+      "line": 939,
+      "content": "            p[\"stats\"][\"goals\"] = max(p[\"stats\"][\"goals\"], live_goals[p_name])"
+    },
+    {
+      "type": "unchanged",
+      "line": 940,
+      "content": "            p[\"goals\"] = p[\"stats\"][\"goals\"]"
+    },
+    {
+      "type": "unchanged",
+      "line": 941,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 942,
+      "content": "    players.sort(key=lambda x: x[\"stats\"].get(\"goals\", 0), reverse=True)"
+    },
+    {
+      "type": "unchanged",
+      "line": 943,
+      "content": "    return players"
+    },
+    {
+      "type": "unchanged",
+      "line": 944,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 945,
+      "content": "@app.get(\"/api/player-stats\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 946,
+      "content": "async def get_player_stats():"
+    },
+    {
+      "type": "unchanged",
+      "line": 947,
+      "content": "    try:"
+    },
+    {
+      "type": "unchanged",
+      "line": 948,
+      "content": "        games = await fetch_raw_games()"
+    },
+    {
+      "type": "unchanged",
+      "line": 949,
+      "content": "        return compute_live_player_stats(games)"
+    },
+    {
+      "type": "unchanged",
+      "line": 950,
+      "content": "    except Exception as e:"
+    },
+    {
+      "type": "unchanged",
+      "line": 951,
+      "content": "        print(f\"[warn] Live player stats calculation fallback: {e}\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 952,
+      "content": "        return DEFAULT_PLAYERS"
+    },
+    {
+      "type": "unchanged",
+      "line": 953,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 954,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 955,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 956,
+      "content": "# 10. Health Check"
+    },
+    {
+      "type": "unchanged",
+      "line": 957,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 958,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 959,
+      "content": "@app.get(\"/health\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 960,
+      "content": "async def health():"
+    },
+    {
+      "type": "unchanged",
+      "line": 961,
+      "content": "    return {"
+    },
+    {
+      "type": "unchanged",
+      "line": 962,
+      "content": "        \"status\": \"ok\","
+    },
+    {
+      "type": "unchanged",
+      "line": 963,
+      "content": "        \"predictions_loaded\": len(PREDICTIONS),"
+    },
+    {
+      "type": "unchanged",
+      "line": 964,
+      "content": "        \"projection_model_ready\": bracket_projection.model_ready(),"
+    },
+    {
+      "type": "unchanged",
+      "line": 965,
+      "content": "    }"
+    },
+    {
+      "type": "unchanged",
+      "line": 966,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 967,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 968,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 969,
+      "content": "# 11. News Proxy \u2014 fetches World Cup 2026 news from NewsAPI.org server-side"
+    },
+    {
+      "type": "unchanged",
+      "line": 970,
+      "content": "#     (browser cannot call NewsAPI directly due to CORS on localhost)"
+    },
+    {
+      "type": "unchanged",
+      "line": 971,
+      "content": "# ---------------------------------------------------------------------------"
+    },
+    {
+      "type": "unchanged",
+      "line": 972,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 973,
+      "content": "NEWS_API_KEY = os.environ.get(\"NEWS_API_KEY\", \"\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 974,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 975,
+      "content": "@app.get(\"/api/news\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 976,
+      "content": "async def get_wc_news(pageSize: int = 6, q: str = \"FIFA World Cup 2026\"):"
+    },
+    {
+      "type": "unchanged",
+      "line": 977,
+      "content": "    \"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 978,
+      "content": "    Proxy NewsAPI.org to avoid browser CORS restrictions."
+    },
+    {
+      "type": "unchanged",
+      "line": 979,
+      "content": "    Returns latest WC 2026 articles sorted by publishedAt."
+    },
+    {
+      "type": "unchanged",
+      "line": 980,
+      "content": "    \"\"\""
+    },
+    {
+      "type": "unchanged",
+      "line": 981,
+      "content": "    url = ("
+    },
+    {
+      "type": "unchanged",
+      "line": 982,
+      "content": "        f\"https://newsapi.org/v2/everything\""
+    },
+    {
+      "type": "unchanged",
+      "line": 983,
+      "content": "        f\"?q={q.replace(' ', '+')}\""
+    },
+    {
+      "type": "unchanged",
+      "line": 984,
+      "content": "        f\"&language=en\""
+    },
+    {
+      "type": "unchanged",
+      "line": 985,
+      "content": "        f\"&sortBy=publishedAt\""
+    },
+    {
+      "type": "unchanged",
+      "line": 986,
+      "content": "        f\"&pageSize={min(pageSize, 20)}\""
+    },
+    {
+      "type": "unchanged",
+      "line": 987,
+      "content": "        f\"&apiKey={NEWS_API_KEY}\""
+    },
+    {
+      "type": "unchanged",
+      "line": 988,
+      "content": "    )"
+    },
+    {
+      "type": "unchanged",
+      "line": 989,
+      "content": "    try:"
+    },
+    {
+      "type": "unchanged",
+      "line": 990,
+      "content": "        async with httpx.AsyncClient(timeout=10.0) as client:"
+    },
+    {
+      "type": "unchanged",
+      "line": 991,
+      "content": "            resp = await client.get(url, headers={\"User-Agent\": \"FIFA2026App/1.0\"})"
+    },
+    {
+      "type": "unchanged",
+      "line": 992,
+      "content": "            data = resp.json()"
+    },
+    {
+      "type": "unchanged",
+      "line": 993,
+      "content": ""
+    },
+    {
+      "type": "unchanged",
+      "line": 994,
+      "content": "        if data.get(\"status\") == \"ok\" and data.get(\"articles\"):"
+    },
+    {
+      "type": "unchanged",
+      "line": 995,
+      "content": "            # Filter out removed articles"
+    },
+    {
+      "type": "unchanged",
+      "line": 996,
+      "content": "            articles = ["
+    },
+    {
+      "type": "unchanged",
+      "line": 997,
+      "content": "                a for a in data[\"articles\"]"
+    },
+    {
+      "type": "unchanged",
+      "line": 998,
+      "content": "                if a.get(\"title\") and a[\"title\"] != \"[Removed]\" and a.get(\"description\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 999,
+      "content": "            ]"
+    },
+    {
+      "type": "unchanged",
+      "line": 1000,
+      "content": "            return {\"status\": \"ok\", \"articles\": articles, \"totalResults\": len(articles)}"
+    },
+    {
+      "type": "unchanged",
+      "line": 1001,
+      "content": "        else:"
+    },
+    {
+      "type": "unchanged",
+      "line": 1002,
+      "content": "            raise HTTPException(status_code=502, detail=data.get(\"message\", \"NewsAPI error\"))"
+    },
+    {
+      "type": "unchanged",
+      "line": 1003,
+      "content": "    except httpx.TimeoutException:"
+    },
+    {
+      "type": "unchanged",
+      "line": 1004,
+      "content": "        raise HTTPException(status_code=504, detail=\"NewsAPI request timed out\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 1005,
+      "content": "    except Exception as e:"
+    },
+    {
+      "type": "unchanged",
+      "line": 1006,
+      "content": "        print(f\"[warn] /api/news error: {e}\")"
+    },
+    {
+      "type": "unchanged",
+      "line": 1007,
+      "content": "        raise HTTPException(status_code=500, detail=str(e))"
     }
   ],
   "confidence_level": "high",
-  "flags": [],
+  "flags": [
+    "HIGH_COMPLEXITY \u2014 consider multi-candidate generation (F6)"
+  ],
   "lines_changed": {
-    "total": 22,
-    "added": 4,
+    "total": 1,
+    "added": 0,
     "removed": 0,
-    "modified": 18,
-    "unchanged": 1
+    "modified": 1,
+    "unchanged": 1006
   }
 }

@@ -1,0 +1,3023 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\CountryFlag.jsx",
+  "timestamp": 1795008724.0807106,
+  "summary": "Migrated `CountryFlag.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: medium",
+  "plan": {
+    "order": 16,
+    "module": "fifa_2026_wc_prediction.frontend.src.components.CountryFlag",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\CountryFlag.jsx",
+    "lines_of_code": 583,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [
+        "// Comprehensive World Cup 2026 country code mapping",
+        "// Europe",
+        "// South America",
+        "// North & Central America",
+        "// Africa",
+        "// Asia",
+        "// Oceania",
+        "// Normalize the country code",
+        "// Remove any spaces or special characters"
+      ],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\components\\CountryFlag.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\CountryFlag.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\components\\CountryFlag.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 137.59,
+      "new_time_ms": 54.24,
+      "change_pct": -60.58,
+      "regression": false,
+      "details": "Performance within acceptable range (-60.6%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.72,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import React from 'react';",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": "const CountryFlag = ({ countryCode, size = 'md', className = '' }) => {"
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": "  // Comprehensive World Cup 2026 country code mapping"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "  const codeMap = {"
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": "    // Europe"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "    'france': 'fr',"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "    'fr': 'fr',"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "    'germany': 'de',"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "    'de': 'de',"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "    'ger': 'de',"
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "    'spain': 'es',"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "    'es': 'es',"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "    'esp': 'es',"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "    'portugal': 'pt',"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "    'pt': 'pt',"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "    'por': 'pt',"
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "    'england': 'gb-eng',"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "    'eng': 'gb-eng',"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "    'gb-eng': 'gb-eng',"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "    'netherlands': 'nl',"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "    'nl': 'nl',"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "    'ned': 'nl',"
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "    'belgium': 'be',"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "    'be': 'be',"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "    'bel': 'be',"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "    'croatia': 'hr',"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "    'hr': 'hr',"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "    'cro': 'hr',"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": "    'italy': 'it',"
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "    'it': 'it',"
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "    'ita': 'it',"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "    'denmark': 'dk',"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "    'dk': 'dk',"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "    'den': 'dk',"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "    'sweden': 'se',"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": "    'se': 'se',"
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "    'swe': 'se',"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "    'switzerland': 'ch',"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": "    'ch': 'ch',"
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "    'sui': 'ch',"
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "    'poland': 'pl',"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "    'pl': 'pl',"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "    'pol': 'pl',"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "    'serbia': 'rs',"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "    'rs': 'rs',"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "    'sr': 'rs',"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "    'austria': 'at',"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "    'at': 'at',"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": "    'aut': 'at',"
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "    'wales': 'gb-wls',"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "    'gb-wls': 'gb-wls',"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "    'wal': 'gb-wls',"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "    'scotland': 'gb-sct',"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "    'gb-sct': 'gb-sct',"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "    'sco': 'gb-sct',"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "    'northern ireland': 'gb-nir',"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "    'gb-nir': 'gb-nir',"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "    'nir': 'gb-nir',"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "    'norway': 'no',"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "    'no': 'no',"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "    'nor': 'no',"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "    'czech republic': 'cz',"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "    'cz': 'cz',"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "    'cze': 'cz',"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "    'ukraine': 'ua',"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "    'ua': 'ua',"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "    'ukr': 'ua',"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "    'turkey': 'tr',"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "    'tr': 'tr',"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "    'tur': 'tr',"
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "    'greece': 'gr',"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "    'gr': 'gr',"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "    'romania': 'ro',"
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "    'ro': 'ro',"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "    'rou': 'ro',"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "    'hungary': 'hu',"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "    'hu': 'hu',"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "    'hun': 'hu',"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "    'slovakia': 'sk',"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "    'sk': 'sk',"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "    'svk': 'sk',"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "    'russia': 'ru',"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "    'ru': 'ru',"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "    'rus': 'ru',"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "    'ireland': 'ie',"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "    'ie': 'ie',"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "    'irl': 'ie',"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "    'finland': 'fi',"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "    'fi': 'fi',"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "    'fin': 'fi',"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "    'albania': 'al',"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "    'al': 'al',"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "    'alb': 'al',"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "    'slovenia': 'si',"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "    'si': 'si',"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": "    'svn': 'si',"
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "    'bosnia and herzegovina': 'ba',"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "    'ba': 'ba',"
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "    'bih': 'ba',"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "    'bosnia': 'ba',"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "    'georgia': 'ge',"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "    'ge': 'ge',"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "    'geo': 'ge',"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "    'bulgaria': 'bg',"
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "    'bg': 'bg',"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "    'bul': 'bg',"
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "    'kosovo': 'xk',"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "    'xk': 'xk',"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "    'kos': 'xk',"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "    'luxembourg': 'lu',"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "    'lu': 'lu',"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "    'lux': 'lu',"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "    'armenia': 'am',"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "    'am': 'am',"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "    'arm': 'am',"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "    'azerbaijan': 'az',"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "    'az': 'az',"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "    'aze': 'az',"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "    'belarus': 'by',"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "    'by': 'by',"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "    'blr': 'by',"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "    'estonia': 'ee',"
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "    'ee': 'ee',"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "    'est': 'ee',"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "    'faroe islands': 'fo',"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "    'fo': 'fo',"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "    'fro': 'fo',"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "    'iceland': 'is',"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "    'is': 'is',"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "    'isl': 'is',"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "    'kazakhstan': 'kz',"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "    'kz': 'kz',"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": "    'kaz': 'kz',"
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "    'latvia': 'lv',"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "    'lv': 'lv',"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "    'lva': 'lv',"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "    'liechtenstein': 'li',"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "    'li': 'li',"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "    'lie': 'li',"
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "    'lithuania': 'lt',"
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "    'lt': 'lt',"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "    'ltu': 'lt',"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "    'malta': 'mt',"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "    'mt': 'mt',"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": "    'mlt': 'mt',"
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "    'moldova': 'md',"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "    'md': 'md',"
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "    'mda': 'md',"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "    'montenegro': 'me',"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "    'me': 'me',"
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "    'mne': 'me',"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "    'north macedonia': 'mk',"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "    'mk': 'mk',"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "    'mkd': 'mk',"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "    'san marino': 'sm',"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "    'sm': 'sm',"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "    'smr': 'sm',"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "    "
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "    // South America"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "    'argentina': 'ar',"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "    'ar': 'ar',"
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "    'arg': 'ar',"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "    'brazil': 'br',"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "    'br': 'br',"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "    'bra': 'br',"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "    'uruguay': 'uy',"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "    'uy': 'uy',"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "    'uru': 'uy',"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "    'colombia': 'co',"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "    'co': 'co',"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "    'col': 'co',"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "    'ecuador': 'ec',"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "    'ec': 'ec',"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "    'ecu': 'ec',"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": "    'chile': 'cl',"
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "    'cl': 'cl',"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "    'chi': 'cl',"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "    'paraguay': 'py',"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": "    'py': 'py',"
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "    'par': 'py',"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "    'peru': 'pe',"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "    'pe': 'pe',"
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "    'per': 'pe',"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "    'venezuela': 've',"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": "    've': 've',"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": "    'ven': 've',"
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "    'bolivia': 'bo',"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "    'bo': 'bo',"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "    'bol': 'bo',"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": "    "
+    },
+    {
+      "type": "removed",
+      "line": 192,
+      "content": "    // North & Central America"
+    },
+    {
+      "type": "removed",
+      "line": 193,
+      "content": "    'usa': 'us',"
+    },
+    {
+      "type": "removed",
+      "line": 194,
+      "content": "    'us': 'us',"
+    },
+    {
+      "type": "removed",
+      "line": 195,
+      "content": "    'united states': 'us',"
+    },
+    {
+      "type": "removed",
+      "line": 196,
+      "content": "    'america': 'us',"
+    },
+    {
+      "type": "removed",
+      "line": 197,
+      "content": "    'canada': 'ca',"
+    },
+    {
+      "type": "removed",
+      "line": 198,
+      "content": "    'ca': 'ca',"
+    },
+    {
+      "type": "removed",
+      "line": 199,
+      "content": "    'can': 'ca',"
+    },
+    {
+      "type": "removed",
+      "line": 200,
+      "content": "    'mexico': 'mx',"
+    },
+    {
+      "type": "removed",
+      "line": 201,
+      "content": "    'mx': 'mx',"
+    },
+    {
+      "type": "removed",
+      "line": 202,
+      "content": "    'mex': 'mx',"
+    },
+    {
+      "type": "removed",
+      "line": 203,
+      "content": "    'costa rica': 'cr',"
+    },
+    {
+      "type": "removed",
+      "line": 204,
+      "content": "    'cr': 'cr',"
+    },
+    {
+      "type": "removed",
+      "line": 205,
+      "content": "    'crc': 'cr',"
+    },
+    {
+      "type": "removed",
+      "line": 206,
+      "content": "    'panama': 'pa',"
+    },
+    {
+      "type": "removed",
+      "line": 207,
+      "content": "    'pa': 'pa',"
+    },
+    {
+      "type": "removed",
+      "line": 208,
+      "content": "    'pan': 'pa',"
+    },
+    {
+      "type": "removed",
+      "line": 209,
+      "content": "    'jamaica': 'jm',"
+    },
+    {
+      "type": "removed",
+      "line": 210,
+      "content": "    'jm': 'jm',"
+    },
+    {
+      "type": "removed",
+      "line": 211,
+      "content": "    'jam': 'jm',"
+    },
+    {
+      "type": "removed",
+      "line": 212,
+      "content": "    'honduras': 'hn',"
+    },
+    {
+      "type": "removed",
+      "line": 213,
+      "content": "    'hn': 'hn',"
+    },
+    {
+      "type": "removed",
+      "line": 214,
+      "content": "    'hon': 'hn',"
+    },
+    {
+      "type": "removed",
+      "line": 215,
+      "content": "    'haiti': 'ht',"
+    },
+    {
+      "type": "removed",
+      "line": 216,
+      "content": "    'ht': 'ht',"
+    },
+    {
+      "type": "removed",
+      "line": 217,
+      "content": "    'hai': 'ht',"
+    },
+    {
+      "type": "removed",
+      "line": 218,
+      "content": "    'guatemala': 'gt',"
+    },
+    {
+      "type": "removed",
+      "line": 219,
+      "content": "    'gt': 'gt',"
+    },
+    {
+      "type": "removed",
+      "line": 220,
+      "content": "    'gua': 'gt',"
+    },
+    {
+      "type": "removed",
+      "line": 221,
+      "content": "    'el salvador': 'sv',"
+    },
+    {
+      "type": "removed",
+      "line": 222,
+      "content": "    'sv': 'sv',"
+    },
+    {
+      "type": "removed",
+      "line": 223,
+      "content": "    'slv': 'sv',"
+    },
+    {
+      "type": "removed",
+      "line": 224,
+      "content": "    'trinidad and tobago': 'tt',"
+    },
+    {
+      "type": "removed",
+      "line": 225,
+      "content": "    'tt': 'tt',"
+    },
+    {
+      "type": "removed",
+      "line": 226,
+      "content": "    'tri': 'tt',"
+    },
+    {
+      "type": "removed",
+      "line": 227,
+      "content": "    'cuba': 'cu',"
+    },
+    {
+      "type": "removed",
+      "line": 228,
+      "content": "    'cu': 'cu',"
+    },
+    {
+      "type": "removed",
+      "line": 229,
+      "content": "    'curacao': 'cw',"
+    },
+    {
+      "type": "removed",
+      "line": 230,
+      "content": "    'cw': 'cw',"
+    },
+    {
+      "type": "removed",
+      "line": 231,
+      "content": "    'cura\u00e7ao': 'cw',"
+    },
+    {
+      "type": "removed",
+      "line": 232,
+      "content": "    "
+    },
+    {
+      "type": "removed",
+      "line": 233,
+      "content": "    // Africa"
+    },
+    {
+      "type": "removed",
+      "line": 234,
+      "content": "    'morocco': 'ma',"
+    },
+    {
+      "type": "removed",
+      "line": 235,
+      "content": "    'ma': 'ma',"
+    },
+    {
+      "type": "removed",
+      "line": 236,
+      "content": "    'mar': 'ma',"
+    },
+    {
+      "type": "removed",
+      "line": 237,
+      "content": "    'senegal': 'sn',"
+    },
+    {
+      "type": "removed",
+      "line": 238,
+      "content": "    'sn': 'sn',"
+    },
+    {
+      "type": "removed",
+      "line": 239,
+      "content": "    'sen': 'sn',"
+    },
+    {
+      "type": "removed",
+      "line": 240,
+      "content": "    'tunisia': 'tn',"
+    },
+    {
+      "type": "removed",
+      "line": 241,
+      "content": "    'tn': 'tn',"
+    },
+    {
+      "type": "removed",
+      "line": 242,
+      "content": "    'tun': 'tn',"
+    },
+    {
+      "type": "removed",
+      "line": 243,
+      "content": "    'cameroon': 'cm',"
+    },
+    {
+      "type": "removed",
+      "line": 244,
+      "content": "    'cm': 'cm',"
+    },
+    {
+      "type": "removed",
+      "line": 245,
+      "content": "    'cmr': 'cm',"
+    },
+    {
+      "type": "removed",
+      "line": 246,
+      "content": "    'ghana': 'gh',"
+    },
+    {
+      "type": "removed",
+      "line": 247,
+      "content": "    'gh': 'gh',"
+    },
+    {
+      "type": "removed",
+      "line": 248,
+      "content": "    'gha': 'gh',"
+    },
+    {
+      "type": "removed",
+      "line": 249,
+      "content": "    'nigeria': 'ng',"
+    },
+    {
+      "type": "removed",
+      "line": 250,
+      "content": "    'ng': 'ng',"
+    },
+    {
+      "type": "removed",
+      "line": 251,
+      "content": "    'nga': 'ng',"
+    },
+    {
+      "type": "removed",
+      "line": 252,
+      "content": "    'egypt': 'eg',"
+    },
+    {
+      "type": "removed",
+      "line": 253,
+      "content": "    'eg': 'eg',"
+    },
+    {
+      "type": "removed",
+      "line": 254,
+      "content": "    'egy': 'eg',"
+    },
+    {
+      "type": "removed",
+      "line": 255,
+      "content": "    'algeria': 'dz',"
+    },
+    {
+      "type": "removed",
+      "line": 256,
+      "content": "    'dz': 'dz',"
+    },
+    {
+      "type": "removed",
+      "line": 257,
+      "content": "    'alg': 'dz',"
+    },
+    {
+      "type": "removed",
+      "line": 258,
+      "content": "    'ivory coast': 'ci',"
+    },
+    {
+      "type": "removed",
+      "line": 259,
+      "content": "    'ci': 'ci',"
+    },
+    {
+      "type": "removed",
+      "line": 260,
+      "content": "    'civ': 'ci',"
+    },
+    {
+      "type": "removed",
+      "line": 261,
+      "content": "    'cote d\\'ivoire': 'ci',"
+    },
+    {
+      "type": "removed",
+      "line": 262,
+      "content": "    'mali': 'ml',"
+    },
+    {
+      "type": "removed",
+      "line": 263,
+      "content": "    'ml': 'ml',"
+    },
+    {
+      "type": "removed",
+      "line": 264,
+      "content": "    'ml': 'ml',"
+    },
+    {
+      "type": "removed",
+      "line": 265,
+      "content": "    'burkina faso': 'bf',"
+    },
+    {
+      "type": "removed",
+      "line": 266,
+      "content": "    'bf': 'bf',"
+    },
+    {
+      "type": "removed",
+      "line": 267,
+      "content": "    'bfa': 'bf',"
+    },
+    {
+      "type": "removed",
+      "line": 268,
+      "content": "    'south africa': 'za',"
+    },
+    {
+      "type": "removed",
+      "line": 269,
+      "content": "    'za': 'za',"
+    },
+    {
+      "type": "removed",
+      "line": 270,
+      "content": "    'rsa': 'za',"
+    },
+    {
+      "type": "removed",
+      "line": 271,
+      "content": "    'gabon': 'ga',"
+    },
+    {
+      "type": "removed",
+      "line": 272,
+      "content": "    'ga': 'ga',"
+    },
+    {
+      "type": "removed",
+      "line": 273,
+      "content": "    'gab': 'ga',"
+    },
+    {
+      "type": "removed",
+      "line": 274,
+      "content": "    'guinea': 'gn',"
+    },
+    {
+      "type": "removed",
+      "line": 275,
+      "content": "    'gn': 'gn',"
+    },
+    {
+      "type": "removed",
+      "line": 276,
+      "content": "    'gui': 'gn',"
+    },
+    {
+      "type": "removed",
+      "line": 277,
+      "content": "    'mauritania': 'mr',"
+    },
+    {
+      "type": "removed",
+      "line": 278,
+      "content": "    'mr': 'mr',"
+    },
+    {
+      "type": "removed",
+      "line": 279,
+      "content": "    'mt': 'mr',"
+    },
+    {
+      "type": "removed",
+      "line": 280,
+      "content": "    'cape verde': 'cv',"
+    },
+    {
+      "type": "removed",
+      "line": 281,
+      "content": "    'cv': 'cv',"
+    },
+    {
+      "type": "removed",
+      "line": 282,
+      "content": "    'cpv': 'cv',"
+    },
+    {
+      "type": "removed",
+      "line": 283,
+      "content": "    'comoros': 'km',"
+    },
+    {
+      "type": "removed",
+      "line": 284,
+      "content": "    'km': 'km',"
+    },
+    {
+      "type": "removed",
+      "line": 285,
+      "content": "    'com': 'km',"
+    },
+    {
+      "type": "removed",
+      "line": 286,
+      "content": "    'gambia': 'gm',"
+    },
+    {
+      "type": "removed",
+      "line": 287,
+      "content": "    'gm': 'gm',"
+    },
+    {
+      "type": "removed",
+      "line": 288,
+      "content": "    'gam': 'gm',"
+    },
+    {
+      "type": "removed",
+      "line": 289,
+      "content": "    'malawi': 'mw',"
+    },
+    {
+      "type": "removed",
+      "line": 290,
+      "content": "    'mw': 'mw',"
+    },
+    {
+      "type": "removed",
+      "line": 291,
+      "content": "    'mwi': 'mw',"
+    },
+    {
+      "type": "removed",
+      "line": 292,
+      "content": "    'mozambique': 'mz',"
+    },
+    {
+      "type": "removed",
+      "line": 293,
+      "content": "    'mz': 'mz',"
+    },
+    {
+      "type": "removed",
+      "line": 294,
+      "content": "    'moz': 'mz',"
+    },
+    {
+      "type": "removed",
+      "line": 295,
+      "content": "    'rwanda': 'rw',"
+    },
+    {
+      "type": "removed",
+      "line": 296,
+      "content": "    'rw': 'rw',"
+    },
+    {
+      "type": "removed",
+      "line": 297,
+      "content": "    'rwa': 'rw',"
+    },
+    {
+      "type": "removed",
+      "line": 298,
+      "content": "    'togo': 'tg',"
+    },
+    {
+      "type": "removed",
+      "line": 299,
+      "content": "    'tg': 'tg',"
+    },
+    {
+      "type": "removed",
+      "line": 300,
+      "content": "    'tog': 'tg',"
+    },
+    {
+      "type": "removed",
+      "line": 301,
+      "content": "    'uganda': 'ug',"
+    },
+    {
+      "type": "removed",
+      "line": 302,
+      "content": "    'ug': 'ug',"
+    },
+    {
+      "type": "removed",
+      "line": 303,
+      "content": "    'uga': 'ug',"
+    },
+    {
+      "type": "removed",
+      "line": 304,
+      "content": "    'zambia': 'zm',"
+    },
+    {
+      "type": "removed",
+      "line": 305,
+      "content": "    'zm': 'zm',"
+    },
+    {
+      "type": "removed",
+      "line": 306,
+      "content": "    'zam': 'zm',"
+    },
+    {
+      "type": "removed",
+      "line": 307,
+      "content": "    'zimbabwe': 'zw',"
+    },
+    {
+      "type": "removed",
+      "line": 308,
+      "content": "    'zw': 'zw',"
+    },
+    {
+      "type": "removed",
+      "line": 309,
+      "content": "    'zim': 'zw',"
+    },
+    {
+      "type": "removed",
+      "line": 310,
+      "content": "    'benin': 'bj',"
+    },
+    {
+      "type": "removed",
+      "line": 311,
+      "content": "    'bj': 'bj',"
+    },
+    {
+      "type": "removed",
+      "line": 312,
+      "content": "    'ben': 'bj',"
+    },
+    {
+      "type": "removed",
+      "line": 313,
+      "content": "    'burundi': 'bi',"
+    },
+    {
+      "type": "removed",
+      "line": 314,
+      "content": "    'bi': 'bi',"
+    },
+    {
+      "type": "removed",
+      "line": 315,
+      "content": "    'bdi': 'bi',"
+    },
+    {
+      "type": "removed",
+      "line": 316,
+      "content": "    'central african republic': 'cf',"
+    },
+    {
+      "type": "removed",
+      "line": 317,
+      "content": "    'cf': 'cf',"
+    },
+    {
+      "type": "removed",
+      "line": 318,
+      "content": "    'car': 'cf',"
+    },
+    {
+      "type": "removed",
+      "line": 319,
+      "content": "    'chad': 'td',"
+    },
+    {
+      "type": "removed",
+      "line": 320,
+      "content": "    'td': 'td',"
+    },
+    {
+      "type": "removed",
+      "line": 321,
+      "content": "    'cha': 'td',"
+    },
+    {
+      "type": "removed",
+      "line": 322,
+      "content": "    'congo': 'cg',"
+    },
+    {
+      "type": "removed",
+      "line": 323,
+      "content": "    'cg': 'cg',"
+    },
+    {
+      "type": "removed",
+      "line": 324,
+      "content": "    'dr congo': 'cd',"
+    },
+    {
+      "type": "removed",
+      "line": 325,
+      "content": "    'cd': 'cd',"
+    },
+    {
+      "type": "removed",
+      "line": 326,
+      "content": "    'cod': 'cd',"
+    },
+    {
+      "type": "removed",
+      "line": 327,
+      "content": "    'djibouti': 'dj',"
+    },
+    {
+      "type": "removed",
+      "line": 328,
+      "content": "    'dj': 'dj',"
+    },
+    {
+      "type": "removed",
+      "line": 329,
+      "content": "    'dji': 'dj',"
+    },
+    {
+      "type": "removed",
+      "line": 330,
+      "content": "    'equatorial guinea': 'gq',"
+    },
+    {
+      "type": "removed",
+      "line": 331,
+      "content": "    'gq': 'gq',"
+    },
+    {
+      "type": "removed",
+      "line": 332,
+      "content": "    'eqg': 'gq',"
+    },
+    {
+      "type": "removed",
+      "line": 333,
+      "content": "    'eritrea': 'er',"
+    },
+    {
+      "type": "removed",
+      "line": 334,
+      "content": "    'er': 'er',"
+    },
+    {
+      "type": "removed",
+      "line": 335,
+      "content": "    'eri': 'er',"
+    },
+    {
+      "type": "removed",
+      "line": 336,
+      "content": "    'eswatini': 'sz',"
+    },
+    {
+      "type": "removed",
+      "line": 337,
+      "content": "    'sz': 'sz',"
+    },
+    {
+      "type": "removed",
+      "line": 338,
+      "content": "    'swz': 'sz',"
+    },
+    {
+      "type": "removed",
+      "line": 339,
+      "content": "    'ethiopia': 'et',"
+    },
+    {
+      "type": "removed",
+      "line": 340,
+      "content": "    'et': 'et',"
+    },
+    {
+      "type": "removed",
+      "line": 341,
+      "content": "    'eth': 'et',"
+    },
+    {
+      "type": "removed",
+      "line": 342,
+      "content": "    'guinea-bissau': 'gw',"
+    },
+    {
+      "type": "removed",
+      "line": 343,
+      "content": "    'gw': 'gw',"
+    },
+    {
+      "type": "removed",
+      "line": 344,
+      "content": "    'gnb': 'gw',"
+    },
+    {
+      "type": "removed",
+      "line": 345,
+      "content": "    'kenya': 'ke',"
+    },
+    {
+      "type": "removed",
+      "line": 346,
+      "content": "    'ke': 'ke',"
+    },
+    {
+      "type": "removed",
+      "line": 347,
+      "content": "    'ken': 'ke',"
+    },
+    {
+      "type": "removed",
+      "line": 348,
+      "content": "    'lesotho': 'ls',"
+    },
+    {
+      "type": "removed",
+      "line": 349,
+      "content": "    'ls': 'ls',"
+    },
+    {
+      "type": "removed",
+      "line": 350,
+      "content": "    'lso': 'ls',"
+    },
+    {
+      "type": "removed",
+      "line": 351,
+      "content": "    'liberia': 'lr',"
+    },
+    {
+      "type": "removed",
+      "line": 352,
+      "content": "    'lr': 'lr',"
+    },
+    {
+      "type": "removed",
+      "line": 353,
+      "content": "    'lbr': 'lr',"
+    },
+    {
+      "type": "removed",
+      "line": 354,
+      "content": "    'libya': 'ly',"
+    },
+    {
+      "type": "removed",
+      "line": 355,
+      "content": "    'ly': 'ly',"
+    },
+    {
+      "type": "removed",
+      "line": 356,
+      "content": "    'lby': 'ly',"
+    },
+    {
+      "type": "removed",
+      "line": 357,
+      "content": "    'madagascar': 'mg',"
+    },
+    {
+      "type": "removed",
+      "line": 358,
+      "content": "    'mg': 'mg',"
+    },
+    {
+      "type": "removed",
+      "line": 359,
+      "content": "    'mdg': 'mg',"
+    },
+    {
+      "type": "removed",
+      "line": 360,
+      "content": "    'mauritius': 'mu',"
+    },
+    {
+      "type": "removed",
+      "line": 361,
+      "content": "    'mu': 'mu',"
+    },
+    {
+      "type": "removed",
+      "line": 362,
+      "content": "    'mru': 'mu',"
+    },
+    {
+      "type": "removed",
+      "line": 363,
+      "content": "    'niger': 'ne',"
+    },
+    {
+      "type": "removed",
+      "line": 364,
+      "content": "    'ne': 'ne',"
+    },
+    {
+      "type": "removed",
+      "line": 365,
+      "content": "    'ner': 'ne',"
+    },
+    {
+      "type": "removed",
+      "line": 366,
+      "content": "    'reunion': 're',"
+    },
+    {
+      "type": "removed",
+      "line": 367,
+      "content": "    're': 're',"
+    },
+    {
+      "type": "removed",
+      "line": 368,
+      "content": "    'reu': 're',"
+    },
+    {
+      "type": "removed",
+      "line": 369,
+      "content": "    'sao tome and principe': 'st',"
+    },
+    {
+      "type": "removed",
+      "line": 370,
+      "content": "    'st': 'st',"
+    },
+    {
+      "type": "removed",
+      "line": 371,
+      "content": "    'stp': 'st',"
+    },
+    {
+      "type": "removed",
+      "line": 372,
+      "content": "    'seychelles': 'sc',"
+    },
+    {
+      "type": "removed",
+      "line": 373,
+      "content": "    'sc': 'sc',"
+    },
+    {
+      "type": "removed",
+      "line": 374,
+      "content": "    'sey': 'sc',"
+    },
+    {
+      "type": "removed",
+      "line": 375,
+      "content": "    'sierra leone': 'sl',"
+    },
+    {
+      "type": "removed",
+      "line": 376,
+      "content": "    'sl': 'sl',"
+    },
+    {
+      "type": "removed",
+      "line": 377,
+      "content": "    'sle': 'sl',"
+    },
+    {
+      "type": "removed",
+      "line": 378,
+      "content": "    'somalia': 'so',"
+    },
+    {
+      "type": "removed",
+      "line": 379,
+      "content": "    'so': 'so',"
+    },
+    {
+      "type": "removed",
+      "line": 380,
+      "content": "    'som': 'so',"
+    },
+    {
+      "type": "removed",
+      "line": 381,
+      "content": "    'south sudan': 'ss',"
+    },
+    {
+      "type": "removed",
+      "line": 382,
+      "content": "    'ss': 'ss',"
+    },
+    {
+      "type": "removed",
+      "line": 383,
+      "content": "    'ssd': 'ss',"
+    },
+    {
+      "type": "removed",
+      "line": 384,
+      "content": "    'sudan': 'sd',"
+    },
+    {
+      "type": "removed",
+      "line": 385,
+      "content": "    'sd': 'sd',"
+    },
+    {
+      "type": "removed",
+      "line": 386,
+      "content": "    'sdn': 'sd',"
+    },
+    {
+      "type": "removed",
+      "line": 387,
+      "content": "    'tanzania': 'tz',"
+    },
+    {
+      "type": "removed",
+      "line": 388,
+      "content": "    'tz': 'tz',"
+    },
+    {
+      "type": "removed",
+      "line": 389,
+      "content": "    'tan': 'tz',"
+    },
+    {
+      "type": "removed",
+      "line": 390,
+      "content": "    "
+    },
+    {
+      "type": "removed",
+      "line": 391,
+      "content": "    // Asia"
+    },
+    {
+      "type": "removed",
+      "line": 392,
+      "content": "    'japan': 'jp',"
+    },
+    {
+      "type": "removed",
+      "line": 393,
+      "content": "    'jp': 'jp',"
+    },
+    {
+      "type": "removed",
+      "line": 394,
+      "content": "    'jpn': 'jp',"
+    },
+    {
+      "type": "removed",
+      "line": 395,
+      "content": "    'south korea': 'kr',"
+    },
+    {
+      "type": "removed",
+      "line": 396,
+      "content": "    'kr': 'kr',"
+    },
+    {
+      "type": "removed",
+      "line": 397,
+      "content": "    'kor': 'kr',"
+    },
+    {
+      "type": "removed",
+      "line": 398,
+      "content": "    'korea republic': 'kr',"
+    },
+    {
+      "type": "removed",
+      "line": 399,
+      "content": "    'iran': 'ir',"
+    },
+    {
+      "type": "removed",
+      "line": 400,
+      "content": "    'ir': 'ir',"
+    },
+    {
+      "type": "removed",
+      "line": 401,
+      "content": "    'irn': 'ir',"
+    },
+    {
+      "type": "removed",
+      "line": 402,
+      "content": "    'saudi arabia': 'sa',"
+    },
+    {
+      "type": "removed",
+      "line": 403,
+      "content": "    'sa': 'sa',"
+    },
+    {
+      "type": "removed",
+      "line": 404,
+      "content": "    'ksa': 'sa',"
+    },
+    {
+      "type": "removed",
+      "line": 405,
+      "content": "    'australia': 'au',"
+    },
+    {
+      "type": "removed",
+      "line": 406,
+      "content": "    'au': 'au',"
+    },
+    {
+      "type": "removed",
+      "line": 407,
+      "content": "    'aus': 'au',"
+    },
+    {
+      "type": "removed",
+      "line": 408,
+      "content": "    'qatar': 'qa',"
+    },
+    {
+      "type": "removed",
+      "line": 409,
+      "content": "    'qa': 'qa',"
+    },
+    {
+      "type": "removed",
+      "line": 410,
+      "content": "    'qat': 'qa',"
+    },
+    {
+      "type": "removed",
+      "line": 411,
+      "content": "    'uae': 'ae',"
+    },
+    {
+      "type": "removed",
+      "line": 412,
+      "content": "    'ae': 'ae',"
+    },
+    {
+      "type": "removed",
+      "line": 413,
+      "content": "    'are': 'ae',"
+    },
+    {
+      "type": "removed",
+      "line": 414,
+      "content": "    'united arab emirates': 'ae',"
+    },
+    {
+      "type": "removed",
+      "line": 415,
+      "content": "    'iraq': 'iq',"
+    },
+    {
+      "type": "removed",
+      "line": 416,
+      "content": "    'iq': 'iq',"
+    },
+    {
+      "type": "removed",
+      "line": 417,
+      "content": "    'irq': 'iq',"
+    },
+    {
+      "type": "removed",
+      "line": 418,
+      "content": "    'oman': 'om',"
+    },
+    {
+      "type": "removed",
+      "line": 419,
+      "content": "    'om': 'om',"
+    },
+    {
+      "type": "removed",
+      "line": 420,
+      "content": "    'oma': 'om',"
+    },
+    {
+      "type": "removed",
+      "line": 421,
+      "content": "    'uzbekistan': 'uz',"
+    },
+    {
+      "type": "removed",
+      "line": 422,
+      "content": "    'uz': 'uz',"
+    },
+    {
+      "type": "removed",
+      "line": 423,
+      "content": "    'uzb': 'uz',"
+    },
+    {
+      "type": "removed",
+      "line": 424,
+      "content": "    'china': 'cn',"
+    },
+    {
+      "type": "removed",
+      "line": 425,
+      "content": "    'cn': 'cn',"
+    },
+    {
+      "type": "removed",
+      "line": 426,
+      "content": "    'chn': 'cn',"
+    },
+    {
+      "type": "removed",
+      "line": 427,
+      "content": "    'india': 'in',"
+    },
+    {
+      "type": "removed",
+      "line": 428,
+      "content": "    'in': 'in',"
+    },
+    {
+      "type": "removed",
+      "line": 429,
+      "content": "    'ind': 'in',"
+    },
+    {
+      "type": "removed",
+      "line": 430,
+      "content": "    'jordan': 'jo',"
+    },
+    {
+      "type": "removed",
+      "line": 431,
+      "content": "    'jo': 'jo',"
+    },
+    {
+      "type": "removed",
+      "line": 432,
+      "content": "    'jor': 'jo',"
+    },
+    {
+      "type": "removed",
+      "line": 433,
+      "content": "    'lebanon': 'lb',"
+    },
+    {
+      "type": "removed",
+      "line": 434,
+      "content": "    'lb': 'lb',"
+    },
+    {
+      "type": "removed",
+      "line": 435,
+      "content": "    'lbn': 'lb',"
+    },
+    {
+      "type": "removed",
+      "line": 436,
+      "content": "    'palestine': 'ps',"
+    },
+    {
+      "type": "removed",
+      "line": 437,
+      "content": "    'ps': 'ps',"
+    },
+    {
+      "type": "removed",
+      "line": 438,
+      "content": "    'ple': 'ps',"
+    },
+    {
+      "type": "removed",
+      "line": 439,
+      "content": "    'syria': 'sy',"
+    },
+    {
+      "type": "removed",
+      "line": 440,
+      "content": "    'sy': 'sy',"
+    },
+    {
+      "type": "removed",
+      "line": 441,
+      "content": "    'syr': 'sy',"
+    },
+    {
+      "type": "removed",
+      "line": 442,
+      "content": "    'yemen': 'ye',"
+    },
+    {
+      "type": "removed",
+      "line": 443,
+      "content": "    'ye': 'ye',"
+    },
+    {
+      "type": "removed",
+      "line": 444,
+      "content": "    'yem': 'ye',"
+    },
+    {
+      "type": "removed",
+      "line": 445,
+      "content": "    'bahrain': 'bh',"
+    },
+    {
+      "type": "removed",
+      "line": 446,
+      "content": "    'bh': 'bh',"
+    },
+    {
+      "type": "removed",
+      "line": 447,
+      "content": "    'bhr': 'bh',"
+    },
+    {
+      "type": "removed",
+      "line": 448,
+      "content": "    'kuwait': 'kw',"
+    },
+    {
+      "type": "removed",
+      "line": 449,
+      "content": "    'kw': 'kw',"
+    },
+    {
+      "type": "removed",
+      "line": 450,
+      "content": "    'kwt': 'kw',"
+    },
+    {
+      "type": "removed",
+      "line": 451,
+      "content": "    'kyrgyzstan': 'kg',"
+    },
+    {
+      "type": "removed",
+      "line": 452,
+      "content": "    'kg': 'kg',"
+    },
+    {
+      "type": "removed",
+      "line": 453,
+      "content": "    'kgz': 'kg',"
+    },
+    {
+      "type": "removed",
+      "line": 454,
+      "content": "    'tajikistan': 'tj',"
+    },
+    {
+      "type": "removed",
+      "line": 455,
+      "content": "    'tj': 'tj',"
+    },
+    {
+      "type": "removed",
+      "line": 456,
+      "content": "    'tjk': 'tj',"
+    },
+    {
+      "type": "removed",
+      "line": 457,
+      "content": "    'turkmenistan': 'tm',"
+    },
+    {
+      "type": "removed",
+      "line": 458,
+      "content": "    'tm': 'tm',"
+    },
+    {
+      "type": "removed",
+      "line": 459,
+      "content": "    'tkm': 'tm',"
+    },
+    {
+      "type": "removed",
+      "line": 460,
+      "content": "    'afghanistan': 'af',"
+    },
+    {
+      "type": "removed",
+      "line": 461,
+      "content": "    'af': 'af',"
+    },
+    {
+      "type": "removed",
+      "line": 462,
+      "content": "    'afg': 'af',"
+    },
+    {
+      "type": "removed",
+      "line": 463,
+      "content": "    'bangladesh': 'bd',"
+    },
+    {
+      "type": "removed",
+      "line": 464,
+      "content": "    'bd': 'bd',"
+    },
+    {
+      "type": "removed",
+      "line": 465,
+      "content": "    'ban': 'bd',"
+    },
+    {
+      "type": "removed",
+      "line": 466,
+      "content": "    'bhutan': 'bt',"
+    },
+    {
+      "type": "removed",
+      "line": 467,
+      "content": "    'bt': 'bt',"
+    },
+    {
+      "type": "removed",
+      "line": 468,
+      "content": "    'btn': 'bt',"
+    },
+    {
+      "type": "removed",
+      "line": 469,
+      "content": "    'brunei': 'bn',"
+    },
+    {
+      "type": "removed",
+      "line": 470,
+      "content": "    'bn': 'bn',"
+    },
+    {
+      "type": "removed",
+      "line": 471,
+      "content": "    'brn': 'bn',"
+    },
+    {
+      "type": "removed",
+      "line": 472,
+      "content": "    'cambodia': 'kh',"
+    },
+    {
+      "type": "removed",
+      "line": 473,
+      "content": "    'kh': 'kh',"
+    },
+    {
+      "type": "removed",
+      "line": 474,
+      "content": "    'khm': 'kh',"
+    },
+    {
+      "type": "removed",
+      "line": 475,
+      "content": "    'guam': 'gu',"
+    },
+    {
+      "type": "removed",
+      "line": 476,
+      "content": "    'gu': 'gu',"
+    },
+    {
+      "type": "removed",
+      "line": 477,
+      "content": "    'gum': 'gu',"
+    },
+    {
+      "type": "removed",
+      "line": 478,
+      "content": "    'hong kong': 'hk',"
+    },
+    {
+      "type": "removed",
+      "line": 479,
+      "content": "    'hk': 'hk',"
+    },
+    {
+      "type": "removed",
+      "line": 480,
+      "content": "    'hkg': 'hk',"
+    },
+    {
+      "type": "removed",
+      "line": 481,
+      "content": "    'indonesia': 'id',"
+    },
+    {
+      "type": "removed",
+      "line": 482,
+      "content": "    'id': 'id',"
+    },
+    {
+      "type": "removed",
+      "line": 483,
+      "content": "    'idn': 'id',"
+    },
+    {
+      "type": "removed",
+      "line": 484,
+      "content": "    'laos': 'la',"
+    },
+    {
+      "type": "removed",
+      "line": 485,
+      "content": "    'la': 'la',"
+    },
+    {
+      "type": "removed",
+      "line": 486,
+      "content": "    'lao': 'la',"
+    },
+    {
+      "type": "removed",
+      "line": 487,
+      "content": "    'macau': 'mo',"
+    },
+    {
+      "type": "removed",
+      "line": 488,
+      "content": "    'mo': 'mo',"
+    },
+    {
+      "type": "removed",
+      "line": 489,
+      "content": "    'mac': 'mo',"
+    },
+    {
+      "type": "removed",
+      "line": 490,
+      "content": "    'malaysia': 'my',"
+    },
+    {
+      "type": "removed",
+      "line": 491,
+      "content": "    'my': 'my',"
+    },
+    {
+      "type": "removed",
+      "line": 492,
+      "content": "    'mas': 'my',"
+    },
+    {
+      "type": "removed",
+      "line": 493,
+      "content": "    'maldives': 'mv',"
+    },
+    {
+      "type": "removed",
+      "line": 494,
+      "content": "    'mv': 'mv',"
+    },
+    {
+      "type": "removed",
+      "line": 495,
+      "content": "    'mdv': 'mv',"
+    },
+    {
+      "type": "removed",
+      "line": 496,
+      "content": "    'mongolia': 'mn',"
+    },
+    {
+      "type": "removed",
+      "line": 497,
+      "content": "    'mn': 'mn',"
+    },
+    {
+      "type": "removed",
+      "line": 498,
+      "content": "    'mng': 'mn',"
+    },
+    {
+      "type": "removed",
+      "line": 499,
+      "content": "    'myanmar': 'mm',"
+    },
+    {
+      "type": "removed",
+      "line": 500,
+      "content": "    'mm': 'mm',"
+    },
+    {
+      "type": "removed",
+      "line": 501,
+      "content": "    'mya': 'mm',"
+    },
+    {
+      "type": "removed",
+      "line": 502,
+      "content": "    'nepal': 'np',"
+    },
+    {
+      "type": "removed",
+      "line": 503,
+      "content": "    'np': 'np',"
+    },
+    {
+      "type": "removed",
+      "line": 504,
+      "content": "    'npl': 'np',"
+    },
+    {
+      "type": "removed",
+      "line": 505,
+      "content": "    'north korea': 'kp',"
+    },
+    {
+      "type": "removed",
+      "line": 506,
+      "content": "    'kp': 'kp',"
+    },
+    {
+      "type": "removed",
+      "line": 507,
+      "content": "    'prk': 'kp',"
+    },
+    {
+      "type": "removed",
+      "line": 508,
+      "content": "    'korea dpr': 'kp',"
+    },
+    {
+      "type": "removed",
+      "line": 509,
+      "content": "    'pakistan': 'pk',"
+    },
+    {
+      "type": "removed",
+      "line": 510,
+      "content": "    'pk': 'pk',"
+    },
+    {
+      "type": "removed",
+      "line": 511,
+      "content": "    'pak': 'pk',"
+    },
+    {
+      "type": "removed",
+      "line": 512,
+      "content": "    'philippines': 'ph',"
+    },
+    {
+      "type": "removed",
+      "line": 513,
+      "content": "    'ph': 'ph',"
+    },
+    {
+      "type": "removed",
+      "line": 514,
+      "content": "    'phi': 'ph',"
+    },
+    {
+      "type": "removed",
+      "line": 515,
+      "content": "    'singapore': 'sg',"
+    },
+    {
+      "type": "removed",
+      "line": 516,
+      "content": "    'sg': 'sg',"
+    },
+    {
+      "type": "removed",
+      "line": 517,
+      "content": "    'sgp': 'sg',"
+    },
+    {
+      "type": "removed",
+      "line": 518,
+      "content": "    'sri lanka': 'lk',"
+    },
+    {
+      "type": "removed",
+      "line": 519,
+      "content": "    'lk': 'lk',"
+    },
+    {
+      "type": "removed",
+      "line": 520,
+      "content": "    'sri': 'lk',"
+    },
+    {
+      "type": "removed",
+      "line": 521,
+      "content": "    'taiwan': 'tw',"
+    },
+    {
+      "type": "removed",
+      "line": 522,
+      "content": "    'tw': 'tw',"
+    },
+    {
+      "type": "removed",
+      "line": 523,
+      "content": "    'tpe': 'tw',"
+    },
+    {
+      "type": "removed",
+      "line": 524,
+      "content": "    'thailand': 'th',"
+    },
+    {
+      "type": "removed",
+      "line": 525,
+      "content": "    'th': 'th',"
+    },
+    {
+      "type": "removed",
+      "line": 526,
+      "content": "    'tha': 'th',"
+    },
+    {
+      "type": "removed",
+      "line": 527,
+      "content": "    'timor-leste': 'tl',"
+    },
+    {
+      "type": "removed",
+      "line": 528,
+      "content": "    'tl': 'tl',"
+    },
+    {
+      "type": "removed",
+      "line": 529,
+      "content": "    'tls': 'tl',"
+    },
+    {
+      "type": "removed",
+      "line": 530,
+      "content": "    'vietnam': 'vn',"
+    },
+    {
+      "type": "removed",
+      "line": 531,
+      "content": "    'vn': 'vn',"
+    },
+    {
+      "type": "removed",
+      "line": 532,
+      "content": "    'vie': 'vn',"
+    },
+    {
+      "type": "removed",
+      "line": 533,
+      "content": "    "
+    },
+    {
+      "type": "removed",
+      "line": 534,
+      "content": "    // Oceania"
+    },
+    {
+      "type": "removed",
+      "line": 535,
+      "content": "    'new zealand': 'nz',"
+    },
+    {
+      "type": "removed",
+      "line": 536,
+      "content": "    'nz': 'nz',"
+    },
+    {
+      "type": "removed",
+      "line": 537,
+      "content": "    'nzl': 'nz',"
+    },
+    {
+      "type": "removed",
+      "line": 538,
+      "content": "    'fiji': 'fj',"
+    },
+    {
+      "type": "removed",
+      "line": 539,
+      "content": "    'fj': 'fj',"
+    },
+    {
+      "type": "removed",
+      "line": 540,
+      "content": "    'fij': 'fj',"
+    },
+    {
+      "type": "removed",
+      "line": 541,
+      "content": "    'papua new guinea': 'pg',"
+    },
+    {
+      "type": "removed",
+      "line": 542,
+      "content": "    'pg': 'pg',"
+    },
+    {
+      "type": "removed",
+      "line": 543,
+      "content": "    'png': 'pg',"
+    },
+    {
+      "type": "removed",
+      "line": 544,
+      "content": "    'solomon islands': 'sb',"
+    },
+    {
+      "type": "removed",
+      "line": 545,
+      "content": "    'sb': 'sb',"
+    },
+    {
+      "type": "removed",
+      "line": 546,
+      "content": "    'sol': 'sb',"
+    },
+    {
+      "type": "removed",
+      "line": 547,
+      "content": "    'tahiti': 'pf',"
+    },
+    {
+      "type": "removed",
+      "line": 548,
+      "content": "    'pf': 'pf',"
+    },
+    {
+      "type": "removed",
+      "line": 549,
+      "content": "    'tah': 'pf',"
+    },
+    {
+      "type": "removed",
+      "line": 550,
+      "content": "    'vanuatu': 'vu',"
+    },
+    {
+      "type": "removed",
+      "line": 551,
+      "content": "    'vu': 'vu',"
+    },
+    {
+      "type": "removed",
+      "line": 552,
+      "content": "    'van': 'vu',"
+    },
+    {
+      "type": "removed",
+      "line": 553,
+      "content": "    'samoa': 'ws',"
+    },
+    {
+      "type": "removed",
+      "line": 554,
+      "content": "    'ws': 'ws',"
+    },
+    {
+      "type": "removed",
+      "line": 555,
+      "content": "    'sam': 'ws',"
+    },
+    {
+      "type": "removed",
+      "line": 556,
+      "content": "    'tonga': 'to',"
+    },
+    {
+      "type": "removed",
+      "line": 557,
+      "content": "    'to': 'to',"
+    },
+    {
+      "type": "removed",
+      "line": 558,
+      "content": "    'ton': 'to',"
+    },
+    {
+      "type": "removed",
+      "line": 559,
+      "content": "  };"
+    },
+    {
+      "type": "removed",
+      "line": 560,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 561,
+      "content": "  // Normalize the country code"
+    },
+    {
+      "type": "removed",
+      "line": 562,
+      "content": "  let code = countryCode?.toLowerCase().trim() || '';"
+    },
+    {
+      "type": "removed",
+      "line": 563,
+      "content": "  code = codeMap[code] || code;"
+    },
+    {
+      "type": "removed",
+      "line": 564,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 565,
+      "content": "  // Remove any spaces or special characters"
+    },
+    {
+      "type": "removed",
+      "line": 566,
+      "content": "  code = code.replace(/[^a-z-]/g, '');"
+    },
+    {
+      "type": "removed",
+      "line": 567,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 568,
+      "content": "  const sizeClasses = {"
+    },
+    {
+      "type": "removed",
+      "line": 569,
+      "content": "    sm: 'w-4 h-4',"
+    },
+    {
+      "type": "removed",
+      "line": 570,
+      "content": "    md: 'w-6 h-6',"
+    },
+    {
+      "type": "removed",
+      "line": 571,
+      "content": "    lg: 'w-8 h-8',"
+    },
+    {
+      "type": "removed",
+      "line": 572,
+      "content": "    xl: 'w-10 h-10'"
+    },
+    {
+      "type": "removed",
+      "line": 573,
+      "content": "  };"
+    },
+    {
+      "type": "removed",
+      "line": 574,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 575,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 576,
+      "content": "    <span "
+    },
+    {
+      "type": "removed",
+      "line": 577,
+      "content": "      className={`fi fi-${code} rounded-full ${sizeClasses[size]} ${className}`}"
+    },
+    {
+      "type": "removed",
+      "line": 578,
+      "content": "      style={{ display: 'inline-block', overflow: 'hidden' }}"
+    },
+    {
+      "type": "removed",
+      "line": 579,
+      "content": "    />"
+    },
+    {
+      "type": "removed",
+      "line": 580,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 581,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 582,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 583,
+      "content": "export default CountryFlag;"
+    }
+  ],
+  "confidence_level": "medium",
+  "flags": [],
+  "lines_changed": {
+    "total": 583,
+    "added": 0,
+    "removed": 581,
+    "modified": 2,
+    "unchanged": 0
+  }
+}

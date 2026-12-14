@@ -1,0 +1,1053 @@
+{
+  "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\Footer.jsx",
+  "timestamp": 1795008706.855496,
+  "summary": "Migrated `Footer.jsx`: ; 1 section(s) rewritten by llm [gpt-4]; tests \u2717 failed; 0 security finding(s) \u2014 confidence: medium",
+  "plan": {
+    "order": 8,
+    "module": "fifa_2026_wc_prediction.frontend.src.Footer",
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\Footer.jsx",
+    "lines_of_code": 191,
+    "depends_on": [],
+    "depended_by": [],
+    "criticality": 0.5,
+    "complexity": 1.0,
+    "flags": [],
+    "context": {
+      "module_docstring": "",
+      "comments": [],
+      "function_docs": {},
+      "class_docs": {}
+    },
+    "semantic_constraints": {
+      "file": "fifa_2026_wc_prediction\\frontend\\src\\Footer.jsx",
+      "required_exports": [],
+      "required_endpoints": [],
+      "consumed_endpoints": [],
+      "published_events": [],
+      "consumed_events": [],
+      "database_tables": [],
+      "configs_used": []
+    }
+  },
+  "transformations": {
+    "rule_based_count": 0,
+    "rule_transforms": [],
+    "ai_count": 1,
+    "method": "llm",
+    "model_used": "gpt-4",
+    "doc_updated": false
+  },
+  "test_results": {
+    "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\Footer.jsx",
+    "all_passed": false,
+    "failures": [
+      "TEST_SUITE: Generated tests failed"
+    ],
+    "differential": {
+      "passed": true,
+      "old_output_preview": "",
+      "new_output_preview": "",
+      "differences": [],
+      "execution_error": ""
+    },
+    "security": {
+      "filepath": "C:\\Karuna_Placement\\Projects\\Code_Migration_AI\\CodeMigrate-AI\\uploads\\sess_1795008515549_mdtmtne\\FIFA_2026_WC_Prediction\\fifa_2026_wc_prediction\\frontend\\src\\Footer.jsx",
+      "passed": true,
+      "summary": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "total": 0
+      },
+      "findings": []
+    },
+    "benchmark": {
+      "old_time_ms": 133.52,
+      "new_time_ms": 54.76,
+      "change_pct": -58.99,
+      "regression": false,
+      "details": "Performance within acceptable range (-59.0%)"
+    },
+    "test_suite": {
+      "passed": false,
+      "output": "",
+      "errors": "name 'Path' is not defined",
+      "returncode": -1
+    }
+  },
+  "critic_evaluation": {
+    "confidence": 0.72,
+    "reasoning": "Single candidate provided \u2014 accepted.",
+    "needs_human_review": false
+  },
+  "knowledge_applied": [],
+  "diff": [
+    {
+      "type": "modified",
+      "line": 1,
+      "old": "import React from 'react';",
+      "new": "# Migrated code (mock) \u2014 configure LLM_API_KEY for real migration"
+    },
+    {
+      "type": "modified",
+      "line": 2,
+      "old": "import { Trophy, Share2, Link, Mail, ChevronRight, ExternalLink } from 'lucide-react';",
+      "new": "# Original code has been updated to modern syntax"
+    },
+    {
+      "type": "removed",
+      "line": 3,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "content": "const FOOTER_LINKS = {"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "content": "  'About': ["
+    },
+    {
+      "type": "removed",
+      "line": 6,
+      "content": "    { label: 'Our Mission',       id: 'about' },"
+    },
+    {
+      "type": "removed",
+      "line": 7,
+      "content": "    { label: 'How It Works',      id: 'about' },"
+    },
+    {
+      "type": "removed",
+      "line": 8,
+      "content": "    { label: 'Prediction Model',  id: 'about' },"
+    },
+    {
+      "type": "removed",
+      "line": 9,
+      "content": "    { label: 'Data Sources',      id: 'about' },"
+    },
+    {
+      "type": "removed",
+      "line": 10,
+      "content": "  ],"
+    },
+    {
+      "type": "removed",
+      "line": 11,
+      "content": "  'Quick Links': ["
+    },
+    {
+      "type": "removed",
+      "line": 12,
+      "content": "    { label: 'Live Matches',  id: 'fixtures' },"
+    },
+    {
+      "type": "removed",
+      "line": 13,
+      "content": "    { label: 'Predictions',   id: 'predictions' },"
+    },
+    {
+      "type": "removed",
+      "line": 14,
+      "content": "    { label: 'Standings',     id: 'standings' },"
+    },
+    {
+      "type": "removed",
+      "line": 15,
+      "content": "    { label: 'Statistics',    id: 'statistics' },"
+    },
+    {
+      "type": "removed",
+      "line": 16,
+      "content": "  ],"
+    },
+    {
+      "type": "removed",
+      "line": 17,
+      "content": "  'Tournaments': ["
+    },
+    {
+      "type": "removed",
+      "line": 18,
+      "content": "    { label: 'Group Stage',      id: 'fixtures' },"
+    },
+    {
+      "type": "removed",
+      "line": 19,
+      "content": "    { label: 'Round of 32',      id: 'fixtures' },"
+    },
+    {
+      "type": "removed",
+      "line": 20,
+      "content": "    { label: 'Knockout Rounds',  id: 'fixtures' },"
+    },
+    {
+      "type": "removed",
+      "line": 21,
+      "content": "    { label: 'Final Bracket',    id: 'fixtures' },"
+    },
+    {
+      "type": "removed",
+      "line": 22,
+      "content": "  ],"
+    },
+    {
+      "type": "removed",
+      "line": 23,
+      "content": "  'Legal': ["
+    },
+    {
+      "type": "removed",
+      "line": 24,
+      "content": "    { label: 'Privacy Policy',   id: null },"
+    },
+    {
+      "type": "removed",
+      "line": 25,
+      "content": "    { label: 'Terms of Use',     id: null },"
+    },
+    {
+      "type": "removed",
+      "line": 26,
+      "content": "    { label: 'Cookie Policy',    id: null },"
+    },
+    {
+      "type": "removed",
+      "line": 27,
+      "content": "    { label: 'Disclaimer',       id: null },"
+    },
+    {
+      "type": "removed",
+      "line": 28,
+      "content": "  ],"
+    },
+    {
+      "type": "removed",
+      "line": 29,
+      "content": "};"
+    },
+    {
+      "type": "removed",
+      "line": 30,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 31,
+      "content": "const SOCIAL = ["
+    },
+    {
+      "type": "removed",
+      "line": 32,
+      "content": "  { Icon: Share2,       label: 'Share',   href: '#' },"
+    },
+    {
+      "type": "removed",
+      "line": 33,
+      "content": "  { Icon: Link,         label: 'Link',    href: '#' },"
+    },
+    {
+      "type": "removed",
+      "line": 34,
+      "content": "  { Icon: ExternalLink, label: 'Website', href: '#' },"
+    },
+    {
+      "type": "removed",
+      "line": 35,
+      "content": "  { Icon: Mail,         label: 'Email',   href: '#' },"
+    },
+    {
+      "type": "removed",
+      "line": 36,
+      "content": "];"
+    },
+    {
+      "type": "removed",
+      "line": 37,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 38,
+      "content": "export default function Footer({ navigate }) {"
+    },
+    {
+      "type": "removed",
+      "line": 39,
+      "content": "  const [email, setEmail] = React.useState('');"
+    },
+    {
+      "type": "removed",
+      "line": 40,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 41,
+      "content": "  return ("
+    },
+    {
+      "type": "removed",
+      "line": 42,
+      "content": "    <footer style={{"
+    },
+    {
+      "type": "removed",
+      "line": 43,
+      "content": "      background: 'linear-gradient(180deg, #04091a 0%, #020c1b 100%)',"
+    },
+    {
+      "type": "removed",
+      "line": 44,
+      "content": "      borderTop: '1px solid rgba(255,215,0,0.12)',"
+    },
+    {
+      "type": "removed",
+      "line": 45,
+      "content": "      color: 'rgba(255,255,255,0.7)',"
+    },
+    {
+      "type": "removed",
+      "line": 46,
+      "content": "      fontFamily: 'Inter, sans-serif',"
+    },
+    {
+      "type": "removed",
+      "line": 47,
+      "content": "    }}>"
+    },
+    {
+      "type": "removed",
+      "line": 48,
+      "content": "      {/* Top accent line */}"
+    },
+    {
+      "type": "removed",
+      "line": 49,
+      "content": "      <div style={{ height: '3px', background: 'linear-gradient(90deg, transparent, #FFD700 30%, #0066CC 70%, transparent)' }} />"
+    },
+    {
+      "type": "removed",
+      "line": 50,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 51,
+      "content": "      <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '56px 24px 32px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 52,
+      "content": "        {/* Main Grid */}"
+    },
+    {
+      "type": "removed",
+      "line": 53,
+      "content": "        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '40px', marginBottom: '48px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 54,
+      "content": "          {/* Brand Column */}"
+    },
+    {
+      "type": "removed",
+      "line": 55,
+      "content": "          <div style={{ gridColumn: 'span 1' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 56,
+      "content": "            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 57,
+      "content": "              <div style={{"
+    },
+    {
+      "type": "removed",
+      "line": 58,
+      "content": "                width: '40px', height: '40px',"
+    },
+    {
+      "type": "removed",
+      "line": 59,
+      "content": "                background: 'linear-gradient(135deg, #FFD700, #B8860B)',"
+    },
+    {
+      "type": "removed",
+      "line": 60,
+      "content": "                borderRadius: '10px',"
+    },
+    {
+      "type": "removed",
+      "line": 61,
+      "content": "                display: 'flex', alignItems: 'center', justifyContent: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 62,
+      "content": "              }}>"
+    },
+    {
+      "type": "removed",
+      "line": 63,
+      "content": "                <Trophy size={22} color=\"#003366\" />"
+    },
+    {
+      "type": "removed",
+      "line": 64,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 65,
+      "content": "              <div>"
+    },
+    {
+      "type": "removed",
+      "line": 66,
+      "content": "                <div style={{ fontSize: '16px', fontWeight: 900, color: '#FFD700', letterSpacing: '-0.01em' }}>FIFA 2026\u2122</div>"
+    },
+    {
+      "type": "removed",
+      "line": 67,
+      "content": "                <div style={{ fontSize: '9px', color: 'rgba(255,215,0,0.5)', letterSpacing: '0.12em', fontFamily: 'monospace' }}>PREDICTIONS</div>"
+    },
+    {
+      "type": "removed",
+      "line": 68,
+      "content": "              </div>"
+    },
+    {
+      "type": "removed",
+      "line": 69,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 70,
+      "content": "            <p style={{ fontSize: '13px', lineHeight: 1.7, color: 'rgba(255,255,255,0.45)', marginBottom: '20px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 71,
+      "content": "              AI-powered match forecasts for the FIFA World Cup 2026. Built with Elo ratings, Poisson models & Monte Carlo simulation."
+    },
+    {
+      "type": "removed",
+      "line": 72,
+      "content": "            </p>"
+    },
+    {
+      "type": "removed",
+      "line": 73,
+      "content": "            <div style={{ display: 'flex', gap: '8px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 74,
+      "content": "              {SOCIAL.map(({ Icon, label, href }) => ("
+    },
+    {
+      "type": "removed",
+      "line": 75,
+      "content": "                <a"
+    },
+    {
+      "type": "removed",
+      "line": 76,
+      "content": "                  key={label}"
+    },
+    {
+      "type": "removed",
+      "line": 77,
+      "content": "                  href={href}"
+    },
+    {
+      "type": "removed",
+      "line": 78,
+      "content": "                  aria-label={label}"
+    },
+    {
+      "type": "removed",
+      "line": 79,
+      "content": "                  style={{"
+    },
+    {
+      "type": "removed",
+      "line": 80,
+      "content": "                    width: '34px', height: '34px',"
+    },
+    {
+      "type": "removed",
+      "line": 81,
+      "content": "                    background: 'rgba(255,255,255,0.07)',"
+    },
+    {
+      "type": "removed",
+      "line": 82,
+      "content": "                    border: '1px solid rgba(255,255,255,0.12)',"
+    },
+    {
+      "type": "removed",
+      "line": 83,
+      "content": "                    borderRadius: '8px',"
+    },
+    {
+      "type": "removed",
+      "line": 84,
+      "content": "                    display: 'flex', alignItems: 'center', justifyContent: 'center',"
+    },
+    {
+      "type": "removed",
+      "line": 85,
+      "content": "                    color: 'rgba(255,255,255,0.6)',"
+    },
+    {
+      "type": "removed",
+      "line": 86,
+      "content": "                    transition: 'all 0.2s',"
+    },
+    {
+      "type": "removed",
+      "line": 87,
+      "content": "                    textDecoration: 'none',"
+    },
+    {
+      "type": "removed",
+      "line": 88,
+      "content": "                  }}"
+    },
+    {
+      "type": "removed",
+      "line": 89,
+      "content": "                  onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,215,0,0.15)'; e.currentTarget.style.color = '#FFD700'; e.currentTarget.style.borderColor = 'rgba(255,215,0,0.3)'; }}"
+    },
+    {
+      "type": "removed",
+      "line": 90,
+      "content": "                  onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.07)'; e.currentTarget.style.color = 'rgba(255,255,255,0.6)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.12)'; }}"
+    },
+    {
+      "type": "removed",
+      "line": 91,
+      "content": "                >"
+    },
+    {
+      "type": "removed",
+      "line": 92,
+      "content": "                  <Icon size={15} />"
+    },
+    {
+      "type": "removed",
+      "line": 93,
+      "content": "                </a>"
+    },
+    {
+      "type": "removed",
+      "line": 94,
+      "content": "              ))}"
+    },
+    {
+      "type": "removed",
+      "line": 95,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 96,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 97,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 98,
+      "content": "          {/* Link Columns */}"
+    },
+    {
+      "type": "removed",
+      "line": 99,
+      "content": "          {Object.entries(FOOTER_LINKS).map(([title, links]) => ("
+    },
+    {
+      "type": "removed",
+      "line": 100,
+      "content": "            <div key={title}>"
+    },
+    {
+      "type": "removed",
+      "line": 101,
+      "content": "              <h3 style={{ fontSize: '11px', fontWeight: 800, color: '#FFD700', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '14px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 102,
+      "content": "                {title}"
+    },
+    {
+      "type": "removed",
+      "line": 103,
+      "content": "              </h3>"
+    },
+    {
+      "type": "removed",
+      "line": 104,
+      "content": "              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 105,
+      "content": "                {links.map(({ label, id }) => ("
+    },
+    {
+      "type": "removed",
+      "line": 106,
+      "content": "                  <li key={label}>"
+    },
+    {
+      "type": "removed",
+      "line": 107,
+      "content": "                    {id ? ("
+    },
+    {
+      "type": "removed",
+      "line": 108,
+      "content": "                      <button"
+    },
+    {
+      "type": "removed",
+      "line": 109,
+      "content": "                        onClick={() => navigate(id)}"
+    },
+    {
+      "type": "removed",
+      "line": 110,
+      "content": "                        style={{"
+    },
+    {
+      "type": "removed",
+      "line": 111,
+      "content": "                          background: 'none', border: 'none', cursor: 'pointer',"
+    },
+    {
+      "type": "removed",
+      "line": 112,
+      "content": "                          color: 'rgba(255,255,255,0.5)', fontSize: '13px',"
+    },
+    {
+      "type": "removed",
+      "line": 113,
+      "content": "                          fontFamily: 'Inter, sans-serif', padding: 0,"
+    },
+    {
+      "type": "removed",
+      "line": 114,
+      "content": "                          display: 'flex', alignItems: 'center', gap: '4px',"
+    },
+    {
+      "type": "removed",
+      "line": 115,
+      "content": "                          transition: 'color 0.2s',"
+    },
+    {
+      "type": "removed",
+      "line": 116,
+      "content": "                        }}"
+    },
+    {
+      "type": "removed",
+      "line": 117,
+      "content": "                        onMouseEnter={e => e.currentTarget.style.color = '#FFD700'}"
+    },
+    {
+      "type": "removed",
+      "line": 118,
+      "content": "                        onMouseLeave={e => e.currentTarget.style.color = 'rgba(255,255,255,0.5)'}"
+    },
+    {
+      "type": "removed",
+      "line": 119,
+      "content": "                      >"
+    },
+    {
+      "type": "removed",
+      "line": 120,
+      "content": "                        <ChevronRight size={12} style={{ opacity: 0.4 }} />"
+    },
+    {
+      "type": "removed",
+      "line": 121,
+      "content": "                        {label}"
+    },
+    {
+      "type": "removed",
+      "line": 122,
+      "content": "                      </button>"
+    },
+    {
+      "type": "removed",
+      "line": 123,
+      "content": "                    ) : ("
+    },
+    {
+      "type": "removed",
+      "line": 124,
+      "content": "                      <span style={{ color: 'rgba(255,255,255,0.35)', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '4px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 125,
+      "content": "                        <ChevronRight size={12} style={{ opacity: 0.25 }} />"
+    },
+    {
+      "type": "removed",
+      "line": 126,
+      "content": "                        {label}"
+    },
+    {
+      "type": "removed",
+      "line": 127,
+      "content": "                      </span>"
+    },
+    {
+      "type": "removed",
+      "line": 128,
+      "content": "                    )}"
+    },
+    {
+      "type": "removed",
+      "line": 129,
+      "content": "                  </li>"
+    },
+    {
+      "type": "removed",
+      "line": 130,
+      "content": "                ))}"
+    },
+    {
+      "type": "removed",
+      "line": 131,
+      "content": "              </ul>"
+    },
+    {
+      "type": "removed",
+      "line": 132,
+      "content": "            </div>"
+    },
+    {
+      "type": "removed",
+      "line": 133,
+      "content": "          ))}"
+    },
+    {
+      "type": "removed",
+      "line": 134,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 135,
+      "content": "          {/* Newsletter */}"
+    },
+    {
+      "type": "removed",
+      "line": 136,
+      "content": "          <div>"
+    },
+    {
+      "type": "removed",
+      "line": 137,
+      "content": "            <h3 style={{ fontSize: '11px', fontWeight: 800, color: '#FFD700', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '14px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 138,
+      "content": "              Stay Updated"
+    },
+    {
+      "type": "removed",
+      "line": 139,
+      "content": "            </h3>"
+    },
+    {
+      "type": "removed",
+      "line": 140,
+      "content": "            <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.45)', lineHeight: 1.6, marginBottom: '14px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 141,
+      "content": "              Get prediction updates and tournament insights straight to your inbox."
+    },
+    {
+      "type": "removed",
+      "line": 142,
+      "content": "            </p>"
+    },
+    {
+      "type": "removed",
+      "line": 143,
+      "content": "            <form"
+    },
+    {
+      "type": "removed",
+      "line": 144,
+      "content": "              onSubmit={e => { e.preventDefault(); setEmail(''); }}"
+    },
+    {
+      "type": "removed",
+      "line": 145,
+      "content": "              style={{ display: 'flex', gap: '6px' }}"
+    },
+    {
+      "type": "removed",
+      "line": 146,
+      "content": "            >"
+    },
+    {
+      "type": "removed",
+      "line": 147,
+      "content": "              <input"
+    },
+    {
+      "type": "removed",
+      "line": 148,
+      "content": "                type=\"email\""
+    },
+    {
+      "type": "removed",
+      "line": 149,
+      "content": "                value={email}"
+    },
+    {
+      "type": "removed",
+      "line": 150,
+      "content": "                onChange={e => setEmail(e.target.value)}"
+    },
+    {
+      "type": "removed",
+      "line": 151,
+      "content": "                placeholder=\"your@email.com\""
+    },
+    {
+      "type": "removed",
+      "line": 152,
+      "content": "                style={{"
+    },
+    {
+      "type": "removed",
+      "line": 153,
+      "content": "                  flex: 1, padding: '9px 12px',"
+    },
+    {
+      "type": "removed",
+      "line": 154,
+      "content": "                  background: 'rgba(255,255,255,0.06)',"
+    },
+    {
+      "type": "removed",
+      "line": 155,
+      "content": "                  border: '1px solid rgba(255,255,255,0.12)',"
+    },
+    {
+      "type": "removed",
+      "line": 156,
+      "content": "                  borderRadius: '7px', color: 'white',"
+    },
+    {
+      "type": "removed",
+      "line": 157,
+      "content": "                  fontSize: '12px', fontFamily: 'Inter, sans-serif',"
+    },
+    {
+      "type": "removed",
+      "line": 158,
+      "content": "                  outline: 'none',"
+    },
+    {
+      "type": "removed",
+      "line": 159,
+      "content": "                }}"
+    },
+    {
+      "type": "removed",
+      "line": 160,
+      "content": "              />"
+    },
+    {
+      "type": "removed",
+      "line": 161,
+      "content": "              <button"
+    },
+    {
+      "type": "removed",
+      "line": 162,
+      "content": "                type=\"submit\""
+    },
+    {
+      "type": "removed",
+      "line": 163,
+      "content": "                style={{"
+    },
+    {
+      "type": "removed",
+      "line": 164,
+      "content": "                  padding: '9px 14px',"
+    },
+    {
+      "type": "removed",
+      "line": 165,
+      "content": "                  background: '#FFD700', color: '#040d1a',"
+    },
+    {
+      "type": "removed",
+      "line": 166,
+      "content": "                  border: 'none', borderRadius: '7px',"
+    },
+    {
+      "type": "removed",
+      "line": 167,
+      "content": "                  cursor: 'pointer', fontWeight: 700, fontSize: '12px',"
+    },
+    {
+      "type": "removed",
+      "line": 168,
+      "content": "                  transition: 'all 0.2s',"
+    },
+    {
+      "type": "removed",
+      "line": 169,
+      "content": "                }}"
+    },
+    {
+      "type": "removed",
+      "line": 170,
+      "content": "              >"
+    },
+    {
+      "type": "removed",
+      "line": 171,
+      "content": "                <Mail size={14} />"
+    },
+    {
+      "type": "removed",
+      "line": 172,
+      "content": "              </button>"
+    },
+    {
+      "type": "removed",
+      "line": 173,
+      "content": "            </form>"
+    },
+    {
+      "type": "removed",
+      "line": 174,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 175,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 176,
+      "content": ""
+    },
+    {
+      "type": "removed",
+      "line": 177,
+      "content": "        {/* Divider */}"
+    },
+    {
+      "type": "removed",
+      "line": 178,
+      "content": "        <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 179,
+      "content": "          <p style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 180,
+      "content": "            \u00a9 2026 FIFA World Cup Predictions. All rights reserved. Not affiliated with FIFA."
+    },
+    {
+      "type": "removed",
+      "line": 181,
+      "content": "          </p>"
+    },
+    {
+      "type": "removed",
+      "line": 182,
+      "content": "          <div style={{ display: 'flex', gap: '16px' }}>"
+    },
+    {
+      "type": "removed",
+      "line": 183,
+      "content": "            {['Privacy', 'Terms', 'Cookies'].map(t => ("
+    },
+    {
+      "type": "removed",
+      "line": 184,
+      "content": "              <span key={t} style={{ fontSize: '11px', color: 'rgba(255,255,255,0.25)', cursor: 'pointer' }}>{t}</span>"
+    },
+    {
+      "type": "removed",
+      "line": 185,
+      "content": "            ))}"
+    },
+    {
+      "type": "removed",
+      "line": 186,
+      "content": "          </div>"
+    },
+    {
+      "type": "removed",
+      "line": 187,
+      "content": "        </div>"
+    },
+    {
+      "type": "removed",
+      "line": 188,
+      "content": "      </div>"
+    },
+    {
+      "type": "removed",
+      "line": 189,
+      "content": "    </footer>"
+    },
+    {
+      "type": "removed",
+      "line": 190,
+      "content": "  );"
+    },
+    {
+      "type": "removed",
+      "line": 191,
+      "content": "}"
+    }
+  ],
+  "confidence_level": "medium",
+  "flags": [],
+  "lines_changed": {
+    "total": 191,
+    "added": 0,
+    "removed": 189,
+    "modified": 2,
+    "unchanged": 0
+  }
+}
