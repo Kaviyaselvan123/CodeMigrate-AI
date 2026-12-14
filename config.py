@@ -28,9 +28,11 @@ REPORTS_DIR = DATA_DIR / "reports"
 METRICS_DIR = DATA_DIR / "metrics"
 ADAPTERS_DIR = BASE_DIR / "adapters"
 UPLOADS_DIR = BASE_DIR / "uploads"
+WORKSPACES_DIR = Path(os.getenv("WORKSPACE_ROOT", str(DATA_DIR / "workspaces"))).resolve()
+DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{(DATA_DIR / 'codemigrate.db').as_posix()}")
 
 # Ensure data directories exist
-for d in [DATA_DIR, KNOWLEDGE_BASE_DIR, RAG_INDEX_DIR, REPORTS_DIR, METRICS_DIR, UPLOADS_DIR]:
+for d in [DATA_DIR, KNOWLEDGE_BASE_DIR, RAG_INDEX_DIR, REPORTS_DIR, METRICS_DIR, UPLOADS_DIR, WORKSPACES_DIR]:
     d.mkdir(parents=True, exist_ok=True)
 
 
@@ -119,7 +121,18 @@ class SecurityConfig:
     patterns_file: Optional[str] = None  # Custom patterns file path
 
 
-# ── Git Configuration (Feature 11) ──────────────────────────────────────────
+# ── Git & GitHub App Configuration (Features 11 & GitHub Integration) ───────
+
+@dataclass
+class GitHubAppConfig:
+    """GitHub App authentication configuration (no PATs)."""
+    app_id: str = os.getenv("GITHUB_APP_ID", "")
+    private_key_path: str = os.getenv("GITHUB_APP_PRIVATE_KEY_PATH", "")
+    private_key: str = os.getenv("GITHUB_APP_PRIVATE_KEY", "")
+    webhook_secret: str = os.getenv("GITHUB_WEBHOOK_SECRET", "")
+    api_base_url: str = os.getenv("GITHUB_API_BASE_URL", "https://api.github.com")
+    workspace_root: Path = WORKSPACES_DIR
+
 
 @dataclass
 class GitConfig:
@@ -127,7 +140,6 @@ class GitConfig:
     enabled: bool = os.getenv("GIT_ENABLED", "true").lower() == "true"
     branch_prefix: str = "codemigrate/"
     auto_commit: bool = True
-    github_token: Optional[str] = os.getenv("GITHUB_TOKEN", None)
     github_repo: Optional[str] = os.getenv("GITHUB_REPO", None)
 
 
@@ -153,6 +165,7 @@ class AppConfig:
     benchmark: BenchmarkConfig = field(default_factory=BenchmarkConfig)
     security: SecurityConfig = field(default_factory=SecurityConfig)
     git: GitConfig = field(default_factory=GitConfig)
+    github_app: GitHubAppConfig = field(default_factory=GitHubAppConfig)
     dashboard: DashboardConfig = field(default_factory=DashboardConfig)
     
     # General settings

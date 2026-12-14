@@ -16,8 +16,14 @@ tiktoken==0.5.2
 chromadb==0.4.22
 sentence-transformers==2.3.1
 
-# ── Git Integration (Feature 11) ────────────────────────────────────────────
+# ── Git Integration (Feature 11 & GitHub App) ───────────────────────────────
 gitpython==3.1.40
+PyJWT>=2.8.0
+cryptography>=42.0.0
+
+# ── Database & Migrations ────────────────────────────────────────────────────
+sqlalchemy>=2.0.0
+alembic>=1.13.0
 
 # ── Docker Sandbox (Features 2, 8) ──────────────────────────────────────────
 docker==7.0.0
