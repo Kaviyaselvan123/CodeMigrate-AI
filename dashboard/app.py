@@ -17,6 +17,7 @@ import json
 import asyncio
 import uuid
 import zipfile
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Optional
 
@@ -27,8 +28,18 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from agents.base_agent import add_event_listener, remove_event_listener, AgentEvent
 from config import config, REPORTS_DIR, METRICS_DIR, UPLOADS_DIR
+from core.database import init_db
+from dashboard.github_routes import router as github_router
 
-app = FastAPI(title="CodeMigrate AI Dashboard", version="1.0.0")
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    init_db()
+    yield
+
+
+app = FastAPI(title="CodeMigrate AI Dashboard", version="1.0.0", lifespan=_lifespan)
+app.include_router(github_router)
 
 app.add_middleware(
     CORSMiddleware,

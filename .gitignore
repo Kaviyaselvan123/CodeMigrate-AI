@@ -62,6 +62,8 @@ uploads/*
 !uploads/.gitkeep
 data/rag_index/*
 !data/rag_index/.gitkeep
+data/workspaces/*
+*.pem
 
 # Logs and databases
 *.log
